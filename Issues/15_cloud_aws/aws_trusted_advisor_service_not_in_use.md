@@ -2,19 +2,19 @@
 category: "PRC"
 cvss: "N/A"
 ---
-### AWS Trusted Advisor Service Not in Use
-A number of security recommendations are pending on the Amazon Web Services (AWS) Trusted Advisor service, indicating that this is not sufficiently monitored, as shown below:
+### Servicio AWS Trusted Advisor No Utilizado
+Hay varias recomendaciones de seguridad pendientes en el servicio AWS Trusted Advisor de Amazon Web Services, lo que indica que este no está siendo monitoreado de manera suficiente, como se muestra a continuación:
 
 {==NOTE: UPDATE REGION CODE IN URL BELOW==}
 [https://console.aws.amazon.com/trustedadvisor/home?region=REGION-CODE#/dashboard]()
 {==SCREENSHOT==}
-#### Impact: High
-{==CLIENTNAME==} AWS infrastructure may not be sufficiently hardened, which may lead to unauthorised access to AWS services such as S3 buckets.
-#### Likelihood: Low
-It is likely that misconfigurations affecting security, performance, or costs will not be promptly identified and fixed.
-#### Recommendation
-Periodically review and implement security recommendations provided by the AWS Trusted Advisor. AWS' CloudWatch can be used to detect and react to changes in the status of Trusted Advisor checks. Further details on this can be found at the following URL:
+#### Impacto: Alto
+La infraestructura de AWS de {==CLIENTNAME==} podría no estar suficientemente reforzada, lo que podría derivar en acceso no autorizado a servicios de AWS, como los buckets S3.
+#### Probabilidad: Bajo
+Es probable que las configuraciones incorrectas que afectan la seguridad, el rendimiento o los costos no sean identificadas ni corregidas de manera oportuna.
+#### Recomendación
+Se recomienda revisar e implementar periódicamente las recomendaciones de seguridad proporcionadas por AWS Trusted Advisor. CloudWatch de AWS puede utilizarse para detectar y reaccionar ante cambios en el estado de las verificaciones de Trusted Advisor. Puede encontrar más información al respecto en el siguiente enlace:
 
 [https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html]()
 
-In addition, dismiss any unnecessary recommendations within the Trusted Advisor dashboard to ensure effective security monitoring.
+Además, descarte las recomendaciones innecesarias dentro del panel de Trusted Advisor para garantizar un monitoreo de seguridad eficaz.

@@ -2,16 +2,16 @@
 category: "NET"
 cvss: "6.1"
 ---
-### Insufficient Network Segregation
-{==OPTION1==}There is insufficient network segregation without clear separation of systems by sensitivity in the {==CLIENTNAME==}'s internal network. As result, an attacker with an access to the internal network would be able to launch further attacks against sensitive servers or applications.
-{==OPTION2==}The {==CLIENTNAME==}'s internal network is separated into different subnets. However, there is no segregation between these subnets and no clear separation of systems by sensitivity. As such, an attacker compromising a host in any one of these subnets will gain unrestricted access to all of {==CLIENTNAME==}'s internal networks or resources.
-#### Impact: Medium
-An attacker compromising an internal system will gain unrestricted access to {==CLIENTNAME==}'s internal network. This will potentially allow them to access and compromise key systems in order to gain access to confidential data. {==OPTION==} Additionally, broadcast protocols were seen to be enabled (see section {==XREF_Broadcast_Protocols==}), giving the opportunity to the attacker to capture NTLM hashes in order to crack them or execute SMB relay attacks.
-#### Likelihood: Medium
-An attacker would need access to the internal network in order to exploit this issue. For example, this attack can be performed by a disgruntled employee, through a compromised internal system, via {==OPTION==} the guest wireless network or gaining physical access to {==CLIENTNAME==}'s office.
-#### Recommendation
-Segregate the internal network so that systems are grouped according to functionality and sensitivity levels. Use VLAN, routing, and firewall configurations to enable tightly controlled traffic flows. Ensure that any systems which process, store, or transmit data are appropriately isolated and access is tightly controlled.
+### Segregación de Red Insuficiente
+{==OPTION1==}La red interna de {==CLIENTNAME==} no cuenta con segregación suficiente ni con una separación clara de los sistemas según su nivel de sensibilidad. Como resultado, un atacante con acceso a la red interna podría lanzar ataques adicionales contra servidores o aplicaciones sensibles.
+{==OPTION2==}La red interna de {==CLIENTNAME==} está separada en distintas subredes. Sin embargo, no existe segregación entre estas subredes ni una separación clara de los sistemas según su nivel de sensibilidad. Por lo tanto, un atacante que comprometa un host en cualquiera de estas subredes obtendrá acceso sin restricciones a todas las redes y recursos internos de {==CLIENTNAME==}.
+#### Impacto: Medio
+Un atacante que comprometa un sistema interno obtendrá acceso sin restricciones a la red interna de {==CLIENTNAME==}. Esto podría permitirle acceder y comprometer sistemas clave para obtener acceso a datos confidenciales. {==OPTION==} Además, se observó que los protocolos de difusión estaban habilitados (ver sección {==XREF_Broadcast_Protocols==}), lo que brinda al atacante la oportunidad de capturar hashes NTLM para descifrarlos o ejecutar ataques de relay SMB.
+#### Probabilidad: Medio
+Un atacante necesitaría acceso a la red interna para explotar este problema. Por ejemplo, este ataque puede ser realizado por un empleado descontento, a través de un sistema interno comprometido, por medio de {==OPTION==} la red inalámbrica de invitados o al obtener acceso físico a las instalaciones de {==CLIENTNAME==}.
+#### Recomendación
+Se recomienda segmentar la red interna de modo que los sistemas estén agrupados según su funcionalidad y nivel de sensibilidad. Se deben utilizar configuraciones de VLAN, enrutamiento y firewall para habilitar flujos de tráfico estrictamente controlados. Se debe garantizar que los sistemas que procesan, almacenan o transmiten datos estén debidamente aislados y que el acceso esté estrictamente controlado.
 
-The use of jump boxes or bastion hosts can be used to allow administrative access to systems in a segregated environment in a controlled manner. Please refer to the following NCSC article for further information:
+El uso de jump boxes o bastion hosts puede emplearse para permitir el acceso administrativo a sistemas en un entorno segmentado de forma controlada. Consulte el siguiente artículo del NCSC para obtener más información:
 
 [https://www.ncsc.gov.uk/collection/secure-system-administration/protect-your-administration-interfaces]()

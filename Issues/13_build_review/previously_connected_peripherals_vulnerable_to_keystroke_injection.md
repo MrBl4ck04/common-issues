@@ -2,21 +2,21 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Previously Connected Peripherals Vulnerable To Keystroke Injection
-Automated scanning of the laptop{s suggested that they|| suggested that it} had previously had a wireless {==Microsoft==} keyboard connected, which allowed keystrokes to be injected. This vulnerability is known as MouseJack.
+### Periféricos Conectados Previamente Vulnerables a Inyección de Teclas
+El análisis automatizado del equipo{s suggested that they|| suggested that it} indicó que previamente se había conectado un teclado inalámbrico {==Microsoft==} que permitía la inyección de teclas. Esta vulnerabilidad se conoce como MouseJack.
 
-Please note that this issue was identified based on the recorded details of previously connected USB devices. As such, it was not possible to determine the date the vulnerable device was connected. The details of the device are shown below:
+Tenga en cuenta que este problema fue identificado a partir de los detalles registrados de dispositivos USB conectados anteriormente. Por lo tanto, no fue posible determinar la fecha en que el dispositivo vulnerable estuvo conectado. Los detalles del dispositivo se muestran a continuación:
 
 ```
 {==DeviceIds==}
 ```
 
-Further details about this vulnerability can be found the following article:
+Se puede encontrar más información sobre esta vulnerabilidad en el siguiente artículo:
 
 [https://www.bastille.net/research/vulnerabilities/mousejack/technical-details]()
-#### Impact: Medium
-Where vulnerable peripherals are used, an attacker could potentially intercept or inject keystrokes, which would allow them to perform actions on the system or obtain sensitive information.
-#### Likelihood: Low
-An attacker would need to be physically proximate to the victim, and a vulnerable device would have to be connected at the time.
-#### Recommendation
-When security vulnerabilities are announced, ensure that processes are in place to install firmware updates for existing and newly purchased peripherals.
+#### Impacto: Medio
+Un atacante podría interceptar o inyectar pulsaciones de teclas cuando se utilizan periféricos vulnerables. Esto podría resultar en que el atacante ejecute acciones en el sistema u obtenga información sensible del usuario.
+#### Probabilidad: Bajo
+Un atacante necesitaría estar físicamente próximo a la víctima, y el dispositivo vulnerable tendría que estar conectado en el momento del ataque.
+#### Recomendación
+Se recomienda establecer procesos para instalar actualizaciones de firmware en los periféricos existentes y los de nueva adquisición cuando se anuncien vulnerabilidades de seguridad.

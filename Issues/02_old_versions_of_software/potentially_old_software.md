@@ -2,28 +2,28 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Potentially Old Software
-The affected system{s||} appear{s||} to be running a number of old versions of software, which are shown below.
+### Software Potencialmente Desactualizado
+El sistema afectado{s||} parece{||n} estar ejecutando varias versiones antiguas de software, las cuales se muestran a continuación.
 
-| Software | Version in Use | Latest {==Distribution==} Package Version |
+| Software | Versión en Uso | Última Versión del Paquete {==Distribution==} |
 | | | |
 
-{==OPTION==} The revealed version information {==and the HTTP headers==} suggest{==s==} that the server above is running {==CentOS 6==}. If the software listed above has been installed using a package manager, then backported security patches may also be installed, and as such, this issue may be a false positive.
-#### Impact: Medium
-An attacker may be able to exploit any vulnerabilities in old versions of the above software to compromise the system. Old versions of software will not receive security updates to mitigate against newly discovered vulnerabilities.
-#### Likelihood: Low
-While a number of vulnerabilities exist for these software versions, they require specific configurations to be exploitable, or are complex to exploit. As previously mentioned, it is likely that the running versions have security patches applied.
-#### Recommendation
-Check the installed package versions and ensure that they match the latest available version. {==OPTION==} On CentOS, the installed package version can be checked as follows:
+{==OPTION==} La información de versión revelada {==y los encabezados HTTP==} sugiere{==n==} que el servidor indicado ejecuta {==CentOS 6==}. Si el software listado anteriormente fue instalado mediante un gestor de paquetes, es posible que también se hayan instalado parches de seguridad retroportados, por lo que este problema podría ser un falso positivo.
+#### Impacto: Medio
+Un atacante podría explotar cualquier vulnerabilidad existente en las versiones antiguas del software indicado para comprometer el sistema. Las versiones antiguas del software no recibirán actualizaciones de seguridad para mitigar las vulnerabilidades recién descubiertas.
+#### Probabilidad: Bajo
+Si bien existen varias vulnerabilidades para estas versiones de software, requieren configuraciones específicas para ser explotables, o son complejas de explotar. Como se mencionó anteriormente, es probable que las versiones en ejecución tengan parches de seguridad aplicados.
+#### Recomendación
+Se recomienda verificar las versiones de los paquetes instalados y asegurarse de que coincidan con la última versión disponible. {==OPTION==} En CentOS, la versión del paquete instalado puede verificarse de la siguiente manera:
 
 ```
 $ rpm -q <package name>
 ```
 
-{==OPTION==} On Debian, the installed package version can be checked as follows:
+{==OPTION==} En Debian, la versión del paquete instalado puede verificarse de la siguiente manera:
 
 ```
 $ apt-cache policy <package name>
 ```
 
-Ensure that procedures are in place so that software is updated in a timely manner when new versions become available.
+Se recomienda garantizar que existan procedimientos para actualizar el software de manera oportuna cuando se encuentren disponibles nuevas versiones.

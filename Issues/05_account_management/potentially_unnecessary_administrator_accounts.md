@@ -2,8 +2,8 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Potentially Unnecessary Administrator Accounts
-The domain {==DOMAINNAME==} has a number of user accounts which are members of the highly privileged "{==Administrators==}", "{==Domain Admins==}" or "{==Enterprise Admins==}" security groups, and which may not be appropriate. These users are listed below; with their relevant group memberships:
+### Cuentas de Administrador Potencialmente Innecesarias
+El dominio {==DOMAINNAME==} tiene varias cuentas de usuario que son miembros de los grupos de seguridad altamente privilegiados "{==Administrators==}", "{==Domain Admins==}" o "{==Enterprise Admins==}", y que pueden no ser apropiadas. Estos usuarios se listan a continuación con sus membresías de grupo relevantes:
 
 Username
 Administrator
@@ -16,9 +16,9 @@ Enterprise Admin
 {==USER2==}
 {==X==}
 {==X==}
-#### Impact: High
-A large number of privileged accounts significantly increase the likelihood of domain compromise, as well as significantly increasing the administrative overhead of maintaining the Active Directory domain.
-#### Likelihood: Medium
-Privileged accounts would still require weak passwords in order to be compromised. {==OPTION==} This was seen to be the case with a number of accounts.
-#### Recommendation
-Ensure that regular auditing of security group membership and user access rights is undertaken to prevent inappropriate permissions from being granted to user accounts.
+#### Impacto: Alto
+Un gran número de cuentas privilegiadas incrementa significativamente la probabilidad de compromiso del dominio, además de aumentar considerablemente la carga administrativa del mantenimiento del dominio de Active Directory. Esto podría resultar en el compromiso total del entorno en caso de que alguna de estas cuentas sea vulnerada.
+#### Probabilidad: Medio
+Las cuentas con privilegios aún requerirían contraseñas débiles para ser comprometidas. {==OPTION==} Esto fue observado en el caso de varias cuentas.
+#### Recomendación
+Se recomienda asegurarse de que se realicen auditorías regulares de la membresía de grupos de seguridad y de los derechos de acceso de los usuarios, con el fin de prevenir que se otorguen permisos inapropiados a las cuentas de usuario.

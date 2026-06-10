@@ -2,13 +2,13 @@
 category: "LOG"
 cvss: "N/A"
 ---
-### Auditd Not Configured
-The Auditd access monitoring and accounting service is installed on the {servers below||HOSTNAME server}; however, it does not appear to be configured. Auditd is integrated tightly with the Linux kernel and provides detailed access monitoring and accounting. The server{s||} do not have any rules configured in Auditd, and as a result, only the default auditing is in place.
-#### Impact: Medium
-The lack of sufficient audit logs could impact {==CLIENTNAME==}'s ability to identify suspicious activities and could hinder post incident investigations.
-#### Likelihood: Low
-Linux systems provide a level of logging by default, although it is not as granular as the logs provided by Auditd. These logs would typically only be required in the event of a system compromise.
-#### Recommendation
-Consider configuring Auditd rules and enabling the service. Please refer to the following article for further information:
+### Auditd Sin Configurar
+El servicio de monitoreo y contabilidad de accesos Auditd está instalado en el servidor{s a continuación||HOSTNAME}; sin embargo, no parece estar configurado. Auditd está integrado estrechamente con el kernel de Linux y proporciona monitoreo y contabilidad de accesos detallados. El servidor{s||} no tiene reglas configuradas en Auditd y, como resultado, solo está en vigor la auditoría predeterminada.
+#### Impacto: Medio
+La falta de registros de auditoría suficientes podría afectar la capacidad de {==CLIENTNAME==} para identificar actividades sospechosas y podría dificultar las investigaciones posteriores a un incidente.
+#### Probabilidad: Bajo
+Los sistemas Linux proporcionan un nivel de registro por defecto, aunque no es tan detallado como los registros proporcionados por Auditd. Estos registros típicamente solo serían necesarios en caso de una compromisión del sistema.
+#### Recomendación
+Se recomienda configurar reglas de Auditd y habilitar el servicio. Consulte el siguiente artículo para obtener más información:
 
 [https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security_guide/chap-system_auditing]()

@@ -2,31 +2,31 @@
 category: "NET"
 cvss: "N/A"
 ---
-### Web Application Firewall Not Enabled
-{==OPTION AWS==} A review of the AWS WAF configuration revealed that protections against common web application vulnerabilities such as cross-site scripting and SQL injection attacks have not been configured.
+### Firewall de Aplicaciones Web No Habilitado
+{==OPTION AWS==} La revisión de la configuración de AWS WAF reveló que las protecciones contra vulnerabilidades comunes de aplicaciones web, como ataques de cross-site scripting e inyección SQL, no han sido configuradas.
 
-{==OPTION GCP==} A review of the Google Armour WAF configuration revealed that protections against common web application vulnerabilities such as cross-site scripting and SQL injection attacks have not been configured.
+{==OPTION GCP==} La revisión de la configuración de Google Armour WAF reveló que las protecciones contra vulnerabilidades comunes de aplicaciones web, como ataques de cross-site scripting e inyección SQL, no han sido configuradas.
 
-{==OPTION AZURE==} A review of the Azure configuration revealed that protections against common web application vulnerabilities such as cross-site scripting and SQL injection attacks have not been configured.
+{==OPTION AZURE==} La revisión de la configuración de Azure reveló que las protecciones contra vulnerabilidades comunes de aplicaciones web, como ataques de cross-site scripting e inyección SQL, no han sido configuradas.
 
 {==[SCREENSHOTS]==}
-#### Impact: Medium
-Disabling the WAF protection could leave the web applications and servers susceptible to web application vulnerabilities. This could allow attackers to compromise confidentiality, integrity and availability of the data on the web application and potentially compromise the hosting server.
-#### Likelihood: Low
-The hosted web application would need to be vulnerable to common web application flaws for this issue to represent a significant risk to {==CLIENT==}{==OPTION==} (see section XREF). Furthermore, external and web application penetration tests are regularly conducted as indicated by {==CLIENT==} staff.
-#### Recommendation
-{==OPTION AWS==}Consider enabling the AWS WAF protections in order to enhance the security of the web applications running on the AWS instances. See the following URL for further details:
+#### Impacto: Medio
+Deshabilitar la protección WAF podría dejar las aplicaciones web y servidores vulnerables a fallos comunes de aplicaciones web. Esto podría permitir a un atacante comprometer la confidencialidad, integridad y disponibilidad de los datos en la aplicación web y potencialmente comprometer el servidor de alojamiento.
+#### Probabilidad: Bajo
+La aplicación web alojada necesitaría ser vulnerable a fallos comunes de aplicaciones web para que este problema represente un riesgo significativo para {==CLIENT==}{==OPTION==} (véase la sección XREF). Además, {==CLIENT==} indica que se realizan regularmente pruebas de penetración externas y de aplicaciones web.
+#### Recomendación
+{==OPTION AWS==} Se recomienda habilitar las protecciones de AWS WAF para mejorar la seguridad de las aplicaciones web que se ejecutan en las instancias de AWS. Consulte el siguiente enlace para obtener más información:
 
 https://aws.amazon.com/waf/
 
-{==OPTION GCP==} Consider enabling the Google Armour WAF protections in order to enhance the security of the web applications running on the Google Cloud Platform instances. See the following URL for further details:
+{==OPTION GCP==} Se recomienda habilitar las protecciones de Google Armour WAF para mejorar la seguridad de las aplicaciones web que se ejecutan en las instancias de Google Cloud Platform. Consulte el siguiente enlace para obtener más información:
 
 [https://cloud.google.com/armor/](https://cloud.google.com/armor/)
 
-{==OPTION AZURE==} Consider enabling the Azure Application Gateway in order to enhance the security of the web applications running on the Azure instances. See the following URL for further details:
+{==OPTION AZURE==} Se recomienda habilitar Azure Application Gateway para mejorar la seguridad de las aplicaciones web que se ejecutan en las instancias de Azure. Consulte el siguiente enlace para obtener más información:
 
 [https://azure.microsoft.com/en-us/services/application-gateway/](https://azure.microsoft.com/en-us/services/application-gateway/)
 
-{==OPTION ANY==} Note that this is one potential solution and may be a false positive if another third-party service is already used, such as the Cloudflare Web Application Firewall. See the following URL for further details:
+{==OPTION ANY==} Tenga en cuenta que esta es una posible solución y puede ser un falso positivo si ya se utiliza otro servicio de terceros, como el Firewall de Aplicaciones Web de Cloudflare. Consulte el siguiente enlace para obtener más información:
 
 [https://www.cloudflare.com/en-gb/waf/](https://www.cloudflare.com/en-gb/waf/)

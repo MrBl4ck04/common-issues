@@ -2,17 +2,17 @@
 category: "{==APP-DAT/NET==}"
 cvss: "6.5"
 ---
-### SMTP Service Supports Clear Text Authentication
-The Simple Mail Transfer Protocol (SMTP) service{s||} listed above advertise{||s} that {they||it} support{||s} plain text authentication.
+### El Servicio SMTP Admite Autenticación en Texto Claro
+El servicio SMTP{||s} (Protocolo Simple de Transferencia de Correo) listado anteriormente anuncia que admite autenticación en texto plano.
 
 {==POC==}
-#### Impact: Medium
-If someone was able to intercept the data passing clear text over the network the username and password could be compromised, allowing unauthorised access to the SMTP server. As a result of this, an attacker would be able to send both spam emails and phishing emails.
-#### Likelihood: Low
-To intercept the clear text passwords off the network an attacker on another host would need to use an attack such as an ARP poisoning attack.
-#### Recommendation
-Consider implementing encrypted authentication utilising STARTTLS, and migrating the authenticated submission service to a dedicated RFC-compliant message submission interface on port 587, as defined by RFC 6409.
+#### Impacto: Medio
+Si alguien pudiera interceptar los datos que pasan en texto claro por la red, el nombre de usuario y la contraseña podrían verse comprometidos, permitiendo el acceso no autorizado al servidor SMTP. Como resultado, un atacante podría enviar correos spam y correos de phishing.
+#### Probabilidad: Bajo
+Para interceptar las contraseñas en texto claro de la red, un atacante en otro host necesitaría utilizar un ataque como el de envenenamiento ARP.
+#### Recomendación
+Se recomienda implementar autenticación cifrada mediante STARTTLS, y migrar el servicio de envío autenticado a una interfaz de envío de mensajes dedicada y conforme a RFC en el puerto 587, según lo definido por RFC 6409.
 
-The following article discusses STARTTLS in more detail:
+El siguiente artículo analiza STARTTLS con más detalle:
 
 [https://en.wikipedia.org/wiki/STARTTLS]()

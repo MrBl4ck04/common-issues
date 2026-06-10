@@ -2,20 +2,20 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### Microsoft EFSRPC NTLM Reflection
+### Reflexión NTLM mediante Microsoft EFSRPC
 {==NOTE: only report the unauthenticated vector of PetitPotam; the authenticated exploit shuold not be report as MS said it's a design flaw and won't be fixed==}
-The affected systems were vulnerable to a security flaw in the Encrypting File System Remote (EFSRPC) Protocol known as "PetitPotam" (CVE-2021-36942). EFSRPC is enabled by default on all Windows machines and it is typically used to maintain and manage encrypted data that is stored remotely and accessed over a network.
+Los sistemas afectados son vulnerables a una falla de seguridad en el protocolo Encrypting File System Remote (EFSRPC) conocida como "PetitPotam" (CVE-2021-36942). EFSRPC está habilitado por defecto en todas las máquinas Windows y típicamente se utiliza para mantener y gestionar datos cifrados que se almacenan de forma remota y se acceden a través de una red.
 
-PetitPotam allows an unauthenticated attacker to force a remote server to authenticate to an arbitrary system under their control via the SMB protocol, disclosing the NTLM hash of the server's computer account. The following proof of concept shows how it was possible to perform this attack against the system at {==HOSTNAME==}.
+PetitPotam permite a un atacante no autenticado forzar a un servidor remoto a autenticarse en un sistema arbitrario bajo su control a través del protocolo SMB, divulgando el hash NTLM de la cuenta de equipo del servidor. La siguiente prueba de concepto muestra cómo fue posible realizar este ataque contra el sistema en {==HOSTNAME==}.
 
 {==Proof of concept==}
-#### Impact: Medium
-An attacker can force any Windows machine, including sensitive servers such as domain controllers, to attempt to connect to an attacker chosen system. This allows the NTLMv2 hash for the computer account to be captured. An attacker could use the captured credentials to gain administrative access to systems within the network and escalate privileges to compromise the Active Directory environment.
-#### Likelihood: Medium
-Tools to exploit this issue are publicly avialble allowing attackers to easily capture the NTLM hash for computer accounts. However, an attacker would need to exploit another vulnerability such as {==NTLM relaying or ADCS==}, to exploit this issue (please see section {==XREF NTLM relaying or ADCS Issue}).
-#### Recommendation
-Ensure that relevant security updates are installed as detailed in the following article:
+#### Impacto: Medio
+Un atacante puede forzar a cualquier máquina Windows, incluyendo servidores sensibles como los controladores de dominio, a intentar conectarse a un sistema elegido por el atacante. Esto permite capturar el hash NTLMv2 de la cuenta de equipo. Un atacante podría utilizar las credenciales capturadas para obtener acceso administrativo a sistemas dentro de la red y escalar privilegios para comprometer el entorno de Active Directory.
+#### Probabilidad: Medio
+Existen herramientas públicas disponibles para explotar este problema, lo que permite a los atacantes capturar fácilmente el hash NTLM de cuentas de equipo. Sin embargo, un atacante necesitaría explotar otra vulnerabilidad, como {==retransmisión NTLM o ADCS==}, para aprovechar este problema (véase la sección {==XREF retransmisión NTLM o problema ADCS==}).
+#### Recomendación
+Se recomienda asegurarse de que las actualizaciones de seguridad relevantes estén instaladas, tal como se detalla en el siguiente artículo:
 
 [https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2021-36942]()
 
-Please note that this patch only fixes the unauthenticated vector of PetitPotam and that no patch is currently available for the authenticated vector of this exploit. Therefore, ensure systems within the network are protected against relaying attacks by enforcing SMB and LDAP signing features and monitoring them to detect this attack.
+Nótese que este parche solo corrige el vector no autenticado de PetitPotam y que actualmente no existe ningún parche disponible para el vector autenticado de este exploit. Por lo tanto, asegurarse de que los sistemas dentro de la red estén protegidos contra ataques de retransmisión aplicando las funcionalidades de firma SMB y LDAP y monitoreándolos para detectar este ataque.

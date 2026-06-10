@@ -9,26 +9,26 @@ generation:
       a.localeCompare(b)
     );
 ---
-### IPMI v2.0 Hash Disclosure
-The affected system{s||} {allow||allows} baseboard management using version 2.0 of the IPMI specification.
+### Divulgación de Hash en IPMI v2.0
+El sistema{s||} afectado{s||} permite{n||} la gestión del controlador de placa base utilizando la versión 2.0 de la especificación IPMI.
 
-The authentication process of version 2.0 of the IPMI specification mandates that the server sends a salted SHA1 or MD5 hash of the requested user's password to the client, prior to the client authenticating. This means that an attacker can obtain a user's password hash simply by making a connection attempt whilst specifying a valid user.
+El proceso de autenticación de la versión 2.0 de la especificación IPMI exige que el servidor envíe al cliente un hash SHA1 o MD5 con sal de la contraseña del usuario solicitado, antes de que el cliente se autentique. Esto significa que un atacante puede obtener el password hash de un usuario simplemente realizando un intento de conexión especificando un usuario válido.
 
-The following proof of concept example demonstrates how an attacker could use well-known tools, such as the Metasploit module below, in order to retrieve IPMI hashes:
+El siguiente ejemplo de prueba de concepto demuestra cómo un atacante podría utilizar herramientas conocidas, como el módulo de Metasploit a continuación, para recuperar hashes IPMI:
 
 ```
 $ msf auxiliary(ipmi_dumphashes) > run
 [+] 192.168.5.13:623 - IPMI - Hash found: Administrator:[...]
 ```
 
-{==OPTION==} It was possible to crack this hash to obtain the clear text password, as discussed in section {==XREFWeakIPMIPassword==}.
+{==OPTION==} Fue posible descifrar este hash para obtener la contraseña en texto claro, como se comenta en la sección {==XREFWeakIPMIPassword==}.
 
-Further information regarding this vulnerability is available at the following page:
+Puede encontrarse más información sobre esta vulnerabilidad en la siguiente página:
 
 [http://fish2.com/ipmi/remote-pw-cracking.html]()
-#### Impact: High
-An attacker obtaining password hashes could attempt to crack them and obtain clear text passwords, which could be used to access the baseboard management controller and perform a variety of actions, including powering off the systems. This would lead to a loss of availability of any services hosted by the systems.
-#### Likelihood: Low
-Whilst it is straightforward to obtain the password hashes, the passwords in use would need to be weak in order for them to be cracked. {==OPTION==} This was seen to be the case, as discussed in section {==XREFWeakIPMIPassword==}.
-#### Recommendation
-As this is a vulnerability in the IPMI specification, there is no resolution for disclosing user hashes. It is therefore very important that strong passwords are being used for the administrative accounts. Additionally, consider disabling IPMI if it is not required. If IPMI is required, ensure that access is restricted to trusted management workstations only at the firewall level, as discussed in section {==XREFInsufficientNetworkSegregation==}.
+#### Impacto: Alto
+Un atacante que obtenga los password hashes podría intentar descifrarlos y obtener las contraseñas en texto claro, las cuales podrían utilizarse para acceder al controlador de placa base y realizar diversas acciones, incluyendo apagar los sistemas. Esto provocaría una pérdida de disponibilidad de los servicios alojados en dichos sistemas.
+#### Probabilidad: Bajo
+Si bien obtener los password hashes es sencillo, las contraseñas en uso tendrían que ser débiles para poder ser descifradas. {==OPTION==} Este fue el caso, como se comenta en la sección {==XREFWeakIPMIPassword==}.
+#### Recomendación
+Dado que esta es una vulnerabilidad en la especificación IPMI, no existe solución para la divulgación de hashes de usuarios. Por lo tanto, es muy importante que se utilicen contraseñas fuertes en las cuentas administrativas. Además, se recomienda deshabilitar IPMI si no es necesario. Si se requiere IPMI, se debe garantizar que el acceso esté restringido únicamente a estaciones de trabajo de gestión de confianza a nivel de firewall, como se comenta en la sección {==XREFInsufficientNetworkSegregation==}.

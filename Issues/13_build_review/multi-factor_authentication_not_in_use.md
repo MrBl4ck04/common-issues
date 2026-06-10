@@ -2,19 +2,19 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Multi-Factor Authentication Not in Use
-{==Best practices|NCSC==} suggest to use a secondary credential mechanism in order to unlock the device after booting, such as Windows Hello for Business. Windows Hello for Business allows a user to log in with a PIN code or biometrics linked to the device. In this way a strong multi-factor authentication mechanism is enforced.
+### Autenticación Multifactor No Utilizada
+{==Best practices|NCSC==} recomiendan utilizar un mecanismo de credencial secundario para desbloquear el dispositivo tras el arranque, como Windows Hello for Business. Windows Hello for Business permite al usuario iniciar sesión con un código PIN o datos biométricos vinculados al dispositivo, aplicando así un mecanismo de autenticación multifactor robusto.
 
-Although a PIN could be seen to be similar to a password, with Windows Hello for Business it allows the following features:
+Aunque un PIN pueda parecer similar a una contraseña, Windows Hello for Business ofrece las siguientes características:
 
- * PIN is tied to the device, meaning that the PIN cannot be used anywhere except on that specific device. If a PIN is compromised it cannot be easily re-used by an attacker.
- * PIN can be backed by hardware (TPM), which includes multiple physical security mechanisms to make it tamper resistant, and malicious software is unable to tamper with the security functions of the TPM.
- * PIN can be complex and subject to the same level of restrictions and policies as a password.
-#### Impact: Medium
-If multi-factor authentication is not in use, an attacker gaining access to the user's password will be able to authenticate as that user on any machine connected to the network.
-#### Likelihood: Medium
-An attacker would need to have a valid password in order to exploit the lack of multi-factor authentication.
-#### Recommendation
-Consider the use of multi-factor authentication, such as Windows Hello for Business, for user devices. Further information on Windows Hello for Business can be found at the following Microsoft article:
+ * El PIN está vinculado al dispositivo, lo que significa que no puede utilizarse en ningún otro lugar fuera de ese dispositivo específico. Si un PIN es comprometido, no puede ser reutilizado fácilmente por un atacante.
+ * El PIN puede estar respaldado por hardware (TPM), que incluye múltiples mecanismos de seguridad física para hacerlo resistente a manipulaciones; el software malicioso no puede interferir con las funciones de seguridad del TPM.
+ * El PIN puede ser complejo y estar sujeto al mismo nivel de restricciones y políticas que una contraseña.
+#### Impacto: Medio
+Un atacante que obtenga acceso a la contraseña de un usuario podría autenticarse como dicho usuario en cualquier máquina conectada a la red. Esto podría resultar en el acceso no autorizado a sistemas y datos sensibles de la organización.
+#### Probabilidad: Medio
+Un atacante necesitaría disponer de una contraseña válida para aprovechar la ausencia de autenticación multifactor.
+#### Recomendación
+Se recomienda considerar el uso de autenticación multifactor, como Windows Hello for Business, para los dispositivos de usuario. Se puede encontrar más información sobre Windows Hello for Business en el siguiente artículo de Microsoft:
 
 [https://docs.microsoft.com/en-us/windows/access-protection/hello-for-business/hello-identity-verification]()

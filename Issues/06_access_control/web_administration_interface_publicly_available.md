@@ -3,21 +3,21 @@ category: "APP-CNF"
 cvss: "N/A"
 report_on_external_network_test: true
 ---
-### Web Administration Interface Publicly Available
-The administrative login {pages are||page is} publicly available on the affected site{s||} above through the following URL{s||}:
+### Interfaz de Administración Web Disponible Públicamente
+{Las páginas de inicio de sesión administrativo están||La página de inicio de sesión administrativo está} disponible{||s} públicamente en {los sitios afectados||el sitio afectado} a través de {las siguientes URLs||la siguiente URL}:
 
 {==URL==}
 
 {==SCREENSHOT==}
-#### Impact: Medium
-An attacker who manages to obtain valid credentials, for example through social engineering or a brute-force attack, could take administrative control of the website.
-#### Likelihood: Low
-{==OPTION==} This is the default administrative page for {==SOFTWARE==} {==OR==} This page would be quickly identified. However, an attacker would require valid credentials to be able to proceed further. Another vulnerability, such as weak administrative credentials or a software flaw, would be required to exploit this issue. {==OPTION==} During testing, no weak credentials were found.
+#### Impacto: Medio
+Un atacante que logre obtener credenciales válidas, por ejemplo mediante ingeniería social o un ataque de fuerza bruta, podría tomar el control administrativo del sitio web.
+#### Probabilidad: Bajo
+{==OPTION==} Esta es la página administrativa predeterminada para {==SOFTWARE==} {==OR==} Esta página sería identificada rápidamente. Sin embargo, un atacante requeriría credenciales válidas para poder continuar. Se requeriría otra vulnerabilidad, como credenciales administrativas débiles o una falla de software, para explotar este problema. {==OPTION==} Durante las pruebas, no se encontraron credenciales débiles.
 
-{==OPTION==} The website has additional security controls, including CAPTCHA and account lockout, which would reduce the chance of a successful brute-force attack against administrative credentials.
-#### Recommendation
-Consider restricting access to this service by allowlisting specific, trusted IP addresses that are used for administration of the site.
+{==OPTION==} El sitio web cuenta con controles de seguridad adicionales, incluyendo CAPTCHA y bloqueo de cuentas, lo que reduciría la posibilidad de un ataque de fuerza bruta exitoso contra las credenciales administrativas.
+#### Recomendación
+Se recomienda restringir el acceso a este servicio mediante la inclusión en lista blanca de direcciones IP específicas y de confianza que se utilizan para la administración del sitio.
 
-{==OPTION==} As a minimum, ensure that account lockout is in place as a defence against password guessing attacks and that administrative accounts use strong and complex passwords which are compliant with {==CLIENT==} password policies. {==OPTION IF known not to be in place, XREF to related policies==}
+{==OPTION==} Como mínimo, asegurarse de que el bloqueo de cuentas esté implementado como defensa contra ataques de adivinanza de contraseñas y que las cuentas administrativas utilicen contraseñas fuertes y complejas que cumplan con las políticas de contraseñas de {==CLIENT==}. {==OPTION IF known not to be in place, XREF to related policies==}
 
-{==OPTION==} Note that having a web administration interface on the same domain as the website can allow any cross-site scripting vulnerabilities in the administered website to be used to target a website administrator and perform actions on the administration interface on their behalf (see section {==XREF==}).
+{==OPTION==} Tenga en cuenta que contar con una interfaz de administración web en el mismo dominio que el sitio web puede permitir que cualquier vulnerabilidad de cross-site scripting en el sitio web administrado sea utilizada para atacar a un administrador del sitio web y realizar acciones en la interfaz de administración en su nombre (véase la sección {==XREF==}).

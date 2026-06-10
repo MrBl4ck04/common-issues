@@ -2,25 +2,25 @@
 category: "PRC"
 cvss: "5.8"
 ---
-### Document Metadata Information Leakage
-Publicly accessible documents, including many indexed by search engines such as Google or Bing, reveal internal and potentially sensitive information as part of their metadata. The following information was extracted from publicly accessible documents by utilising the following Google query, as well as browsing the website:
+### Filtración de Información en Metadatos de Documentos
+Los documentos de acceso público, incluyendo muchos indexados por motores de búsqueda como Google o Bing, revelan información interna y potencialmente sensible como parte de sus metadatos. La siguiente información fue extraída de documentos de acceso público mediante la siguiente consulta de Google, así como la navegación por el sitio web:
 
 ```
 site:{==URL==} (filetype:pdf {==OR filetype:docx etc==})
 ```
 
-Information Type
-Examples
+Tipo de Información
+Ejemplos
 {==Information Type==}
 {==Examples==}
-#### Impact: Low
-Unnecessary information is revealed that could aid an attacker in forming an attack strategy.
-#### Likelihood: Medium
-This information can easily be gathered by means of a carefully crafted Google query, and by examining the metadata of any retrieved documents.
-#### Recommendation
-Ensure that the metadata of published documentation is appropriately sanitised. Most word processing applications will provide the facility to do this automatically.
+#### Impacto: Bajo
+Se revela información innecesaria que podría ayudar a un atacante a formular una estrategia de ataque.
+#### Probabilidad: Medio
+Esta información puede recopilarse fácilmente mediante una consulta cuidadosamente elaborada en Google y examinando los metadatos de los documentos obtenidos.
+#### Recomendación
+Se recomienda que los metadatos de los documentos publicados sean correctamente saneados antes de su publicación. La mayoría de las aplicaciones de procesamiento de texto ofrecen la posibilidad de hacerlo de forma automática.
 
-The following links provide more information for Microsoft Office and Adobe products:
+Los siguientes enlaces proporcionan más información para productos de Microsoft Office y Adobe:
 
 [https://support.office.com/en-gb/article/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks-356b7b5d-77af-44fe-a07f-9aa4d085966f]()
 [https://helpx.adobe.com/uk/acrobat/using/removing-sensitive-content-pdfs.html]()

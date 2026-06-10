@@ -2,13 +2,13 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Java Browser Plugin Enabled
-The Java browser plugin was found to be enabled on the affected system{s||} listed above.
-#### Impact: High
-There have been a large number of high-profile attacks against a wide range of people and organisations in recent years through Java browser extensions. Successful exploitation of this issue could allow an external attacker to compromise systems in the internal network and gain access to sensitive information, or could result in malware being introduced into the internal network.
-#### Likelihood: Medium
-Attacks against Java browser plugins have received a large volume of press coverage and are generally very popular for targeted and untargeted malware campaigns. This issue makes client-side attacks against {==CLIENTNAME==} staff more likely, as Java based exploits are well-known and publicly available. {==OPTION==} Additionally, the version of Java installed was found to be out of date and unsupported (see section {==XREFOldJava==}).
-#### Recommendation
-If possible, disable this browser plugin. On systems where it is required, ensure that it is kept up to date, and that it is only enabled for specifically allowlisted websites. The following article contains recommendations on how to reduce the risks of the Java browser plugin:
+### Plugin de Java para el Navegador Habilitado
+Se encontró que el plugin de Java para el navegador estaba habilitado en el sistema{s||} afectado listado anteriormente.
+#### Impacto: Alto
+En los últimos años ha habido una gran cantidad de ataques de alto perfil contra una amplia variedad de personas y organizaciones a través de extensiones de Java para el navegador. Una explotación exitosa de este problema podría permitir a un atacante externo comprometer sistemas en la red interna y obtener acceso a información sensible, o podría resultar en la introducción de malware en la red interna.
+#### Probabilidad: Medio
+Los ataques contra plugins de Java para el navegador han recibido una gran cobertura mediática y son generalmente muy populares en campañas de malware dirigidas y no dirigidas. Este problema hace más probable los ataques del lado del cliente contra el personal de {==CLIENTNAME==}, ya que los exploits basados en Java son bien conocidos y están disponibles públicamente. {==OPTION==} Además, se encontró que la versión de Java instalada está desactualizada y sin soporte (véase la sección {==XREFOldJava==}).
+#### Recomendación
+Se recomienda deshabilitar este plugin del navegador cuando sea posible. En los sistemas donde sea necesario, asegúrese de mantenerlo actualizado y que solo esté habilitado para sitios web específicamente incluidos en la lista de permitidos. El siguiente artículo contiene recomendaciones sobre cómo reducir los riesgos del plugin de Java para el navegador:
 
 [https://www.dionach.com/blog/minimising-the-risk-of-using-java]()

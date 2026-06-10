@@ -2,13 +2,13 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Inconsistent Installation of Windows Updates
-The affected servers {were||was} seen to have the latest Windows updates installed at the time of testing; however inspection of the update history showed that no updates have been installed between the {==DATE==} and the {==DATE==}:
+### Instalación Inconsistente de Actualizaciones de Windows
+Los servidores afectados {tenían||tenía} instaladas las últimas actualizaciones de Windows en el momento de las pruebas; sin embargo, la inspección del historial de actualizaciones mostró que no se instalaron actualizaciones entre el {==DATE==} y el {==DATE==}:
 
 {==SCREENSHOT==}
-#### Impact: High
-The server{s||} received no updates for approximately {==NUMBER==} months, and as such became increasingly vulnerable during this time to both remote exploitation and local privilege escalation.
-#### Likelihood: High
-A large number of vulnerabilities were published during this period, some of which had public exploit code available. {==OPTION==} Automatic updates are not configured on the server{s||}, which suggests that these updates were manually installed, and that this issue is likely to re-occur in future.
-#### Recommendation
-Review existing patch management processes to ensure that updates are installed consistently and in a timely manner; for example as part of a monthly patching cycle. Consider also carrying out regular authenticated vulnerability scanning of the systems in order to identify missing updates.
+#### Impacto: Alto
+El servidor{s||} no recibió actualizaciones durante aproximadamente {==NUMBER==} meses, lo que lo hizo progresivamente más vulnerable durante ese período a la explotación remota y a la escalada de privilegios local.
+#### Probabilidad: Alto
+Durante ese período se publicaron un gran número de vulnerabilidades, algunas de las cuales tenían código de exploit público disponible. {==OPTION==} Las actualizaciones automáticas no están configuradas en el servidor{s||}, lo que sugiere que estas actualizaciones fueron instaladas manualmente y que este problema probablemente se repetirá en el futuro.
+#### Recomendación
+Se recomienda revisar los procesos de gestión de parches existentes para garantizar que las actualizaciones se instalen de forma consistente y oportuna, por ejemplo como parte de un ciclo de parcheo mensual. Se sugiere también realizar análisis de vulnerabilidades autenticados periódicamente en los sistemas para identificar actualizaciones pendientes.

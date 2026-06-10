@@ -2,20 +2,20 @@
 category: "NET"
 cvss: "9.3"
 ---
-### Broadcast Protocols Enabled
-A sample review of the systems in scope and analysis of the traffic showed that NetBIOS over TCP/IP, Link-Local Multicast Name Resolution (LLMNR) and multicast DNS (mDNS) were enabled. These protocols are used by Windows systems to send broadcast messages on the network when DNS requests fail, for example requests for the "wpad" (Web Proxy Auto-Discovery Protocol) domain which is requested by default when Internet Explorer is opened on a system without the Microsoft MS16-077 patch installed.
+### Protocolos de Difusión Habilitados
+Una revisión de los sistemas en alcance y el análisis del tráfico de red mostraron que NetBIOS sobre TCP/IP, Link-Local Multicast Name Resolution (LLMNR) y multicast DNS (mDNS) estaban habilitados. Estos protocolos son utilizados por sistemas Windows para enviar mensajes de difusión en la red cuando las solicitudes DNS fallan, por ejemplo, solicitudes del dominio "wpad" (Web Proxy Auto-Discovery Protocol), que se solicita de forma predeterminada cuando se abre Internet Explorer en un sistema sin el parche Microsoft MS16-077 instalado.
 
-As a result, an attacker can reply to broadcast messages in order to capture the NTLM challenge responses which contain users' password hashes. The captured password hashes can be cracked offline with dictionary attacks or used to perform SMB relay attacks, in other words, they could be re-used to authenticate on systems which have SMB signing disabled (see section {==XREFtoSMBSigningDisabled==}).
+Como resultado, un atacante puede responder a los mensajes de difusión para capturar las respuestas de desafío NTLM, las cuales contienen los password hashes de los usuarios. Los password hashes capturados pueden ser descifrados de forma offline mediante ataques de diccionario, o utilizarse para realizar ataques de relay SMB; es decir, podrían reutilizarse para autenticarse en sistemas donde la firma SMB está deshabilitada (ver sección {==XREFtoSMBSigningDisabled==}).
 
-The following image shows that default settings to request "wpad" domain were enabled on the domain controller {==HOSTNAME (IP ADDRESS)==}.
-
-{==ADDSCREENSHOT==}
-
-Furthermore, the NetBIOS over TCP/IP and LLMNR settings were enabled, as shown in the images below:
+La siguiente imagen muestra que los ajustes predeterminados para solicitar el dominio "wpad" estaban habilitados en el controlador de dominio {==HOSTNAME (IP ADDRESS)==}.
 
 {==ADDSCREENSHOT==}
 
-{==OPTION==} Using a well-known tool, Responder, it was possible to capture {NetNTLMv2 hashes||a NetNTLMv2 hash} for the following {accounts||account}. Please note that the password {hashes have||hash has} been masked in the output below.
+Además, los ajustes de NetBIOS sobre TCP/IP y LLMNR estaban habilitados, como se muestra en las imágenes a continuación:
+
+{==ADDSCREENSHOT==}
+
+{==OPTION==} Utilizando una herramienta conocida, Responder, fue posible capturar {NetNTLMv2 hashes||un NetNTLMv2 hash} de las siguientes {cuentas||cuenta}. Se indica que el password {hashes han||hash ha} sido enmascarado{s||} en la salida a continuación.
 
 $ responder -I eth0
 ```
@@ -23,15 +23,15 @@ $ responder -I eth0
 USERNAME IN BOLD:HOSTNAME:CHALLENGE:MASKED/TRUNCATED HASH
 ```
 
-{==OPTION==} As {these users had weak passwords||this user had a weak password} (see section {==XREFWeakPasswords==}), it was possible to crack the password {hashes||hash} and obtain the {passwords||password} in clear text.
-#### Impact: Medium
-NTLM challenge responses can be captured by an attacker on the internal {==DOMAIN==} network. These responses contain users' password hashes which can be cracked offline or {==OPTION==} used to authenticate against systems that do not enforce SMB signing (see section {==XREFtoSMBSigningDisabled==}). As a result, an attacker can compromise users that have weak passwords, including privileged accounts or obtain operating system access on a large number of systems.
-#### Likelihood: High
-A number of tools that perform and automate this attack are publicly available {==OPTION==} and there is no segregation between different subnets of the {==CLIENTNAME==} internal network (see section {==XREFNetworkSegregation==}). {==OPTION==} A large number of privileged accounts have weak passwords (see section {==XREFWeakAdministratorPasswords==}) and were seen to be used on a daily basis (see section {==XREFInsufficientPrivilegeSeparation==}).
-#### Recommendation
-Where possible, NetBIOS over TCP/IP, LLMNR, and mDNS protocols should be disabled and {==only the IPv4==} DNS protocol should be used instead. Please note that this may affect applications that depend only on those protocols. For example, the "Computer Browser" service and the "net view" command will not be able to produce the list of visible internal systems. Consider testing these settings on a staging environment before enabling them on production systems.
+{==OPTION==} Como {estos usuarios tenían contraseñas débiles||este usuario tenía una contraseña débil} (ver sección {==XREFWeakPasswords==}), fue posible descifrar {los password hashes||el password hash} y obtener {las contraseñas||la contraseña} en texto claro.
+#### Impacto: Medio
+Las respuestas de desafío NTLM pueden ser capturadas por un atacante en la red interna {==DOMAIN==}. Estas respuestas contienen los password hashes de los usuarios, los cuales pueden ser descifrados de forma offline o {==OPTION==} utilizados para autenticarse contra sistemas que no exigen la firma SMB (ver sección {==XREFtoSMBSigningDisabled==}). Como resultado, un atacante puede comprometer a usuarios con contraseñas débiles, incluyendo cuentas privilegiadas, u obtener acceso al sistema operativo en un gran número de sistemas.
+#### Probabilidad: Alto
+Existen múltiples herramientas públicas que realizan y automatizan este ataque {==OPTION==} y no existe segregación entre las distintas subredes de la red interna de {==CLIENTNAME==} (ver sección {==XREFNetworkSegregation==}). {==OPTION==} Un gran número de cuentas privilegiadas tienen contraseñas débiles (ver sección {==XREFWeakAdministratorPasswords==}) y se ha observado que se utilizan diariamente (ver sección {==XREFInsufficientPrivilegeSeparation==}).
+#### Recomendación
+En la medida de lo posible, se recomienda deshabilitar los protocolos NetBIOS sobre TCP/IP, LLMNR y mDNS, y utilizar en su lugar {==solo el protocolo IPv4==} DNS. Tenga en cuenta que esto podría afectar a aplicaciones que dependen únicamente de estos protocolos. Por ejemplo, el servicio "Computer Browser" y el comando "net view" no podrán generar la lista de sistemas internos visibles. Se sugiere probar estos cambios en un entorno de pruebas antes de aplicarlos en sistemas en producción.
 
-NetBIOS over TCP/IP can be disabled in several ways:
+NetBIOS sobre TCP/IP puede deshabilitarse de varias formas:
 
 Group Policy
 ```
@@ -49,13 +49,13 @@ wmic nicconfig where TcpipNetbiosOptions=0 call SetTcpipNetbios 2
 wmic nicconfig where TcpipNetbiosOptions=1 call SetTcpipNetbios 2
 ```
 
-LLMNR can be disabled through Group Policy by enabling the following setting:
+LLMNR puede deshabilitarse mediante Group Policy activando la siguiente configuración:
 
 ```
 Computer Configuration > Policies > Administrative Templates > Network > DNS Client > Turn off Multicast Name Resolution
 ```
 
-mDNS can be disabled through a Group Policy Object to create a registry key:
+mDNS puede deshabilitarse mediante un objeto de Group Policy para crear una clave de registro:
 
 ```
 Action: Create
@@ -66,4 +66,4 @@ Value type: REG_DWORD
 Value data: 0
 ```
 
-{==OPTION==} Furthermore, segregate the internal network by isolating subnets based on functionality and sensitivity levels (see section {==XREF==}).
+{==OPTION==} Además, se recomienda segmentar la red interna aislando las subredes según su funcionalidad y nivel de sensibilidad (ver sección {==XREF==}).

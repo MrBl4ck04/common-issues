@@ -2,35 +2,35 @@
 category: CNF
 cvss: TBA
 ---
-### AWS Security Features Not Enabled
-Inspection of the AWS account indicated that a number of AWS services designed to aid with hardening the environment and identifying security weaknesses within it, collecting logs and receiving alerts for potentially unwanted incidents have not been configured. Further details are provided in the subsections below.
+### Características de Seguridad de AWS No Habilitadas
+La inspección de la cuenta de AWS indicó que varios servicios de AWS diseñados para reforzar el entorno, identificar debilidades de seguridad, recopilar registros y recibir alertas sobre posibles incidentes no deseados no han sido configurados. Se proporcionan más detalles en las subsecciones a continuación.
 
 {==NOTE: Every Subsection below is an OPTION and MAY require heavy modifications. Always review these services accordingly and discuss them with the customer as they may be doing stuff differently and not see the value in them (especially Macie/GuardDuty) and may have reviewed them and not require them as they incur costs==}
 
 {==CloudTrail==}
-{==OPTION1==}Although CloudTrail is configured for the main {==XREF==} account, it is not configured in line with security best practices to ensure sufficient logging and monitoring of the environment (see section {==XREF_AWS_Insufficient_Logging_and_Monitoring==}).
+{==OPTION1==} Aunque CloudTrail está configurado para la cuenta principal {==XREF==}, no está configurado siguiendo las mejores prácticas de seguridad para garantizar un registro y monitoreo suficientes del entorno (véase la sección {==XREF_AWS_Insufficient_Logging_and_Monitoring==}).
 
 {==Trusted Advisor==}
-Although AWS Trusted Advisor was being used to validate the security posture of the environment, a number of recommended actions may have not been acted upon{==, including IAM access key rotation (see section {==XREF==})==}:
+Aunque AWS Trusted Advisor se utilizaba para validar la postura de seguridad del entorno, varias acciones recomendadas pueden no haber sido ejecutadas{==, incluida la rotación de claves de acceso IAM (véase la sección {==XREF==})==}:
 
 {==SCREENSHOT==}
 
 {==Inspector==}
-Amazon Inspector did not appear to be in use. Inspector automatically assesses Amazon applications and services for misconfigurations, vulnerabilities, or missing security controls.
+Amazon Inspector no parecía estar en uso. Inspector evalúa automáticamente las aplicaciones y servicios de Amazon en busca de configuraciones incorrectas, vulnerabilidades o controles de seguridad faltantes.
 
 {==Macie==}
-{==OPTION: If they use S3 with possibility of PII leakage==}Amazon Macie was not configured. Macie is an AWS managed data security and privacy service that aims to identify and alert on any sensitive data exposure affecting S3 buckets.
+{==OPTION: If they use S3 with possibility of PII leakage==} Amazon Macie no estaba configurado. Macie es un servicio administrado de seguridad y privacidad de datos de AWS que tiene como objetivo identificar y alertar sobre cualquier exposición de datos sensibles que afecte a los buckets S3.
 
 {==GuardDuty==}
-Amazon GuardDuty was not seen to be enabled. GuardDuty is a threat detection service that acts similarly to an IDS, continuously monitoring network and API activities aiming to identify malicious activities and security events.
+Amazon GuardDuty no estaba habilitado. GuardDuty es un servicio de detección de amenazas que funciona de manera similar a un IDS, monitoreando continuamente las actividades de red y API con el objetivo de identificar actividades maliciosas y eventos de seguridad.
 
 {==WAF & Shield==}
-Inspection of the Amazon WAF panel indicated that it has not been configured for all relevant services running in the environment such as the API Gateways serving the lambda functions.
-#### Impact: Medium
-{==OPTION==}Undiscovered misconfigurations, vulnerabilities and data exposure would widen the attack surface and could lead to security weaknesses that could be exploited by attackers. {==OPTION==}Insufficient monitoring, alerting, and automated incident response could result in security incidents not being identified and responded to in a timely manner. {==OPTION==}Lack of WAF protection on web applications would aid attackers in looking for vulnerabilities affecting the web applications.
-#### Likelihood: Low
-It is likely that misconfigurations, data exposure and other vulnerabilities might not be promptly identified, especially if security assessments are not being regularly performed. Insufficient monitoring and alerting would only become an issue if a security incident was to occur.
-#### Recommendation
-{==OPTION==}Consider reviewing and configuring the above AWS security features to increase security coverage with a focus on improving logging and alerting with the use of CloudTrail and CloudWatch as discussed in section {==XREF==}. Additionally, ensure that the information from such security features is regularly monitored and reviewed and acted upon.
+La inspección del panel de Amazon WAF indicó que no ha sido configurado para todos los servicios relevantes que se ejecutan en el entorno, como los API Gateways que sirven las funciones lambda.
+#### Impacto: Medio
+{==OPTION==} Las configuraciones incorrectas, vulnerabilidades y exposiciones de datos sin detectar ampliarían la superficie de ataque y podrían dar lugar a debilidades de seguridad que podrían ser explotadas por atacantes. {==OPTION==} Un monitoreo, alertas y respuesta automatizada a incidentes insuficientes podrían resultar en que los incidentes de seguridad no sean identificados ni atendidos de manera oportuna. {==OPTION==} La falta de protección WAF en las aplicaciones web facilitaría a los atacantes la búsqueda de vulnerabilidades que las afecten.
+#### Probabilidad: Bajo
+Es probable que las configuraciones incorrectas, la exposición de datos y otras vulnerabilidades no sean identificadas de manera oportuna, especialmente si no se realizan evaluaciones de seguridad con regularidad. El monitoreo y las alertas insuficientes solo representarían un problema si ocurriera un incidente de seguridad.
+#### Recomendación
+{==OPTION==} Se recomienda revisar y configurar las características de seguridad de AWS mencionadas anteriormente para aumentar la cobertura de seguridad, con especial énfasis en mejorar el registro y las alertas mediante el uso de CloudTrail y CloudWatch, tal como se analiza en la sección {==XREF==}. Asegúrese además de que la información proveniente de estas características de seguridad sea monitoreada, revisada y gestionada de manera regular.
 
-Please note that many of these security features will incur costs. It is recommended that the organisation periodically reviews these models using a risk assessment and cost-benefit analysis to determine whether the current security controls in place are sufficient, or whether additional security improvements offered by additional paid services justify the respective increase in costs.
+Tenga en cuenta que muchas de estas características de seguridad generan costos adicionales. Se recomienda que la organización revise periódicamente estos modelos mediante una evaluación de riesgos y un análisis de costo-beneficio para determinar si los controles de seguridad actuales son suficientes, o si las mejoras de seguridad adicionales ofrecidas por los servicios de pago adicionales justifican el incremento respectivo en los costos.

@@ -2,17 +2,17 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Apache Tomcat Sample and Documentation Pages
-The affected system{s||} {were||was} found to contain the default Tomcat documentation and sample files.
+### Páginas de Muestra y Documentación de Apache Tomcat
+{Los sistemas afectados||El sistema afectado} {contienen||contiene} los archivos de documentación y muestra predeterminados de Tomcat.
 
-The following Tomcat server{s were|| was} found to contain the default Tomcat documentation only:
+{Los siguientes servidores Tomcat||El siguiente servidor Tomcat} {contienen||contiene} únicamente la documentación predeterminada de Tomcat:
 
 {==URLs==}
-#### Impact: Low
-Default pages indicate that the server{s have|| has} not been sufficiently hardened, and the Tomcat sample files have historically been a common source of vulnerabilities. The Tomcat documentation pages also reveal the version of Tomcat in use. {==OPTION==} Note that this version of Tomcat appeared to be outdated, as discussed in section {==XREFOldTomcat==}.
-#### Likelihood: Medium
-The default pages are available in standard locations and automated vulnerability scanners will detect this issue. No vulnerabilities were discovered in the default pages{==, other than those identified elsewhere in this report (see section XREFTomcatSampleFileXSS)==}.
-#### Recommendation
-Remove the default pages from the server{s||}. The following OWASP guide provides further information related to hardening Tomcat:
+#### Impacto: Bajo
+Las páginas predeterminadas indican que {los servidores no han||el servidor no ha} sido suficientemente reforzado, y los archivos de muestra de Tomcat han sido históricamente una fuente común de vulnerabilidades. Las páginas de documentación de Tomcat también revelan la versión de Tomcat en uso. {==OPTION==} Nótese que esta versión de Tomcat parece estar desactualizada, como se discute en la sección {==XREFOldTomcat==}.
+#### Probabilidad: Medio
+Las páginas predeterminadas están disponibles en ubicaciones estándar y los escáneres de vulnerabilidades automatizados detectarán este problema. No se descubrieron vulnerabilidades en las páginas predeterminadas{==, a excepción de las identificadas en otras partes de este informe (ver sección XREFTomcatSampleFileXSS)==}.
+#### Recomendación
+Eliminar las páginas predeterminadas del {servidor||los servidores}. La siguiente guía de OWASP proporciona información adicional sobre el reforzamiento de Tomcat:
 
 [https://www.owasp.org/index.php/Securing_tomcat]()

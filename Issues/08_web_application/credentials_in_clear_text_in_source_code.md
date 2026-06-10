@@ -3,18 +3,18 @@ category: "APP-ATH"
 cvss: "TBC"
 report_on_external_network_test: true
 ---
-### Credentials in Clear Text in Source Code
-Usernames and passwords were found in clear text in the source code of the {==XML==} file{s||} listed below. {==OPTION:==} Please note that {these files are||this file is} available anonymously as discussed in issue {==XREF==}.
+### Credenciales en Texto Claro en el Código Fuente
+Se encontraron nombres de usuario y contraseñas en texto claro en el código fuente de {los||el} archivo{||s} {==XML==} listados a continuación. {==OPTION:==} Tenga en cuenta que {estos archivos están||este archivo está} disponible{||s} de forma anónima como se discute en el problema {==XREF==}.
 
 {==URLs==}
 ```
 {==Source Code==}
 ```
 
-{==OPTION:==} Dionach were not able to use these credentials to gain access to websites or systems within the scope of the penetration test. However, these credentials could be valid on other {==CLIENTNAME==}'s systems that are not in the scope. Please note that further files may contain passwords that are not listed above.
-#### Impact: High
-An attacker getting access to {these files||this file} could be able to login on other {==CLIENTNAME==}'s systems or websites. Users commonly use the same password for different applications or websites.
-#### Likelihood: Medium
-Any {==ROLE:authenticated/anonymous==} user can easily exploit this issue. {==OPTION==} An anonymous attacker would first need to identify the vulnerable file{s||}; this would be straightforward with a directory brute-forcing tool.
-#### Recommendation
-Remove {these files||this file} if {they are||it is} not required. Otherwise configure the web application so that sensitive information is not stored in clear text.
+{==OPTION:==} No fue posible utilizar estas credenciales para obtener acceso a sitios web o sistemas dentro del alcance de la prueba de penetración. Sin embargo, estas credenciales podrían ser válidas en otros sistemas de {==CLIENTNAME==} que no están dentro del alcance. Tenga en cuenta que pueden existir otros archivos que contengan contraseñas no listadas anteriormente.
+#### Impacto: Alto
+Un atacante que obtenga acceso a {estos archivos||este archivo} podría iniciar sesión en otros sistemas o sitios web de {==CLIENTNAME==}. Es común que los usuarios utilicen la misma contraseña para diferentes aplicaciones o sitios web.
+#### Probabilidad: Medio
+Cualquier usuario {==ROLE:autenticado/anónimo==} puede explotar fácilmente este problema. {==OPTION==} Un atacante anónimo primero necesitaría identificar {los archivos vulnerables||el archivo vulnerable}; esto sería sencillo con una herramienta de fuerza bruta de directorios.
+#### Recomendación
+Se recomienda eliminar {estos archivos||este archivo} si no {son||es} necesario{||s}. De lo contrario, configurar la aplicación web para que la información sensible no se almacene en texto claro.

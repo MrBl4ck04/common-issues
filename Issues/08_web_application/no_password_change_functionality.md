@@ -2,11 +2,11 @@
 category: "APP-ATH"
 cvss: "N/A"
 ---
-### No Password Change Functionality
-The affected website{s||} {do|does} not provide functionality for users to change their passwords.
-#### Impact: Medium
-Users may not be able to change their password in the event that they are compromised which could allow an unauthorised user to access their account.
-#### Likelihood: Low
-An attacker would need to compromise an account on the website either through a brute-force attack to obtain weak passwords (see section {==XREF NoAccountLockoutOrPasswordComplexity==}), by exploiting another vulnerability in the website {==such as the cross-site scripting/SQL injection vulnerability discussed in section XREF==}, or through the use of a social engineering attack. Additionally, an attacker may be able to find leaked passwords which have been used on other websites.  {==OPTION==} Users could {==use the forgotten password functionality or==} contact the service desk to reset their passwords.
-#### Recommendation
-Implement functionality to allow users to change their passwords. {==OPTION==} A password complexity policy should be enforced for new passwords (see section {==XREF==}), and users should be required to enter their current password in order to change it.
+### Sin Funcionalidad de Cambio de Contraseña
+El sitio web afectado{s||} {do|does} no proporciona funcionalidad para que los usuarios cambien sus contraseñas.
+#### Impacto: Medio
+Los usuarios podrían no poder cambiar su contraseña en caso de que esta sea comprometida, lo que podría permitir a un usuario no autorizado acceder a su cuenta.
+#### Probabilidad: Bajo
+Un atacante necesitaría comprometer una cuenta en el sitio web ya sea mediante un ataque de fuerza bruta para obtener contraseñas débiles (véase la sección {==XREF NoAccountLockoutOrPasswordComplexity==}), explotando otra vulnerabilidad en el sitio web {==such as the cross-site scripting/SQL injection vulnerability discussed in section XREF==}, o mediante un ataque de ingeniería social. Adicionalmente, un atacante podría encontrar contraseñas filtradas utilizadas en otros sitios web. {==OPTION==} Los usuarios podrían {==usar la funcionalidad de contraseña olvidada o==} contactar al servicio de soporte para restablecer sus contraseñas.
+#### Recomendación
+Se recomienda implementar funcionalidad que permita a los usuarios cambiar sus contraseñas. {==OPTION==} Se debe aplicar una política de complejidad de contraseñas para las nuevas contraseñas (véase la sección {==XREF==}), y se debe requerir a los usuarios que ingresen su contraseña actual para poder cambiarla.

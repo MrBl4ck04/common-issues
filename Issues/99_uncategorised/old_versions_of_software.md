@@ -43,22 +43,22 @@ generation:
       ),
     ].join("\n");
 ---
-### Old Versions of Software
-This is a generated helper issue which attempts to pull old versions of software from nessus based on issues containing the text "Installed version" or "Remote version".
+### Versiones Antiguas de Software
+Este es un problema auxiliar generado automáticamente que intenta extraer versiones antiguas de software desde Nessus basándose en problemas que contienen el texto "Installed version" o "Remote version".
 
-It is recommended to:
+Se recomienda:
 
-* Double check the flagged issues. You may need to remove any that are incorrect or inappropriate as well as add any from Nessus that did not contain the text "Installed version" or "Remote version".
-* Copy the table to a text editor and use find replace to change issue titles to the correct software names.
-* Use `cat | uniq` or your perferred method to remove duplicate rows.
-* Report the table as appropriate. Depending on the length, this could be in your own old version issue, as an appendix, or as a spreadsheet.
+* Verificar los problemas marcados. Es posible que sea necesario eliminar los que sean incorrectos o inapropiados, así como agregar los de Nessus que no contenían el texto "Installed version" o "Remote version".
+* Copiar la tabla a un editor de texto y usar buscar y reemplazar para cambiar los títulos de los problemas a los nombres de software correctos.
+* Usar `cat | uniq` o el método preferido para eliminar filas duplicadas.
+* Reportar la tabla según corresponda. Dependiendo de la longitud, esto podría estar en su propio problema de versión antigua, como un apéndice o como una hoja de cálculo.
 
-Remember Nessus is not very consistent on how it reports issues hence the difficulty in generating a good issue. Be sure to double check your results.
+Recuerde que Nessus no es muy consistente en cómo reporta los problemas, de ahí la dificultad para generar un buen resultado. Asegúrese de verificar sus resultados.
 
 {==PLACEHOLDER==}
-#### Impact: Low
+#### Impacto: Bajo
 N/A
-#### Likelihood: Low
+#### Probabilidad: Bajo
 N/A
-#### Recommendation
+#### Recomendación
 N/A

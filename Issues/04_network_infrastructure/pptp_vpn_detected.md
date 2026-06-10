@@ -2,17 +2,17 @@
 category: "{==APP-DAT/NET==}"
 cvss: "5.3"
 ---
-### PPTP VPN Detected
-{Endpoints||An endpoint} for Point-to-Point Tunnelling Protocol (PPTP) VPN connections {were||was} detected at the affected system{s||} listed above.
+### VPN PPTP Detectado
+{Endpoints||Un endpoint} para conexiones VPN mediante el Protocolo de Tunelización Punto a Punto (PPTP) {fueron detectados||fue detectado} en el sistema{s||} afectado{s||} listado{s||} anteriormente.
 
-PPTP relies on user authentication with the MS-CHAPv2 (Microsoft Challenge Handshake Protocol Version 2), and encryption with the cryptographically weak MPPE (Microsoft Point-to-Point Encryption) algorithm, based on a pre-shared key by default. Further information about the vulnerabilities in PPTP VPNs can be found in the following article:
+PPTP depende de la autenticación de usuarios mediante MS-CHAPv2 (Microsoft Challenge Handshake Protocol Versión 2) y del cifrado con el algoritmo criptográficamente débil MPPE (Microsoft Point-to-Point Encryption), basado por defecto en una clave precompartida. Se puede encontrar más información sobre las vulnerabilidades de las VPN PPTP en el siguiente artículo:
 
 [https://www.schneier.com/academic/pptp/faq.html]()
 
-Most VPN endpoints will also support Layer 2 Tunnelling Protocol with IPsec Encryption (L2TP/IPsec), or SSL VPNs, which are more secure protocols.
-#### Impact: Medium
-Intercepted traffic could be decrypted via a brute-force attack, particularly if a weak pre-shared key is chosen. Additionally, an attacker could use the VPN handshake to obtain valid credentials, and then gain access to the internal network.
-#### Likelihood: Medium
-There are a number of resources available online which report extremely high levels of success in breaking PPTP VPN communication traffic, some with close to 100% success.
-#### Recommendation
-If possible, replace the PPTP VPN endpoint with an L2TP/IPsec, Microsoft DirectAccess or SSL VPN solution.
+La mayoría de los endpoints VPN también soportan el Protocolo de Tunelización de Capa 2 con Cifrado IPsec (L2TP/IPsec) o VPNs SSL, que son protocolos más seguros.
+#### Impacto: Medio
+El tráfico interceptado podría ser descifrado mediante un ataque de fuerza bruta, especialmente si se elige una clave precompartida débil. Adicionalmente, un atacante podría utilizar el handshake de la VPN para obtener credenciales válidas y así ganar acceso a la red interna. Esto podría resultar en el compromiso total de los sistemas internos.
+#### Probabilidad: Medio
+Existen numerosos recursos disponibles en línea que reportan niveles de éxito extremadamente altos al romper el tráfico de comunicaciones de VPN PPTP, algunos con cerca del 100% de efectividad.
+#### Recomendación
+Se recomienda reemplazar el endpoint VPN PPTP por una solución L2TP/IPsec, Microsoft DirectAccess o VPN SSL, si es posible.

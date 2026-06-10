@@ -2,24 +2,24 @@
 category: "PWD"
 cvss: "TBC"
 ---
-### Administrative Password Re-Use
-Variations on the same password were seen to be used in a number of locations.
+### Reutilización de Contraseñas Administrativas
+Se observó que variaciones de la misma contraseña fueron utilizadas en varios lugares.
 
-These included the following:
+Estos incluían los siguientes:
 
- * {==A domain account which was a member of the privileged "Administrators" domain security group==}
- * {==The local "Administrator" account on several of the systems tested==}
- * {==A SQL Server Login==}
- * {==Network infrastructure devices==}
+ * {==Una cuenta de dominio que era miembro del grupo de seguridad de dominio privilegiado "Administrators"==}
+ * {==La cuenta local "Administrator" en varios de los sistemas evaluados==}
+ * {==Un inicio de sesión de SQL Server==}
+ * {==Dispositivos de infraestructura de red==}
 
-{==OPTION==} Discussion with IT staff indicated that variants of this password had been used for a number of years at {==CLIENTNAME==}.
+{==OPTION==} Las conversaciones con el personal de TI indicaron que variantes de esta contraseña habían sido utilizadas durante varios años en {==CLIENTNAME==}.
 
-{==Please note that in many cases these passwords were seen to be relatively weak, as discussed in issues XREF, XREF and XREF.==}
+{==Por favor, tenga en cuenta que en muchos casos estas contraseñas resultaron ser relativamente débiles, como se discute en los problemas XREF, XREF y XREF.==}
 
-{==OPTION==} Note that the password for the local Administrator account was also shared between multiple systems, as discussed in section {==XREFLocalAdministratorPasswordReuse==}.
-#### Impact: High
-An attacker guessing or obtaining the password from any of these locations could potentially compromise other user accounts or {==CLIENTNAME==} resources.
-#### Likelihood: Medium
-Testing an obtained password on multiple systems or user accounts is a common attack strategy. {==OPTION==} Additionally, as the password has been in use for a long time then it is likely to be known by people who no longer work at {==CLIENTNAME==}.
-#### Recommendation
-Avoid using the same password for multiple user accounts and systems where possible, particularly if any of these accounts are granted privileged access to systems or resources.
+{==OPTION==} Nótese que la contraseña de la cuenta de Administrador local también es compartida entre múltiples sistemas, como se discute en la sección {==XREFLocalAdministratorPasswordReuse==}.
+#### Impacto: Alto
+Un atacante que adivine u obtenga la contraseña de cualquiera de estos lugares podría potencialmente comprometer otras cuentas de usuario o recursos de {==CLIENTNAME==}. Esto podría resultar en el compromiso total del entorno.
+#### Probabilidad: Medio
+Probar una contraseña obtenida en múltiples sistemas o cuentas de usuario es una estrategia de ataque habitual. {==OPTION==} Además, dado que la contraseña ha estado en uso durante mucho tiempo, es probable que sea conocida por personas que ya no trabajan en {==CLIENTNAME==}.
+#### Recomendación
+Se recomienda evitar el uso de la misma contraseña para múltiples cuentas de usuario y sistemas, especialmente si alguna de estas cuentas tiene acceso privilegiado a sistemas o recursos.

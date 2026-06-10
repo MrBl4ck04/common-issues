@@ -2,8 +2,8 @@
 category: "PWD"
 cvss: "TBC"
 ---
-### Weak SQL Server Login Passwords
-The following SQL Server instances were seen to have weak passwords. {==In most cases the password was the same as the username for the SQL Server login==}.
+### Contraseñas Débiles en Inicios de Sesión de SQL Server
+Se observó que las siguientes instancias de SQL Server tenían contraseñas débiles. {==En la mayoría de los casos, la contraseña era igual al nombre de usuario del inicio de sesión de SQL Server==}.
 
 HOST
 Username
@@ -11,9 +11,9 @@ Password
 {==HOST==}
 {==Username==}
 {==P******d==}
-#### Impact: Medium
-Anyone on the local network guessing these passwords could connect to the SQL Server instances and access data hosted on them. In some cases they may also be able to execute operating system commands.
-#### Likelihood: High
-Many of the passwords identified would be quickly guessed, particularly by someone with knowledge of internal systems or procedures.
-#### Recommendation
-Unless there is a specific business requirement for SQL Server authentication to be supported, it should be disabled and Windows Integrated Authentication used instead (see section {==XREFSqlServerSupportsMixedMode==}). If SQL Server authentication is required, ensure that all SQL Server logins have passwords which comply with the {==CLIENTNAME==} security policy.
+#### Impacto: Medio
+Cualquier persona en la red local que adivine estas contraseñas podría conectarse a las instancias de SQL Server y acceder a los datos alojados en ellas. En algunos casos, también podrían ejecutar comandos del sistema operativo. Esto podría resultar en la exfiltración de datos sensibles o en el compromiso de los servidores.
+#### Probabilidad: Alto
+Muchas de las contraseñas identificadas serían adivinadas rápidamente, especialmente por alguien con conocimiento de los sistemas o procedimientos internos.
+#### Recomendación
+Se recomienda deshabilitar la autenticación de SQL Server y utilizar la Autenticación Integrada de Windows, a menos que exista un requisito comercial específico para soportar la autenticación de SQL Server (véase la sección {==XREFSqlServerSupportsMixedMode==}). Si la autenticación de SQL Server es necesaria, asegúrese de que todos los inicios de sesión de SQL Server tengan contraseñas que cumplan con la política de seguridad de {==CLIENTNAME==}.

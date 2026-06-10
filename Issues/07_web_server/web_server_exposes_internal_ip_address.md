@@ -2,23 +2,23 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Web Server Exposes Internal IP Address
-The web server{s||} listed above expose{s its|| their} internal IP address{es|| (INTERNALIP)}. This information can be useful to an attacker. {These||This} IP address{es||} can be exposed by sending a single HTTP request to the web server using a tool such as curl:
+### El Servidor Web Expone la Dirección IP Interna
+{Los servidores web||El servidor web} listados anteriormente exponen {su||su} dirección{es IP||} interna{s|| (INTERNALIP)}. Esta información puede ser útil para un atacante. Esta{s||} dirección{es IP||} puede{n||} exponerse enviando una única solicitud HTTP al servidor web utilizando una herramienta como curl:
 
 curl --http1.0 -IH "Host:" {==URL==}
 ```
 {==REPSONSE==}
 ```
-#### Impact: Low
-Unnecessary system information is exposed which may be useful to an attacker looking to exploit further vulnerabilities, such as server-side request forgery. {==OPTION==} Note that requirement 1.4.5 of PCI DSS states that internal IP addresses must not be disclosed.
-#### Likelihood: Medium
-This information is easily available through automated scanning or manual inspection.
-#### Recommendation
-{==OPTION IIS6==} Ensure that KB834141 is installed, and configure the server to respond with a hostname, rather than its internal IP address, as discussed in the following Microsoft article:
+#### Impacto: Bajo
+Se expone información innecesaria del sistema que puede ser útil para un atacante que busca explotar vulnerabilidades adicionales, como la falsificación de solicitudes del lado del servidor. {==OPTION==} Nótese que el requisito 1.4.5 del estándar PCI DSS establece que las direcciones IP internas no deben ser divulgadas.
+#### Probabilidad: Medio
+Esta información está fácilmente disponible mediante escaneo automatizado o inspección manual.
+#### Recomendación
+{==OPTION IIS6==} Asegurarse de que KB834141 esté instalado y configurar el servidor para que responda con un nombre de host en lugar de su dirección IP interna, como se indica en el siguiente artículo de Microsoft:
 
 [https://support.microsoft.com/en-us/help/834141]()
 
-{==OPTION IIS7==} Ensure that KB967342 is installed, and configure the server to respond with a hostname, rather than its internal IP address, by setting the "alternateHostName" configuration option:
+{==OPTION IIS7==} Asegurarse de que KB967342 esté instalado y configurar el servidor para que responda con un nombre de host en lugar de su dirección IP interna, estableciendo la opción de configuración "alternateHostName":
 
 ```
 <system.webServer>
@@ -26,4 +26,4 @@ This information is easily available through automated scanning or manual inspec
 </system.webServer>
 ```
 
-{==OPTION Apache==} Ensure that the "ServerName" directive is set to the website hostname in the Apache configuration files in order to ensure that the internal IP address is not disclosed.
+{==OPTION Apache==} Asegurarse de que la directiva "ServerName" esté configurada con el nombre de host del sitio web en los archivos de configuración de Apache, para garantizar que la dirección IP interna no sea divulgada.

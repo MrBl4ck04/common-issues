@@ -2,16 +2,16 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Data Loss Prevention Policies Not Configured
-A review of Microsoft 365 Compliance Centre revealed that Data Loss Prevention (DLP) was not in use and there were no DLP policies configured:
+### Políticas de Prevención de Pérdida de Datos No Configuradas
+La revisión del Centro de Cumplimiento de Microsoft 365 reveló que la Prevención de Pérdida de Datos (DLP) no estaba en uso y no había políticas DLP configuradas:
 
 [https://compliance.microsoft.com/datalossprevention?viewid=policies]()
 {==SCREENSHOT==}
-#### Impact: Medium
-Sensitive information could be accessed by or shared with unauthorised users. This could impact the confidentiality of sensitive information and potentially result in legal or reputational implications.
-#### Likelihood: Medium
-When technical controls are not implemented, users are more likely to make mistakes such as sending information to wrong recipients.
-#### Recommendation
-Implement strict and rigorous DLP policies that are in line with the current organisation's data classification and handling guidelines. Further information can be found at the following URL:
+#### Impacto: Medio
+La información sensible podría ser accedida o compartida con usuarios no autorizados. Esto podría afectar la confidencialidad de la información sensible y potencialmente resultar en implicaciones legales o reputacionales.
+#### Probabilidad: Medio
+Cuando los controles técnicos no están implementados, los usuarios tienen mayor probabilidad de cometer errores, como enviar información a destinatarios equivocados.
+#### Recomendación
+Se recomienda implementar políticas DLP estrictas y rigurosas que estén alineadas con las directrices actuales de clasificación y manejo de datos de la organización. Puede encontrar más información en el siguiente enlace:
 
 [https://docs.microsoft.com/en-gb/microsoft-365/compliance/dlp-learn-about-dlp?view=o365-worldwide]()

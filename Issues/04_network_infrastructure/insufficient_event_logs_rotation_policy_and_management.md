@@ -2,17 +2,17 @@
 category: "TBC"
 cvss: "TBC"
 ---
-### Insufficient Event Logs Rotation Policy and Management
-Systems {==within the domain==} were found to only retain audit logs locally for a short period of time. For example, the domain controller {==DCNAME==} was seen to have approximately {==NUMBER==} days of security logs stored, as shown below:
+### Política de Rotación y Gestión de Registros de Eventos Insuficiente
+Se encontró que los sistemas {==dentro del dominio==} solo retienen registros de auditoría localmente por un período corto de tiempo. Por ejemplo, se observó que el controlador de dominio {==DCNAME==} tenía almacenados aproximadamente {==NUMBER==} días de registros de seguridad, como se muestra a continuación:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-Events recorded by domain controllers and other servers may not be available when required for investigation. Information critical to post-incident analysis may be lost as a result.
-#### Likelihood: Medium
-Windows systems generate a large quantity of event log information by default and will quickly reach the maximum default log size.
-#### Recommendation
-Review event log configurations on the domain controllers, and on any other production systems. Where possible, centralise log collection with an appropriate retention policy. Determine appropriate events to record, such as login success and failure, appropriate metrics by which these events can be assessed, and an appropriate log review schedule to process recorded events. Further information on how to configure the retention policy can be found at the following URL:
+#### Impacto: Medio
+Los eventos registrados por los controladores de dominio y otros servidores pueden no estar disponibles cuando se requieran para una investigación. Como resultado, se podría perder información crítica para el análisis post-incidente.
+#### Probabilidad: Medio
+Los sistemas Windows generan por defecto una gran cantidad de información de registro de eventos y rápidamente alcanzan el tamaño máximo de registro predeterminado.
+#### Recomendación
+Se recomienda revisar las configuraciones de registro de eventos en los controladores de dominio y en cualquier otro sistema en producción. En la medida de lo posible, se debe centralizar la recopilación de registros con una política de retención adecuada. Se debe determinar qué eventos registrar, como éxitos y fallos de inicio de sesión, las métricas adecuadas para evaluar dichos eventos, y un calendario de revisión de registros apropiado. Puede encontrarse más información sobre cómo configurar la política de retención en la siguiente URL:
 
 [https://docs.microsoft.com/en-us/troubleshoot/windows-server/group-policy/set-event-log-security-locally-or-via-group-policy]()
 
-Although log retention time should depend on the type and the criticality of logs, as well as the Group policy in use, consider keeping logs for at least 90 days.
+Aunque el tiempo de retención de registros debe depender del tipo y la criticidad de los registros, así como de la política de Group Policy en uso, se recomienda conservar los registros durante al menos 90 días.

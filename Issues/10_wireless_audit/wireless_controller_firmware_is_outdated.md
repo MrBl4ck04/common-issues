@@ -2,24 +2,24 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Wireless Controller Firmware is Outdated
-The {==VENDOR==} wireless LAN controllers are running firmware versions {==FIRMWARE==}, while the latest available firmware is {==LATEST==}.
+### Firmware del Controlador Inalámbrico Desactualizado
+Los controladores de red de área local inalámbrica (WLAN) de {==VENDOR==} están ejecutando versiones de firmware {==FIRMWARE==}, mientras que el firmware más reciente disponible es {==LATEST==}.
 
-The installed version may be vulnerable to:
+La versión instalada podría ser vulnerable a:
 ```
 {==DESCRIPTION_CVE_AND_URL==}
 {==DESCRIPTION_CVE_AND_URL==}
 ```
-#### Impact: Medium
-{==EXAMPLE1==} The firmware updates primarily address stability and reliability issues with the wireless controllers, however, the latest updates also address privately disclosed security flaws in the controllers' user interfaces.
+#### Impacto: Medio
+{==EXAMPLE1==} Las actualizaciones de firmware abordan principalmente problemas de estabilidad y confiabilidad de los controladores inalámbricos; sin embargo, las últimas actualizaciones también corrigen fallas de seguridad divulgadas de forma privada en las interfaces de usuario de los controladores.
 
-{==EXAMPLE2==} An attacker can potentially alter wireless controller configuration in order to attempt to intercept, read or hijack traffic, and to target systems attached to the wireless networks.
-#### Likelihood: Low
-{==OPTION==} Lack of wireless network stability may cause availability issues, but there is little likelihood of this being used to support deliberate compromise of {==CLIENTNAME==} systems or data.
-{==ALTERNATIVE_EXAMPLE==} Details of the vulnerability and a proof of concept exploit have not been publicly disclosed for the configuration modification attack.
-#### Recommendation
-Update the wireless LAN controller software to the most recent stable version. See the following URL for software updates for WLAN controllers:
+{==EXAMPLE2==} Un atacante podría potencialmente modificar la configuración del controlador inalámbrico para intentar interceptar, leer o secuestrar el tráfico, y atacar sistemas conectados a las redes inalámbricas.
+#### Probabilidad: Bajo
+{==OPTION==} La falta de estabilidad de la red inalámbrica puede causar problemas de disponibilidad, pero existe poca probabilidad de que esto sea utilizado para facilitar el compromiso deliberado de los sistemas o datos de {==CLIENTNAME==}.
+{==ALTERNATIVE_EXAMPLE==} Los detalles de la vulnerabilidad y un exploit de prueba de concepto no han sido divulgados públicamente para el ataque de modificación de configuración.
+#### Recomendación
+Se recomienda actualizar el software del controlador de red de área local inalámbrica a la versión estable más reciente. Consulte la siguiente URL para obtener actualizaciones de software para los controladores WLAN:
 
 {==URL==}
 
-Review policies and procedures to ensure that devices are updated within a timely manner to protect against newly discovered threats.
+Se recomienda revisar las políticas y procedimientos para garantizar que los dispositivos se actualicen de manera oportuna para protegerse contra las amenazas recién descubiertas.

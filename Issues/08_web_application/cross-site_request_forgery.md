@@ -3,25 +3,25 @@ category: "APP-CNF"
 cvss: "9.3"
 report_on_external_network_test: true
 ---
-### Cross-Site Request Forgery
-The {affected websites listed above||website at URL} {are||is} vulnerable to cross-site request forgery (CSRF) on all pages that cause actions such as updates and deletes. A CSRF attack forces a logged-on victim's browser to send a request to a vulnerable web application, which then performs the chosen action on behalf of the victim. An example is the following HTML, which {==changes the user's email address==}:
+### Cross-Site Request Forgery (CSRF)
+{Los sitios web afectados listados anteriormente||El sitio web en la URL} {son||es} vulnerable{||s} a cross-site request forgery (CSRF) en todas las páginas que realizan acciones como actualizaciones y eliminaciones. Un ataque CSRF fuerza al navegador de una víctima autenticada a enviar una solicitud a una aplicación web vulnerable, que luego realiza la acción elegida en nombre de la víctima. Un ejemplo es el siguiente código HTML, que {==cambia la dirección de correo electrónico del usuario==}:
 
 ```
 {==<html><form><input...>==}
 ```
 
-When a logged in user on the website visits a page containing the HTML code above, a "{==ChangeEmail==}" request is sent to the web server by the web browser in the context of the logged in user, causing the website to {==update the user's email address==}. Note that as the user is logged in, web browsers automatically attach the user's session cookie to the request.
+Cuando un usuario autenticado en el sitio web visita una página que contiene el código HTML anterior, el navegador web envía una solicitud "{==ChangeEmail==}" al servidor web en el contexto del usuario autenticado, provocando que el sitio web {==actualice la dirección de correo electrónico del usuario==}. Tenga en cuenta que, dado que el usuario está autenticado, los navegadores web adjuntan automáticamente la cookie de sesión del usuario a la solicitud.
 
-Please see the following OWASP reference for more information:
+Consulte la siguiente referencia de OWASP para obtener más información:
 
 [https://owasp.org/www-community/attacks/csrf]()
-#### Impact: High
-A malicious user exploiting this issue would be able to {==modify victim's account information, leading to a take over of the account and further access to sensitive data and functionality==}.
-#### Likelihood: Medium
-The victim needs to be logged in and the attacker needs to have knowledge of the website. {==OPTION==} Some of the actions are done with GET requests which means that a victim only needs to click on a malicious link to the website. The attacker needs to get the victim to visit a website under the control of the attacker or that is vulnerable to cross-site scripting.
-#### Recommendation
-{==OPTION==} Utilise framework CSRF protection to restrict actions to POST methods and add a hidden key field to forms that validate requests. The hidden key should be unique to the page request and validated on post back. Please see the following OWASP link for more information.
+#### Impacto: Alto
+Un atacante que explote este problema podría {==modificar la información de la cuenta de la víctima, lo que llevaría a la toma de control de la cuenta y al acceso adicional a datos y funcionalidades sensibles==}.
+#### Probabilidad: Medio
+La víctima necesita estar autenticada y el atacante necesita tener conocimiento del sitio web. {==OPTION==} Algunas de las acciones se realizan con solicitudes GET, lo que significa que una víctima solo necesita hacer clic en un enlace malicioso al sitio web. El atacante necesita lograr que la víctima visite un sitio web bajo el control del atacante o que sea vulnerable a cross-site scripting.
+#### Recomendación
+{==OPTION==} Se recomienda utilizar la protección CSRF del framework para restringir las acciones a métodos POST y agregar un campo de clave oculta a los formularios que valide las solicitudes. La clave oculta debe ser única para la solicitud de página y validada al realizar el envío. Consulte el siguiente enlace de OWASP para obtener más información.
 
 [https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html]()
 
-In addition, consider setting the "SameSite" attribute on the website's session cookie, as discussed in section {==XREFInsufficientCookieProtection==}.
+Adicionalmente, considerar establecer el atributo "SameSite" en la cookie de sesión del sitio web, como se discute en la sección {==XREFInsufficientCookieProtection==}.

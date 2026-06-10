@@ -2,19 +2,19 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Detailed PHP Error Messages
-The affected website{s||} show{s||} the default setting for PHP applications, where detailed error messages are sent to the client browser. Useful system information is generally provided in these messages if an attacker can force an error, as shown below:
+### Mensajes de Error PHP Detallados
+{Los sitios web afectados||El sitio web afectado} {muestran||muestra} la configuración predeterminada para aplicaciones PHP, donde se envían mensajes de error detallados al navegador del cliente. Generalmente, estos mensajes proporcionan información útil del sistema si un atacante puede forzar un error, como se muestra a continuación:
 
 {==https://link==}
 ```
 {==ERROR==}
 ```
-#### Impact: Low
-System information is disclosed.
-#### Likelihood: Medium
-An attacker will need to manually try and generate error messages by amending fields, or alternatively spider the website{s||} and use one of a number of freely available tools to fuzz the website{s||} fields.
-#### Recommendation
-Change the following settings in the "php.ini" file so that error messages are not displayed.
+#### Impacto: Bajo
+Se revela información del sistema.
+#### Probabilidad: Medio
+Un atacante deberá intentar manualmente generar mensajes de error modificando campos o, alternativamente, rastrear {los sitios web||el sitio web} y utilizar alguna de las numerosas herramientas gratuitas disponibles para realizar fuzzing en los campos {de los sitios web||del sitio web}.
+#### Recomendación
+Cambiar los siguientes parámetros en el archivo "php.ini" para que los mensajes de error no se muestren.
 
 ```
 display_errors = Off

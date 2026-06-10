@@ -2,16 +2,16 @@
 category: "NET"
 cvss: "5.4"
 ---
-### Open Wireless Network
-During testing, the following wireless networks were found to be open, since authentication was not required to access the network:
+### Red Inalámbrica Abierta
+Durante las pruebas, se encontró que las siguientes redes inalámbricas son abiertas, ya que no se requiere autenticación para acceder a la red:
 
 ```
 {==LISTOFSSIDS==}
 ```
-#### Impact: High
-Anyone can access these wireless networks and perform malicious activities. For example, they could intercept traffic and retrieve credentials or other sensitive information.
-#### Likelihood: High
-Anyone can access these wireless networks since authentication is not required. There are readily available tools that could be used to intercept and analyse traffic passing across the wireless network.
-#### Recommendation
-{==OPTION_NOT_GUEST==} Secure the wireless connection using a strong mechanism such as WPA2-Enterprise.
-{==OPTION_GUEST==} Secure the wireless connection with a strong encryption method such as WPA2. Additionally, ensure that {==CLIENTNAME==} policies prohibit the use of the unencrypted guest network for corporate devices.
+#### Impacto: Alto
+Cualquier persona puede acceder a estas redes inalámbricas y realizar actividades maliciosas. Por ejemplo, un atacante podría interceptar el tráfico y obtener credenciales u otra información sensible.
+#### Probabilidad: Alto
+Cualquier persona puede acceder a estas redes inalámbricas dado que no se requiere autenticación. Existen herramientas de fácil acceso que podrían utilizarse para interceptar y analizar el tráfico que circula por la red inalámbrica.
+#### Recomendación
+{==OPTION_NOT_GUEST==} Asegurar la conexión inalámbrica utilizando un mecanismo robusto como WPA2-Enterprise.
+{==OPTION_GUEST==} Asegurar la conexión inalámbrica con un método de cifrado fuerte como WPA2. Además, garantizar que las políticas de {==CLIENTNAME==} prohíban el uso de la red de invitados sin cifrado en dispositivos corporativos.

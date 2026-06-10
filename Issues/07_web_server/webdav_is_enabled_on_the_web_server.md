@@ -2,13 +2,13 @@
 category: "APP-CNF"
 cvss: "2.7"
 ---
-### WebDAV Is Enabled On the Web Server
-The web server{s||} listed above {are|is} running with WebDAV enabled. WebDAV is an industry standard extension to the HTTP specification. It adds a capability for authorised users to remotely add and manage the content of a web server.
-#### Impact: Medium
-If incorrectly configured, this can lead to information leakage and unauthorised access to the web server{s||} and directory structure. Its presence can also suggest that the web server{s have|| has} not been adequately hardened to remove unnecessary components.
-#### Likelihood: Low
-An attacker would need to authenticate to the web server{s||}.
-#### Recommendation
-Disable WebDAV if this functionality is not used. See the following Microsoft article for information on configuring WebDAV in IIS:
+### WebDAV Está Habilitado en el Servidor Web
+{Los servidores web||El servidor web} listados anteriormente {están ejecutándose||está ejecutándose} con WebDAV habilitado. WebDAV es una extensión estándar de la industria para la especificación HTTP. Agrega la capacidad para que los usuarios autorizados añadan y gestionen remotamente el contenido de un servidor web.
+#### Impacto: Medio
+Si está mal configurado, esto puede llevar a filtración de información y acceso no autorizado {a los servidores web||al servidor web} y a la estructura de directorios. Su presencia también puede sugerir que {los servidores web no han||el servidor web no ha} sido suficientemente reforzado para eliminar componentes innecesarios.
+#### Probabilidad: Bajo
+Un atacante necesitaría autenticarse {en los servidores web||en el servidor web}.
+#### Recomendación
+Deshabilitar WebDAV si esta funcionalidad no se utiliza. Ver el siguiente artículo de Microsoft para información sobre cómo configurar WebDAV en IIS:
 
 [https://docs.microsoft.com/en-gb/iis/configuration/system.webserver/webdav/]()

@@ -2,17 +2,17 @@
 category: "CNF"
 cvss: "4.7"
 ---
-### No SPF Record for Domain
-The domain{s below do not have|| "DOMAIN" does not have a} Sender Policy Framework (SPF) DNS record{s||} configured.
+### Registro SPF Ausente en el Dominio
+El dominio{s indicado a continuación no tiene|| "DOMAIN" no tiene} configurado{s||} un registro DNS de Sender Policy Framework (SPF){s||}.
 
 {==DOMAINLIST==}
 
-SPF is a simple email validation system designed to detect email spoofing. It allows receiving mail exchangers to check that incoming mail from a domain is being sent from a host authorised by that domain's administrators. The lack of a SPF record allows attackers to spoof emails from the domain.
-#### Impact: High
-Attackers could spoof emails from the targeted domain{s||}, and potentially use this to target organisation's employees in a social engineering attack. The reputation of the organisation could also be damaged if an attacker sends malicious or inappropriate emails that appear to be from {==CLIENTNAME==}.
-#### Likelihood: High
-It is relatively straightforward to send a spoofed email, and there are a number of public tools that allow users to automate this process.
-#### Recommendation
-Consider setting {||a} hard failing SPF record{s||} to prevent attackers from spoofing emails from the targeted domain{s||}. Please note that the receiving mail server must be configured to honour SPF records in order to provide protection against spoofed emails. For further information about SPF please refer to the following link:
+SPF es un sistema de validación de correo electrónico diseñado para detectar la suplantación de remitentes. Permite a los servidores de correo receptores verificar que el correo entrante de un dominio provenga de un host autorizado por los administradores de ese dominio. La ausencia de un registro SPF permite a los atacantes suplantar correos electrónicos del dominio.
+#### Impacto: Alto
+Un atacante podría suplantar correos electrónicos del dominio{s||} afectado{s||} y utilizarlos para atacar a los empleados de la organización mediante ingeniería social. La reputación de la organización también podría verse dañada si un atacante envía correos maliciosos o inapropiados que aparenten ser de {==CLIENTNAME==}.
+#### Probabilidad: Alto
+Es relativamente sencillo enviar un correo electrónico suplantado, y existen varias herramientas públicas que permiten automatizar este proceso.
+#### Recomendación
+Se recomienda configurar {||un} registro{s||} SPF con política de fallo estricto para evitar que los atacantes suplanten correos electrónicos del dominio{s||} afectado{s||}. Cabe señalar que el servidor de correo receptor debe estar configurado para respetar los registros SPF a fin de proporcionar protección contra correos suplantados. Para más información sobre SPF, consulte el siguiente enlace:
 
 [https://en.wikipedia.org/wiki/Sender_Policy_Framework]()

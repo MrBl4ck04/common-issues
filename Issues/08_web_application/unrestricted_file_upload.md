@@ -3,29 +3,29 @@ category: "APP-CNF"
 cvss: "9.9"
 report_on_external_network_test: true
 ---
-### Unrestricted File Upload
-The affected website{s||} contain{s||} {==multiple pages||a page==} that allow{==s==} {==unauthenticated==} users to upload files. The uploaded files are not restricted to specific file type extensions {==OPTION==} and are not scanned for malicious content. This would allow an attacker to upload HTML or executable files in order to carry out client-side attacks such as cross-site scripting attacks, drive-by download attacks or social engineering attacks.
+### Carga de Archivos Sin Restricción
+El sitio web afectado contiene {==múltiples páginas||una página==} que permite a usuarios {==no autenticados==} subir archivos. Los archivos subidos no están restringidos a extensiones de tipo de archivo específicas {==OPTION==} y no se analizan en busca de contenido malicioso. Esto permitiría a un atacante subir archivos HTML o ejecutables para llevar a cabo ataques del lado del cliente, como ataques de cross-site scripting, ataques de descarga silenciosa o ataques de ingeniería social.
 
 {==URLS==}
 
-The table below summarises the allowed {==extensions/content types==}:
+La tabla a continuación resume las {==extensiones/tipos de contenido==} permitidos:
 
 {==TABLE==}
 
-The following proof of concept shows {==PoC==}. The uploaded file will be then available on the web server at the following URL:
+La siguiente prueba de concepto muestra {==PoC==}. El archivo subido estará disponible en el servidor web en la siguiente URL:
 
 {==URL and screenshot==}
 
-{==OPTION==} Please note that testing of this functionality also revealed that uploaded files are not scanned for malware (see section {==XREF-file-not-scanned==}).
-#### Impact: High
-An attacker could attempt to compromise an {==administrator==} account via client side attacks and obtain control of the website. {==OPTION==} Additionally, an attacker could distribute malware, such as ransomware, within {==CLIENTNAME==} network.
-#### Likelihood: Medium
-File upload vulnerabilities are well-known web application flaws, and are regularly abused by attackers. Exploiting this vulnerability is straightforward; however, it would require an element of social engineering {==OPTION==} , and an attacker would need to have a valid account with the {==ROLE==} role to exploit this vulnerability.
-#### Recommendation
-Restrict file uploads to a predefined and approved list of file types such as {==PNG==}. This should be achieved following an allowlist approach and should be enforced using server-side controls that verify both the file's extension and the file's actual content, as well as sanitising the file's metadata. Additionally, special characters should be removed from the filenames and their extensions, and a limit should be enforced on the filename length.
+{==OPTION==} Nótese que las pruebas de esta funcionalidad también revelaron que los archivos subidos no son escaneados en busca de malware (véase la sección {==XREF-file-not-scanned==}).
+#### Impacto: Alto
+Un atacante podría intentar comprometer una cuenta de {==administrador==} mediante ataques del lado del cliente y obtener control del sitio web. {==OPTION==} Adicionalmente, un atacante podría distribuir malware, como ransomware, dentro de la red de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+Las vulnerabilidades de carga de archivos son fallas conocidas en aplicaciones web y son explotadas regularmente por atacantes. Explotar esta vulnerabilidad es sencillo; sin embargo, requeriría un elemento de ingeniería social {==OPTION==}, y un atacante necesitaría tener una cuenta válida con el rol {==ROLE==} para explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda restringir la carga de archivos a una lista predefinida y aprobada de tipos de archivos, como {==PNG==}. Esto debe lograrse siguiendo un enfoque de lista de permitidos y aplicarse mediante controles del lado del servidor que verifiquen tanto la extensión del archivo como su contenido real, además de sanear los metadatos del archivo. Adicionalmente, se deben eliminar los caracteres especiales de los nombres de archivo y sus extensiones, y aplicar un límite en la longitud del nombre del archivo.
 
-The following page from OWASP provides more information on preventing unrestricted file upload.
+La siguiente página de OWASP proporciona más información sobre cómo prevenir la carga de archivos sin restricción.
 
 [https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html]()
 
-{==OPTION==}Additionally, ensure that all uploaded files are scanned for malicious content by server-side antivirus before being served to users, and that malicious content is appropriately quarantined (see section XREF_file_not_scanned).
+{==OPTION==}Adicionalmente, asegurarse de que todos los archivos subidos sean analizados en busca de contenido malicioso por un antivirus del lado del servidor antes de ser servidos a los usuarios, y que el contenido malicioso sea puesto en cuarentena adecuadamente (véase la sección XREF_file_not_scanned).

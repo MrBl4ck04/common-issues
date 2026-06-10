@@ -2,8 +2,8 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Redundant and Contradictory Rules
-Inspection of the firewall rules configured on the devices revealed the presence of several redundant rules which in some instances contradict subsequent rules. This can be seen in the following examples:
+### Reglas Redundantes y Contradictorias
+La inspección de las reglas de firewall configuradas en los dispositivos reveló la presencia de varias reglas redundantes que, en algunos casos, contradicen reglas posteriores. Esto se puede apreciar en los siguientes ejemplos:
 
 {==List each set of conflicting rules in its own table, grouped per firewall device==}
 
@@ -11,11 +11,11 @@ Inspection of the firewall rules configured on the devices revealed the presence
 | rule | | | | |
 | The above rules are redundant because of the following rule |
 | rule | | | | |
-#### Impact: Medium
-Contradicting firewall rules could result in unauthorised traffic being allowed in or out of the network. Additionally, redundant rules can increase administrative overhead, and reduce device performance. These could also increase the likelihood of misconfiguration, which could impact the security of the network.
-#### Likelihood: Medium
-Many redundant and conflicting rules were identified. These rules could potentially allow unauthorised traffic through the firewall.
-#### Recommendation
-Review firewall rules and remove contradicting and redundant rules. Consider implementing a formal periodic review of firewall rules to ensure that rules are up to date and locked down as much as possible.
+#### Impacto: Medio
+Las reglas de firewall contradictorias podrían permitir que tráfico no autorizado entre o salga de la red. Además, las reglas redundantes aumentan la carga administrativa y reducen el rendimiento del dispositivo. Estas también podrían incrementar la probabilidad de errores de configuración que afecten la seguridad de la red.
+#### Probabilidad: Medio
+Se identificaron numerosas reglas redundantes y contradictorias. Estas reglas podrían potencialmente permitir el paso de tráfico no autorizado a través del firewall.
+#### Recomendación
+Se recomienda revisar las reglas del firewall y eliminar las reglas contradictorias y redundantes. Considerar la implementación de una revisión periódica formal de las reglas del firewall para asegurar que estén actualizadas y restringidas en la medida de lo posible.
 
-Additionally, review change management procedures to ensure that temporary rules or project specific rules are removed once they are no longer required.
+Adicionalmente, revisar los procedimientos de gestión de cambios para garantizar que las reglas temporales o específicas de proyectos sean eliminadas una vez que ya no sean necesarias.

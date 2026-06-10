@@ -2,20 +2,20 @@
 category: "ATH"
 cvss: "5.3"
 ---
-### Windows Hosts Allow SMB Login via Null Session
-The affected system{s||} allow{s||} anonymous logon to the "IPC$" share via SMB.
+### Equipos Windows Permiten Inicio de Sesión SMB mediante Sesión Nula
+El sistema{s||} afectado allow{s||} el inicio de sesión anónimo en el recurso compartido "IPC$" a través de SMB.
 
-This allows a vast amount of information to be obtained from the Windows host including:
+Esto permite obtener una gran cantidad de información del host Windows, incluyendo:
 
- * Enumeration of network shares,
- * SID extraction,
- * Service enumeration,
- * Windows system browse list (via LANMAN).
-#### Impact: Low
-Information can be obtained regarding the domain by someone who has no credentials.
-#### Likelihood: Medium
-There are numerous tools that can easily extract this information.
-#### Recommendation
-Although a relatively minor issue, if limited access by anonymous logon users is not specifically required, it should be disabled. The following Microsoft article gives further guidance on this issue.
+ * Enumeración de recursos compartidos de red,
+ * Extracción de SID,
+ * Enumeración de servicios,
+ * Lista de exploración del sistema Windows (a través de LANMAN).
+#### Impacto: Bajo
+Se puede obtener información sobre el dominio por parte de alguien que no tiene credenciales.
+#### Probabilidad: Medio
+Existen numerosas herramientas que pueden extraer fácilmente esta información.
+#### Recomendación
+Aunque se trata de un problema relativamente menor, si el acceso limitado por parte de usuarios de inicio de sesión anónimo no es específicamente necesario, debería deshabilitarse. El siguiente artículo de Microsoft ofrece orientación adicional sobre este problema.
 
 [https://support.microsoft.com/en-gb/kb/143474]()

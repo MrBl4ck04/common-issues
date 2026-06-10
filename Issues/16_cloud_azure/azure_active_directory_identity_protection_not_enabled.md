@@ -2,17 +2,17 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Azure Active Directory Identity Protection Not Enabled
-Azure Active Directory Identity Protection is a feature available in Azure that can help protect user accounts, services, and systems. The feature can help detect leaked accounts, logins from infected devices, simultaneous logins from geographically distant locations, which could indicate an account compromise, and logins from unfamiliar or suspicious locations.
+### Azure Active Directory Identity Protection No Habilitado
+Azure Active Directory Identity Protection es una función disponible en Azure que puede ayudar a proteger cuentas de usuario, servicios y sistemas. La función puede detectar cuentas comprometidas, inicios de sesión desde dispositivos infectados, inicios de sesión simultáneos desde ubicaciones geográficamente distantes que podrían indicar un compromiso de cuenta, e inicios de sesión desde ubicaciones desconocidas o sospechosas.
 
-The {==user risk, sign-in risk and MFA registration policies==} were found to be not enforced, as shown in the screenshots below:
+Se encontró que {==user risk, sign-in risk and MFA registration policies==} no estaban aplicadas, como se muestra en las capturas de pantalla a continuación:
 
 {==ADD EXAMPLES WITH SCREENSHOTS==}
-#### Impact: Medium
-The lack of protective monitoring means that suspicious activity may not be identified in a timely manner. This could result in attacks not being detected.
-#### Likelihood: Low
+#### Impacto: Medio
+La falta de monitoreo protector significa que la actividad sospechosa podría no ser identificada de manera oportuna. Esto podría resultar en que los ataques no sean detectados.
+#### Probabilidad: Bajo
 {==Currently most of the Azure portal users use on-premises Active Directory rather than Azure Active Directory.==}OR{==All users have multifactor authentication enforced and receive regular security awareness training.==}
-#### Recommendation
-Consider enforcing Azure Active Directory Identity Protection risk policies. Please see the following Microsoft article for further information:
+#### Recomendación
+Se recomienda aplicar las políticas de riesgo de Azure Active Directory Identity Protection. Consulte el siguiente artículo de Microsoft para obtener más información:
 
 [https://learn.microsoft.com/en-gb/azure/active-directory/identity-protection/overview-identity-protection]()

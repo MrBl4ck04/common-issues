@@ -2,15 +2,15 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old Versions of VMware ESXi
-The affected system{s||} {was||were} running an outdated version of the VMware ESXi hypervisor. At the time of writing, the latest build of ESXi 5.0 is {==BUILD==}, corresponding to version "{==NAME==}". The latest build of ESXi 5.1 is {==BUILD==}, corresponding to version "{==NAME==}". Please note that ESXi {==5.5==} {==NAME==} ({==BUILD==}) is also available. {==See [https://kb.vmware.com/s/article/2143832]() for further information regarding ESXi versions.==}
+### Versiones Desactualizadas de VMware ESXi
+El sistema afectado{s||} {ejecutaba||ejecutaban} una versión desactualizada del hipervisor VMware ESXi. Al momento de redactar este informe, la última compilación de ESXi 5.0 es {==BUILD==}, correspondiente a la versión "{==NAME==}". La última compilación de ESXi 5.1 es {==BUILD==}, correspondiente a la versión "{==NAME==}". Tenga en cuenta que ESXi {==5.5==} {==NAME==} ({==BUILD==}) también está disponible. {==Véase [https://kb.vmware.com/s/article/2143832]() para obtener más información sobre las versiones de ESXi.==}
 
 {==HOSTS==}
-#### Impact: High
-There have been a number of reported security vulnerabilities in the version{s of ESXi listed|| of ESXi} above, which could lead to a compromise of either the various guest virtual machines or the hypervisor{s||} itself, or could be used to cause a denial of service.
-#### Likelihood: Medium
-The vulnerabilities reported in the versions above are well documented. As the servers above are operationally critical, they are more likely to be actively targeted for an internal attack.
-#### Recommendation
-Test and upgrade to the latest version of ESXi. Review patch management processes to ensure that hypervisor hosts are patched and updated in a timely manner. vCenter Update Manager (VUM), which may be included with current vCenter licensing, could be used to automate this process. Further information regarding VUM is available from the following URL:
+#### Impacto: Alto
+Se han reportado varias vulnerabilidades de seguridad en la{||s} versión{es de ESXi indicada||es de ESXi} anteriormente, las cuales podrían conducir al compromiso de las máquinas virtuales invitadas o del propio hipervisor{||es}, o podrían utilizarse para provocar una denegación de servicio.
+#### Probabilidad: Medio
+Las vulnerabilidades reportadas en las versiones anteriores están bien documentadas. Dado que los servidores indicados son críticos para las operaciones, es más probable que sean activamente atacados en un ataque interno.
+#### Recomendación
+Se recomienda probar y actualizar a la última versión de ESXi. Asimismo, se recomienda revisar los procesos de gestión de parches para asegurarse de que los hosts del hipervisor sean parcheados y actualizados de manera oportuna. vCenter Update Manager (VUM), que puede estar incluido con la licencia de vCenter actual, podría utilizarse para automatizar este proceso. Puede encontrarse información adicional sobre VUM en la siguiente URL:
 
 [https://www.vmware.com/support/pubs/vum_pubs.html]()

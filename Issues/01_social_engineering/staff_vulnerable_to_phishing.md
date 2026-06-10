@@ -2,18 +2,18 @@
 category: "PRC"
 cvss: "8"
 ---
-### Staff Vulnerable to Phishing
-{==CLIENTNAME==} staff were targeted in multiple phishing attacks, by Dionach, using email addresses obtained through searching public information resources, such as Google and Bing, {==CLIENTNAME==} websites, and social media services such as Facebook and LinkedIn.
+### Personal Vulnerable a Phishing
+El personal de {==CLIENTNAME==} fue objeto de múltiples ataques de phishing por parte de Dionach, utilizando direcciones de correo electrónico obtenidas mediante búsquedas en recursos de información pública, como Google y Bing, sitios web de {==CLIENTNAME==} y servicios de redes sociales como Facebook y LinkedIn.
 
-{==OPTION==} Please note that, to enhance the testing, a list of email addresses was also provided to Dionach by {==CLIENTNAME==}. This was used in addition to the emails gathered as part of the initial reconnaissance process.
+{==OPTION==} Cabe señalar que, para mejorar las pruebas, {==CLIENTNAME==} también proporcionó a Dionach una lista de direcciones de correo electrónico. Esta fue utilizada en adición a los correos recopilados durante el proceso de reconocimiento inicial.
 
-Specially crafted phishing emails were sent to all of the gathered email addresses. An example of the style of emails sent is shown below.
+Se enviaron correos de phishing especialmente diseñados a todas las direcciones de correo recopiladas. A continuación se muestra un ejemplo del estilo de correos enviados.
 
 {==PHISHING EMAIL==}
 
-Each email contained a hyperlink which resolved to a server under Dionach's control, which, when visited executed client-side JavaScript intended to uniquely identify the user, and also to gather information about their workstation.
+Cada correo contenía un hipervínculo que apuntaba a un servidor bajo el control de Dionach, que al ser visitado ejecutaba JavaScript del lado del cliente con el propósito de identificar de forma única al usuario y recopilar información sobre su estación de trabajo.
 
-The initial phishing emails were sent to {==NUMBER==} {==CLIENTNAME==} email addresses. Dionach received {==NUMBER==} successful clicks, from {==NUMBER==} ({==PERCENT==}%) unique sources; {==OPTION==} many responses were from users making multiple attempts to access the hyperlinks. An example of the information obtained is shown below, {==OPTION==} while a comprehensive breakdown of the click behaviour is shown in Appendix {==B==}. Please note that the website was taken down at the end of testing, so any subsequent visits will not be recorded.
+Los correos de phishing iniciales fueron enviados a {==NUMBER==} direcciones de correo de {==CLIENTNAME==}. Dionach recibió {==NUMBER==} clics exitosos, provenientes de {==NUMBER==} ({==PERCENT==}%) fuentes únicas; {==OPTION==} muchas de las respuestas fueron de usuarios que intentaron acceder a los hipervínculos múltiples veces. A continuación se muestra un ejemplo de la información obtenida, {==OPTION==} mientras que un desglose detallado del comportamiento de clics se muestra en el Apéndice {==B==}. Cabe señalar que el sitio web fue dado de baja al finalizar las pruebas, por lo que las visitas posteriores no serán registradas.
 
 Email Address
 ***.*******@{==CLIENTDOMAIN==}
@@ -35,9 +35,9 @@ User Language
 {==en-GB==}
 Flash Enabled
 {==YES/NO==}
-#### Impact: High
-By sending a carefully crafted email, an attacker could potentially socially engineer a target {==CLIENTNAME==} employee into executing malicious code on their local machine or divulging sensitive information. This could then be used to launch other attacks or gain further access to internal systems.
-#### Likelihood: Medium
-Phishing is a popular attack vector for compromising {==corporate==} networks, and technical measures may be overcome by a sufficiently determined attacker. A number of high profile cases have been reported where organisations or individuals have been successfully targeted using this method of attack.
-#### Recommendation
-{==CLIENTNAME==} should consider regular information security awareness training for all employees. There should be a particular focus on defending against social engineering and phishing attacks. Consider implementing a system of incident reporting, and instructing {==CLIENTNAME==} staff to report any suspicious emails or telephone calls.
+#### Impacto: Alto
+Mediante el envío de un correo cuidadosamente diseñado, un atacante podría potencialmente manipular mediante ingeniería social a un empleado de {==CLIENTNAME==} para que ejecute código malicioso en su equipo local o divulgue información sensible. Esto podría utilizarse para lanzar otros ataques u obtener mayor acceso a sistemas internos.
+#### Probabilidad: Medio
+El phishing es un vector de ataque popular para comprometer redes {==corporativas==}, y las medidas técnicas pueden ser superadas por un atacante suficientemente determinado. Se han reportado numerosos casos de alto perfil en los que organizaciones o individuos fueron atacados con éxito utilizando este método.
+#### Recomendación
+Se recomienda que {==CLIENTNAME==} implemente formación periódica en concienciación sobre seguridad de la información para todos los empleados. Se debe hacer especial énfasis en la defensa contra ataques de ingeniería social y phishing. Se sugiere implementar un sistema de reporte de incidentes e instruir al personal de {==CLIENTNAME==} para que reporte cualquier correo electrónico o llamada telefónica sospechosa.

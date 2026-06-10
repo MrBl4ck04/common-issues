@@ -2,23 +2,23 @@
 category: "UPD"
 cvss: "4.7"
 ---
-### Dell OpenManage URL Redirection
-A vulnerability in the Dell OpenManage web administration portal, which allows attackers to redirect the user to any URL they wish, was detected on the affected system{s||} listed above. This issue is known to affect Dell OpenManage versions earlier than "6.2", as detailed in the following link:
+### Redirección de URL en Dell OpenManage
+Se detectó en el sistema{s||} afectado{s||} una vulnerabilidad en el portal de administración web de Dell OpenManage que permite a los atacantes redirigir al usuario a cualquier URL. Este problema afecta a versiones de Dell OpenManage anteriores a "6.2", como se detalla en el siguiente enlace:
 
 [https://www.securityfocus.com/bid/40247]()
 
-A user could be tricked into clicking a specially crafted URL which redirects them to a fake Dell OpenManage login page. Submitted user credentials could then be captured, and the user returned to the real server without realising that anything unusual had occurred.
+Un usuario podría ser engañado para hacer clic en una URL especialmente diseñada que lo redirige a una página de inicio de sesión falsa de Dell OpenManage. Las credenciales enviadas podrían entonces ser capturadas y el usuario ser redirigido de vuelta al servidor real sin darse cuenta de que algo inusual ocurrió.
 
-The link below demonstrates this vulnerability by redirecting a {==CLIENTNAME==} Dell OpenManage user to the Dionach website.
+El enlace a continuación demuestra esta vulnerabilidad al redirigir a un usuario de Dell OpenManage de {==CLIENTNAME==} al sitio web de Dionach.
 
 {==URL?file=https://www.dionach.com==}
 
-An attacker could try to mask the full content of the URL by putting the link in an email in the following format:
+Un atacante podría intentar enmascarar el contenido completo de la URL incluyendo el enlace en un correo electrónico en el siguiente formato:
 
 {==MASKED URL==}
-#### Impact: High
-Users' credentials could be captured without them realising. As domain usernames and passwords are used to access Dell OpenManage, this could lead to further compromise of other systems.
-#### Likelihood: Low
-A malicious user would need to be motivated to target {==CLIENTNAME==} with this vulnerability. Also, an element of social engineering would be required.
-#### Recommendation
-Consider upgrading Dell OpenManage to the latest version, or disabling it if it is not specifically required. Additionally, consider filtering access to it by allowing only trusted IP address.
+#### Impacto: Alto
+Las credenciales de los usuarios podrían ser capturadas sin que estos lo noten. Dado que para acceder a Dell OpenManage se utilizan credenciales de dominio, esto podría derivar en el compromiso de otros sistemas.
+#### Probabilidad: Bajo
+Un usuario malicioso necesitaría estar motivado para atacar a {==CLIENTNAME==} con esta vulnerabilidad. Además, se requeriría un componente de ingeniería social.
+#### Recomendación
+Se recomienda considerar la actualización de Dell OpenManage a la última versión, o deshabilitar el servicio si no es estrictamente necesario. Adicionalmente, se sugiere filtrar el acceso al mismo permitiendo únicamente direcciones IP de confianza.

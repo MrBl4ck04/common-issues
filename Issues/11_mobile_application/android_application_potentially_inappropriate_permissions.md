@@ -2,16 +2,16 @@
 category: "MOB-ATZ"
 cvss: "N/A"
 ---
-### Android Application Potentially Inappropriate Permissions
-{==NOTE The risk level depends on what kind and how many permissions it asks for, adjust accordingly ==}
-The {==AppName==} Android app requires a number of permissions for installation, most of which seem to be required. However, the following permissions may not be mandatory in order for the application to function properly:
+### Permisos Potencialmente Inapropiados en la Aplicación Android
+{==NOTA El nivel de riesgo depende del tipo y cantidad de permisos solicitados, ajustar según corresponda ==}
+La aplicación Android {==AppName==} requiere una serie de permisos para su instalación, la mayoría de los cuales parecen ser necesarios. Sin embargo, los siguientes permisos podrían no ser obligatorios para que la aplicación funcione correctamente:
 
 {==CODIFY Permissions==}
-#### Impact: Medium
-Unnecessary permissions could widen the attack surface, and Android users will be less inclined to trust the app due to the extra permissions required.
-#### Likelihood: Low
-Users are unlikely to stop using the application due to this issue. Note that these permissions may be required, and therefore this may be a false positive.
-#### Recommendation
-Consider reviewing the Android application, and amending its manifest file ("AndroidManifest.xml") to only request the permissions specifically required. Please see the following link for further information:
+#### Impacto: Medio
+Los permisos innecesarios podrían ampliar la superficie de ataque, y los usuarios de Android estarán menos dispuestos a confiar en la aplicación debido a los permisos adicionales requeridos.
+#### Probabilidad: Bajo
+Es poco probable que los usuarios dejen de usar la aplicación debido a este problema. Cabe señalar que estos permisos podrían ser necesarios y, por lo tanto, esto podría ser un falso positivo.
+#### Recomendación
+Se recomienda revisar la aplicación Android y modificar su archivo de manifiesto ("AndroidManifest.xml") para solicitar únicamente los permisos específicamente necesarios. Consulte el siguiente enlace para obtener más información:
 
 [https://developer.android.com/privacy-and-security/security-tips#Permissions]()

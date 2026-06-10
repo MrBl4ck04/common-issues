@@ -2,19 +2,19 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Detailed ASP.NET Error Messages
-The ASP.NET affected website{s||} show{s||} detailed error messages that reveal application code and paths as shown below:
+### Mensajes de Error ASP.NET Detallados
+{Los sitios web afectados||El sitio web afectado} con ASP.NET {muestran||muestra} mensajes de error detallados que revelan código de la aplicación y rutas del sistema, como se muestra a continuación:
 
 {==https://link==}
 ```
 {==ERROR==}
 ```
-#### Impact: Low
-Unnecessary system information is exposed. Although in isolation this information may not be significant, an accumulation of information relating to internal systems and network infrastructure can help an attacker to form an attack strategy.
-#### Likelihood: Medium
-It is relatively straightforward to generate an error, for example by requesting a non-existent web page.
-#### Recommendation
-For ASP.NET applications amend the "customErrors" section in the application's "web.config" file so that detailed error messages are not shown remotely.
+#### Impacto: Bajo
+Se expone información innecesaria del sistema. Aunque de forma aislada esta información puede no ser significativa, la acumulación de información sobre sistemas internos e infraestructura de red puede ayudar a un atacante a formular una estrategia de ataque.
+#### Probabilidad: Medio
+Es relativamente sencillo generar un error, por ejemplo solicitando una página web inexistente.
+#### Recomendación
+Para aplicaciones ASP.NET, modificar la sección "customErrors" en el archivo "web.config" de la aplicación para que los mensajes de error detallados no se muestren de forma remota.
 
 ```
 <configuration>
@@ -24,6 +24,6 @@ For ASP.NET applications amend the "customErrors" section in the application's "
 </configuration>
 ```
 
-See the following MSDN article for further information:
+Consultar el siguiente artículo de MSDN para más información:
 
 [https://learn.microsoft.com/en-us/previous-versions/994a1482(v=vs.140)]()

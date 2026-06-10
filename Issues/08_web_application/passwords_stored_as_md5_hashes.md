@@ -2,15 +2,15 @@
 category: "APP-ATH"
 cvss: "6.0"
 ---
-### Passwords Stored as MD5 Hashes
-The web application at {==URL==} stores passwords as hashes using the MD5 algorithm. Storing passwords as MD5 hashes is far better than clear text or using a reversible encryption algorithm; however over time MD5 has become more vulnerable to brute force attacks through increased processing speed and the use of rainbow tables.
-#### Impact: Medium
-An attacker that has access to the MD5 hashes can use a tool such as John the Ripper or Hashcat, or can use online tools to crack hashes. The resulting clear text passwords can then be used to login to the application, or to any other systems on which the same credentials are used.
-#### Likelihood: Low
-An attacker will need to get access to the password hashes first, for example through {==SQL injection==} (see section {==XREFSqlInjection==}).
-#### Recommendation
-Store password hashes using algorithms such as bcrypt, scrypt or PBKDF2, which use unique salts for each user and are designed to be resistant to brute-force attacks.
+### Contraseñas Almacenadas como Hashes MD5
+La aplicación web en {==URL==} almacena las contraseñas como hashes utilizando el algoritmo MD5. Almacenar contraseñas como hashes MD5 es considerablemente mejor que hacerlo en texto claro o mediante un algoritmo de cifrado reversible; sin embargo, con el tiempo MD5 se ha vuelto más vulnerable a ataques de fuerza bruta debido al incremento en la velocidad de procesamiento y al uso de tablas rainbow.
+#### Impacto: Medio
+Un atacante que tenga acceso a los hashes MD5 puede utilizar herramientas como John the Ripper o Hashcat, o herramientas en línea para descifrar los hashes. Las contraseñas en texto claro obtenidas pueden luego utilizarse para iniciar sesión en la aplicación, o en cualquier otro sistema donde se reutilicen las mismas credenciales.
+#### Probabilidad: Bajo
+Un atacante necesitaría obtener acceso a los hashes de contraseñas, por ejemplo, mediante {==SQL injection==} (véase la sección {==XREFSqlInjection==}).
+#### Recomendación
+Se recomienda almacenar los hashes de contraseñas utilizando algoritmos como bcrypt, scrypt o PBKDF2, que emplean sales únicas para cada usuario y están diseñados para resistir ataques de fuerza bruta.
 
-{==OPTION PHP==} The following article contains guidance on upgrading stored MD5 hashes to Bcrypt:
+{==OPTION PHP==} El siguiente artículo contiene orientación sobre cómo actualizar hashes MD5 almacenados a Bcrypt:
 
 [https://www.michalspacek.com/upgrading-existing-password-hashes]()

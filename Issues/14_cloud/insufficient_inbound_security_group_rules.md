@@ -2,27 +2,27 @@
 category: "NET"
 cvss: "5.3"
 ---
-### Insufficient Inbound Security Group Rules
-Review of the security groups revealed that all inbound traffic is permitted from a number of sources, without rules to limit network communications to specific services for which there is a business need, as shown in the following examples:
+### Reglas de Grupo de Seguridad de Entrada Insuficientes
+La revisión de los grupos de seguridad reveló que se permite todo el tráfico entrante desde varias fuentes, sin reglas que limiten las comunicaciones de red a servicios específicos con una necesidad empresarial justificada, como se muestra en los siguientes ejemplos:
 
 {==[SECURITY  GROUP NAME]==}
 {==[SCREENSHOT]==}
-#### Impact: Medium
-The lack of rigorous inbound traffic rules would expose unnecessary services on instances that could be potentially exploited by an attacker.
-#### Likelihood: Medium
-An attacker would need to exploit another vulnerability in the exposed services for this to be an issue. Individual systems may have their own host-based firewalls.
-#### Recommendation
-Consider reviewing the security groups to ensure that inbound rules are in place to only allow the type of traffic that is required from specific IP addresses or network ranges.
+#### Impacto: Medio
+La ausencia de reglas de tráfico entrante rigurosas expone servicios innecesarios en instancias que podrían ser potencialmente explotados por un atacante.
+#### Probabilidad: Medio
+Un atacante necesitaría explotar otra vulnerabilidad en los servicios expuestos para que esto represente un problema. Los sistemas individuales pueden tener sus propios firewalls basados en host.
+#### Recomendación
+Se recomienda revisar los grupos de seguridad para asegurarse de que existan reglas de entrada que permitan únicamente el tipo de tráfico requerido desde direcciones IP o rangos de red específicos.
 
-{==OPTION AZURE==} Further information regarding Azure network security best practices is available at the following URL:
+{==OPTION AZURE==} Puede encontrar más información sobre las mejores prácticas de seguridad de red en Azure en el siguiente enlace:
 
 [https://docs.microsoft.com/en-us/azure/security/azure-security-network-security-best-practices](https://docs.microsoft.com/en-us/azure/security/azure-security-network-security-best-practices)
 
-{==OPTION AWS==} Further information regarding AWS network security best practices is available at the following URL:
+{==OPTION AWS==} Puede encontrar más información sobre las mejores prácticas de seguridad de red en AWS en el siguiente enlace:
 
 [https://aws.amazon.com/whitepapers/aws-security-best-practices/](https://aws.amazon.com/whitepapers/aws-security-best-practices/)
 
-AWS security groups are also documented at the following URL:
+Los grupos de seguridad de AWS también están documentados en el siguiente enlace:
 
 {==OPTION VPC==}[https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html)
 {==OPTION EC2==}[https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html)

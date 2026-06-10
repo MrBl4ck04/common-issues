@@ -2,17 +2,17 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### JBoss Status Servlet Information Leakage
-The JBoss server{s||} listed above {display||displays} the status servlet at the following URL{s||}:
+### Filtración de Información mediante el Servlet de Estado de JBoss
+{Los servidores JBoss||El servidor JBoss} listados anteriormente {muestran||muestra} el servlet de estado en {las siguientes URLs||la siguiente URL}:
 
 {==URL/status?full=true==}
 {==SCREENSHOT==}
-#### Impact: Low
-System information is unnecessarily revealed.
-#### Likelihood: Medium
-The status servlet is enabled by default and will be detected by automated vulnerability scanners.
-#### Recommendation
-If the status servlet is not required, it should be disabled. If the status servlet is required, restrict access to trusted management IP addresses only. The status servlet can be disabled by commenting out the following section of the JBoss configuration file:
+#### Impacto: Bajo
+Se revela información del sistema de forma innecesaria.
+#### Probabilidad: Medio
+El servlet de estado está habilitado por defecto y será detectado por los escáneres de vulnerabilidades automatizados.
+#### Recomendación
+Si el servlet de estado no es necesario, debe deshabilitarse. Si es necesario, restringir el acceso únicamente a las direcciones IP de gestión de confianza. El servlet de estado puede deshabilitarse comentando la siguiente sección del archivo de configuración de JBoss:
 
 {JBoss root}/deploy/jbossweb.deployer/ROOT.war/WEB-INF/web.xml
 ```

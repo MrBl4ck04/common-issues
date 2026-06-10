@@ -2,16 +2,16 @@
 category: "CNF"
 cvss: "4.4"
 ---
-### Insufficient Administrative Interface Session Timeout
-The following devices have potentially insufficient session timeout configured on their administrative interfaces.
+### Tiempo de Espera de Sesión Insuficiente en la Interfaz Administrativa
+Los siguientes dispositivos tienen configurado un tiempo de espera de sesión potencialmente insuficiente en sus interfaces administrativas.
 
 {==Table listing device, interface (protocol), timeout for each==}
-#### Impact: Medium
-If someone were to hijack an idle session, or regain access to an improperly closed session, they could attempt to continue entering commands, and changing device configuration, in the original connection context.
-#### Likelihood: Low
-An attacker would need to hijack an existing session that has been abandoned, or gain access to an administrator's computer.
-#### Recommendation
-Set a timeout to an appropriate value such as 10 minutes.
+#### Impacto: Medio
+Si alguien secuestrara una sesión inactiva, o recuperara el acceso a una sesión cerrada de forma indebida, podría intentar continuar introduciendo comandos y modificando la configuración del dispositivo en el contexto de la conexión original.
+#### Probabilidad: Bajo
+Un atacante necesitaría secuestrar una sesión existente que haya sido abandonada, u obtener acceso al equipo de un administrador.
+#### Recomendación
+Se recomienda establecer un tiempo de espera en un valor apropiado, como 10 minutos.
 
 {==OPTION if Cisco==}
 ```

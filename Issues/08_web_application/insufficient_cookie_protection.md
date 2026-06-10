@@ -2,20 +2,20 @@
 category: "APP-ATH"
 cvss: "3.1"
 ---
-### Insufficient Cookie Protection
-The website{s set|| sets} {a number of cookies||the "NAME" session cookie} that {do||does} not make use of security attributes which notify browsers to provide additional protections that would restrict access to {the cookie||these cookies}.
+### Protección de Cookies Insuficiente
+El sitio web{s set|| sets} {a number of cookies||the "NAME" session cookie} que {do||does} no hace uso de atributos de seguridad que notifican a los navegadores para proporcionar protecciones adicionales que restringirían el acceso a {the cookie||these cookies}.
 
-The following table shows the missing security attributes for each cookie:
+La siguiente tabla muestra los atributos de seguridad faltantes para cada cookie:
 
-| URL | Cookie Name | HttpOnly | Secure | SameSite |
+| URL | Nombre de Cookie | HttpOnly | Secure | SameSite |
 | | | | | |
 
-{==OPTION==}Please note that the cookie behaviour of setting "SameSite" to "Lax" is the same to not setting the attribute and it offers partial protection.
-#### Impact: Medium
-{==OPTIONHttpOnly==} The lack of the "HttpOnly" attribute means that the cookie{==s==} can be retrieved using JavaScript, allowing attackers to read and modify the cookie via a Cross-Site Scripting (XSS) vulnerability (see section {==XREFXss==}). {==OPTIONSecure==} The lack of the "Secure" attribute means that the cookie{==s==} will be sent over unencrypted HTTP connections, potentially allowing an attacker to intercept {it||them}. {==OPTIONSameSite==} The lack of the "SameSite" attribute leaves the website{s||} more vulnerable to Cross-Site Request Forgery (CSRF) attacks (see section {==XREFCsrf==}).
-#### Likelihood: Low
-In order to exploit any of these issues, an attacker either needs to perform a man in the middle attack, or to exploit another vulnerability in the website{s||}.
-#### Recommendation
-Where possible, implement these security attributes to provide a greater level of protection for the cookie{==s==}. The following Mozilla article provides further information:
+{==OPTION==}Tenga en cuenta que el comportamiento de configurar "SameSite" en "Lax" es equivalente a no establecer el atributo y ofrece protección parcial.
+#### Impacto: Medio
+{==OPTIONHttpOnly==} La ausencia del atributo "HttpOnly" significa que la{==s==} cookie{==s==} puede{==n==} ser recuperada{==s==} mediante JavaScript, lo que permitiría a un atacante leer y modificar la cookie a través de una vulnerabilidad de Cross-Site Scripting (XSS) (véase la sección {==XREFXss==}). {==OPTIONSecure==} La ausencia del atributo "Secure" significa que la{==s==} cookie{==s==} se enviará{==n==} a través de conexiones HTTP sin cifrar, lo que podría permitir a un atacante interceptarla{==s==}. {==OPTIONSameSite==} La ausencia del atributo "SameSite" deja al sitio web{s||} más vulnerable a ataques de Cross-Site Request Forgery (CSRF) (véase la sección {==XREFCsrf==}).
+#### Probabilidad: Bajo
+Para explotar cualquiera de estos problemas, un atacante necesitaría realizar un ataque de intermediario (man-in-the-middle) o explotar otra vulnerabilidad en el sitio web{s||}.
+#### Recomendación
+Se recomienda implementar estos atributos de seguridad siempre que sea posible para proporcionar un mayor nivel de protección a la{==s==} cookie{==s==}. El siguiente artículo de Mozilla ofrece información adicional:
 
 [https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies]()

@@ -2,20 +2,20 @@
 category: "PWD"
 cvss: "4"
 ---
-### Insufficient Password Policy
-A review of the IAM service settings revealed a weak password policy, which allows users to set weak passwords as shown below:
+### Política de Contraseñas Insuficiente
+La revisión de la configuración del servicio IAM reveló una política de contraseñas débil que permite a los usuarios establecer contraseñas poco seguras, como se muestra a continuación:
 
 {==XREF_SCREENSHOT AWS PASSWORD POLICY==}
-#### Impact: High
-Users can set weak passwords, which are more susceptible to password guessing attacks.{==OPTION==} An attacker compromising an IAM account would potentially be able to access AWS resources{==, such as EC2 instances and the content of the S3 buckets==}.
-#### Likelihood: Low
-An attacker would need to guess a weak password.{==OPTION==} Additionally, multi factor authentication is not enabled (see section {==XREF-multi-factor-authentication-not-enforced==}).
-#### Recommendation
-Consider implementing a stronger password policy, especially for administrative accounts used on Internet facing login portals. For AWS accounts, a minimum length of 14 characters or more is recommended by CIS, and consider enforcing password complexity. Please refer to the following AWS documentation for further information of password policies in AWS Identity and Access management (IAM):
+#### Impacto: Alto
+Los usuarios pueden establecer contraseñas débiles, que son más susceptibles a ataques de adivinación de contraseñas.{==OPTION==} Un atacante que comprometa una cuenta IAM podría potencialmente acceder a recursos de AWS{==, como instancias EC2 y el contenido de los buckets S3==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría adivinar una contraseña débil.{==OPTION==} Además, la autenticación multifactor no está habilitada (véase la sección {==XREF-multi-factor-authentication-not-enforced==}).
+#### Recomendación
+Se recomienda implementar una política de contraseñas más robusta, especialmente para las cuentas administrativas utilizadas en portales de inicio de sesión expuestos a Internet. Para las cuentas de AWS, CIS recomienda una longitud mínima de 14 caracteres o más, y se sugiere aplicar complejidad de contraseña. Consulte la siguiente documentación de AWS para obtener más información sobre las políticas de contraseñas en AWS Identity and Access Management (IAM):
 
 [https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-15]()
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html]()
 
-NCSC publish guidance on password policies, see the following URL for further details:
+El NCSC publica orientación sobre políticas de contraseñas. Consulte el siguiente enlace para obtener más información:
 
 [https://www.ncsc.gov.uk/collection/passwords]()

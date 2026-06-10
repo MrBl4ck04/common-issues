@@ -9,17 +9,17 @@ generation:
       a.localeCompare(b)
     );
 ---
-### Remote Desktop Protocol Not Using NLA
-The Remote Desktop Protocol (RDP) is widely used throughout the {==CLIENTNAME==} network for remote administration of production systems. Most of these systems were not using Network Level Authentication (NLA) to protect the communication between the RDP client and the RDP session host.
+### Protocolo de Escritorio Remoto Sin Usar NLA
+El Protocolo de Escritorio Remoto (RDP) es ampliamente utilizado en toda la red de {==CLIENTNAME==} para la administración remota de sistemas en producción. La mayoría de estos sistemas no utilizaban la Autenticación a Nivel de Red (NLA) para proteger la comunicación entre el cliente RDP y el host de sesión RDP.
 
-NLA is a security feature introduced in Microsoft Windows Vista and Microsoft Windows Server 2008, and is enabled by default. Client systems running Windows XP SP3 or later can support connections to an NLA enabled server with a registry change, but cannot accept inbound NLA enabled connections.
+NLA es una función de seguridad introducida en Microsoft Windows Vista y Microsoft Windows Server 2008, y está habilitada por defecto. Los sistemas cliente que ejecutan Windows XP SP3 o posterior pueden soportar conexiones a un servidor con NLA habilitado mediante un cambio en el registro, pero no pueden aceptar conexiones entrantes con NLA habilitado.
 
-The following article gives more information on the use of NLA for RDP connections:
+El siguiente artículo proporciona más información sobre el uso de NLA para conexiones RDP:
 
 [https://docs.microsoft.com/en-gb/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc732713(v=ws.11)]()
-#### Impact: Medium
-An attacker can potentially launch man-in-the-middle attacks against RDP connections which do not use NLA.
-#### Likelihood: Low
-The RDP connections in use at {==CLIENTNAME==} use Kerberos Authentication, to provide mutual authentication, and also support encryption of RDP communication. An attacker would need to exploit a weakness in both RDP itself, and in Kerberos to successfully launch a man-in-the-middle attack.
-#### Recommendation
-Consider enabling NLA on all systems which will support it. Please note that this may impact availability on some legacy systems which do not support NLA.
+#### Impacto: Medio
+Un atacante podría lanzar ataques de intermediario contra las conexiones RDP que no utilicen NLA. Esto podría resultar en la interceptación de credenciales o información sensible transmitida durante la sesión.
+#### Probabilidad: Bajo
+Las conexiones RDP utilizadas en {==CLIENTNAME==} emplean autenticación Kerberos para proporcionar autenticación mutua y también soportan el cifrado de las comunicaciones RDP. Un atacante necesitaría explotar una debilidad tanto en RDP como en Kerberos para lanzar exitosamente un ataque de intermediario.
+#### Recomendación
+Se recomienda habilitar NLA en todos los sistemas que lo soporten. Tenga en cuenta que esto podría afectar la disponibilidad en algunos sistemas heredados que no admiten NLA.

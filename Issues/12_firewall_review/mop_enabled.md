@@ -2,14 +2,14 @@
 category: "CNF"
 cvss: "TBA"
 ---
-### MOP Enabled
-The Maintenance Operation Protocol (MOP) was enabled on the interfaces of the device{s||} listed above. MOP is used for utility services such as uploading and downloading system software, remote testing and problem diagnosis.
-#### Impact: Medium
-Running unused services increases the device's exposed attack surface and increases the likelihood of an attacker finding a security hole or fingerprinting a device.
-#### Likelihood: Low
-A number of tools such as DECnet are available which could be used to interact with the MOP service.
-#### Recommendation
-Disable MOP on all ethernet interfaces by adding the command below to their configuration. If it is required, MOP only poses a low risk, consider an internal risk assessment regarding leaving MOP enabled.
+### MOP Habilitado
+El Protocolo de Operación de Mantenimiento (MOP) estaba habilitado en las interfaces del dispositivo{s||} listado anteriormente. MOP se utiliza para servicios de utilidad, como la carga y descarga de software del sistema, pruebas remotas y diagnóstico de problemas.
+#### Impacto: Medio
+Ejecutar servicios no utilizados amplía la superficie de ataque expuesta del dispositivo y aumenta la probabilidad de que un atacante encuentre una vulnerabilidad de seguridad o identifique el dispositivo mediante fingerprinting.
+#### Probabilidad: Bajo
+Existen herramientas como DECnet que podrían utilizarse para interactuar con el servicio MOP.
+#### Recomendación
+Se recomienda deshabilitar MOP en todas las interfaces ethernet agregando el siguiente comando a su configuración. Si MOP es necesario, solo representa un riesgo bajo; considere realizar una evaluación de riesgos interna sobre mantenerlo habilitado.
 
 ```
 no mop enable

@@ -2,19 +2,19 @@
 category: "PRC"
 cvss: "4.7"
 ---
-### Staff LinkedIn Profiles Available
-Some {==CLIENTNAME==} staff have publicly accessible profiles on the social networking website "LinkedIn", which can be obtained with a crafted search engine query, such as that shown below:
+### Perfiles de LinkedIn del Personal Disponibles Públicamente
+Algunos miembros del personal de {==CLIENTNAME==} cuentan con perfiles de acceso público en la red social "LinkedIn", que pueden obtenerse mediante una consulta cuidadosamente elaborada en un motor de búsqueda, como la que se muestra a continuación:
 
 ```
 site:linkedin.com "{==CLIENTNAME==}"
 ```
 
-While no obviously sensitive information is exposed, these profiles present a wealth of information about organisations and their staff, and as such are often harvested by attackers preparing for a social engineering attack. An example of the profiles exposed is shown below:
+Si bien no se expone información evidentemente sensible, estos perfiles contienen una gran cantidad de información sobre las organizaciones y su personal, por lo que suelen ser recopilados por atacantes que preparan un ataque de ingeniería social. A continuación se muestra un ejemplo de los perfiles expuestos:
 
 {==URL + TRIMMED SCREENSHOT==}
-#### Impact: Low
-Information of potential use to an attacker planning a social engineering attack is revealed.
-#### Likelihood: Medium
-Searching well-known social networking sites, public forums and the use of carefully crafted search engine requests are common methods of information gathering prior to launching an attack against an organisation or website.
-#### Recommendation
-Ensure that all staff are aware that any information posted about themselves or {==CLIENTNAME==} on social networking websites can quickly become publicly available, and as such should be appropriately sanitised.
+#### Impacto: Bajo
+Se revela información de potencial utilidad para un atacante que planifique un ataque de ingeniería social.
+#### Probabilidad: Medio
+La búsqueda en redes sociales conocidas, foros públicos y el uso de consultas cuidadosamente elaboradas en motores de búsqueda son métodos habituales de recopilación de información antes de lanzar un ataque contra una organización o sitio web.
+#### Recomendación
+Se recomienda asegurarse de que todo el personal sea consciente de que cualquier información publicada sobre sí mismos o sobre {==CLIENTNAME==} en redes sociales puede volverse rápidamente de acceso público, por lo que debe ser adecuadamente gestionada.

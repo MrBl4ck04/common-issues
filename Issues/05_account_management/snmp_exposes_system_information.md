@@ -2,11 +2,11 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.3"
 ---
-### SNMP Exposes System Information
-The affected system{s||} {have||has} the Simple Network Management Protocol (SNMP) service available with the {==default "public"==} community string. This exposes a wealth of system information including details of the network interfaces installed, routing information for the device and various other system parameters.
-#### Impact: Low
-System information is exposed that is useful to an attacker such as network topology.
-#### Likelihood: Medium
-There are many freely available SNMP tools that can show this information.
-#### Recommendation
-If SNMP is not used, consider disabling or filtering it. If SNMP is utilised, implement SNMPv3 with strong and unique passwords (see section {==XREFSNMPv2InUse==}).
+### SNMP Expone Información del Sistema
+El sistema{s||} afectado{s||} {tiene||tienen} el servicio del Protocolo Simple de Administración de Red (SNMP) disponible con la cadena de comunidad {==predeterminada "public"==}. Esto expone una gran cantidad de información del sistema, incluyendo detalles sobre las interfaces de red instaladas, información de enrutamiento del dispositivo y varios otros parámetros del sistema.
+#### Impacto: Bajo
+Se expone información del sistema útil para un atacante, como la topología de red. Esto podría resultar en la facilitación de ataques adicionales contra la infraestructura.
+#### Probabilidad: Medio
+Existen muchas herramientas SNMP disponibles gratuitamente que pueden mostrar esta información.
+#### Recomendación
+Se recomienda deshabilitar o filtrar SNMP si no está en uso. Si SNMP es utilizado, implemente SNMPv3 con contraseñas robustas y únicas (véase la sección {==XREFSNMPv2InUse==}).

@@ -2,8 +2,8 @@
 category: "MOB-COM"
 cvss: "2.9"
 ---
-### iOS App Transport Security Disabled
-The App Transport Security (ATS) was seen to be disabled on the iOS application. The "NSAllowsArbitraryLoads" policy is set to "true" in the application's Info.plist file, meaning that ATS is disabled, as shown below.
+### App Transport Security de iOS Deshabilitado
+Se observó que App Transport Security (ATS) estaba deshabilitado en la aplicación iOS. La política "NSAllowsArbitraryLoads" está configurada en "true" en el archivo Info.plist de la aplicación, lo que significa que ATS está deshabilitado, como se muestra a continuación.
 
 /private/var/containers/Bundle/Application/{==UUID==}/{==APPNAME==}/Info.plist
 ```
@@ -15,17 +15,17 @@ The App Transport Security (ATS) was seen to be disabled on the iOS application.
 <dict>
 ```
 
-ATS was introduced in iOS version 9.0 and allows mobile application developers to implement a network security policy for their apps on the client side by preventing the use of clear text protocols, invalid self-signed certificates for TLS connections, and weak cipher suites.
+ATS fue introducido en iOS versión 9.0 y permite a los desarrolladores de aplicaciones móviles implementar una política de seguridad de red para sus aplicaciones en el lado del cliente, evitando el uso de protocolos en texto claro, certificados autofirmados inválidos para conexiones TLS y suites de cifrado débiles.
 
-Further information about ATS can be found at the following URLs:
+Puede encontrarse más información sobre ATS en las siguientes URLs:
 
 [https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW35]()
 [https://books.nowsecure.com/secure-mobile-development/en/ios/implement-app-transport-security.html]()
-#### Impact: Medium
-An attacker would be able to intercept sensitive information and use it to perform further attacks such as hijacking users' sessions. This would impact {==CLIENTNAME==}'s reputation if attackers were able to exploit this issue.
-#### Likelihood: Low
-This configuration would be very difficult to exploit. An attacker must be on the same network as the victim and perform a man-in-the-middle attack.
-#### Recommendation
-Enforce ATS by setting the "NSAllowsArbitraryLoads" key to NO. For iOS 9.0 "NSExceptionAllowsInsecureHTTPLoads" or "NSThirdPartyExceptionAllowsInsecureHTTPLoads" keys can be used to make exceptions for any domain where TLS cannot be enforced. Apple originally planned to require that all apps submitted to the App Store support ATS in January 2017, however, they have extended the deadline but have not yet announced a date.
+#### Impacto: Medio
+Un atacante podría interceptar información sensible y utilizarla para realizar ataques adicionales, como el secuestro de sesiones de usuarios. Esto afectaría la reputación de {==CLIENTNAME==} si los atacantes pudieran explotar este problema.
+#### Probabilidad: Bajo
+Esta configuración sería muy difícil de explotar. Un atacante debe estar en la misma red que la víctima y realizar un ataque de man-in-the-middle.
+#### Recomendación
+Se recomienda forzar ATS configurando la clave "NSAllowsArbitraryLoads" en NO. Para iOS 9.0, las claves "NSExceptionAllowsInsecureHTTPLoads" o "NSThirdPartyExceptionAllowsInsecureHTTPLoads" pueden utilizarse para establecer excepciones para cualquier dominio donde TLS no pueda forzarse. Apple originalmente planeó requerir que todas las aplicaciones enviadas a la App Store admitieran ATS en enero de 2017; sin embargo, extendió el plazo sin anunciar una fecha definitiva.
 
-For more information on how to configure ATS configuration please refer to the links listed above.
+Para obtener más información sobre cómo configurar ATS, consulte los enlaces listados anteriormente.

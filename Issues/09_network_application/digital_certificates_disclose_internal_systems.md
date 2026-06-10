@@ -2,8 +2,8 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### Digital Certificates Disclose Internal Systems
-The {following services||service at URL} use{||s a} digital certificate{s||} which reveal{||s} internal systems in the indicated certificate fields:
+### Certificados Digitales Revelan Sistemas Internos
+{Los siguientes servicios||El servicio en la URL} utilizan{|| un} certificado{s||} digital{es||} que revelan{||a} sistemas internos en los campos indicados del certificado:
 
 {==URL==}
 ```
@@ -12,9 +12,9 @@ The {following services||service at URL} use{||s a} digital certificate{s||} whi
 {==CRL Distribution Points:==}
 {==Authority Information Access:==}
 ```
-#### Impact: Low
-Unnecessary system information is exposed. Although in isolation this information may not be significant, an accumulation of information relating to internal systems and network infrastructure can help an attacker to form an attack strategy.
-#### Likelihood: Medium
-This information can be retrieved by attempting to connect to the service{s||} and inspecting the digital certificate{s||}.
-#### Recommendation
-Ensure that all externally available services use a digital certificate {==issued to the correct external domain name and ==}signed by an externally trusted certificate authority (see section {==XREF_Untrusted==}).
+#### Impacto: Bajo
+Se expone información innecesaria del sistema. Aunque de forma aislada esta información puede no ser significativa, la acumulación de datos sobre sistemas internos e infraestructura de red puede ayudar a un atacante a elaborar una estrategia de ataque.
+#### Probabilidad: Medio
+Esta información puede obtenerse intentando conectarse al servicio{s||} e inspeccionando el certificado{s||} digital{es||}.
+#### Recomendación
+Se recomienda asegurarse de que todos los servicios disponibles externamente utilicen un certificado digital {==issued to the correct external domain name and ==}firmado por una autoridad de certificación de confianza externa (véase la sección {==XREF_Untrusted==}).

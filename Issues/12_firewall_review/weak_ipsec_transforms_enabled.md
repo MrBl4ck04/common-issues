@@ -2,15 +2,15 @@
 category: "CRY"
 cvss: "3.7"
 ---
-### Weak IPsec Transforms Enabled
-The firewall{s below are|| HOSTNAME is} configured to use hashing and encryption algorithms that are considered weak, such as {==MD5 and DES==}. The supported weak transforms are listed{ in the table||} below:
+### Transformadas IPsec Débiles Habilitadas
+El firewall{s a continuación están|| HOSTNAME está} configurado para utilizar algoritmos de hash y cifrado considerados débiles, como {==MD5 and DES==}. Las transformadas débiles admitidas se listan{ en la tabla||} a continuación:
 
 {==TRANSFORM_OR_TABLE==}
-#### Impact: Medium
-An attacker could potentially decrypt or modify traffic sent over these VPN connections.
-#### Likelihood: Low
-Although there are known weaknesses in these algorithms, exploiting them would require a high degree of technical skill and significant computational power. Additionally, an attacker would need to intercept traffic.
-#### Recommendation
-Consider disabling the weaker transforms, and requiring the use of stronger algorithms such as AES-256-SHA.
+#### Impacto: Medio
+Un atacante podría potencialmente descifrar o modificar el tráfico enviado a través de estas conexiones VPN. Esto podría resultar en la exposición o manipulación de información confidencial.
+#### Probabilidad: Bajo
+Aunque existen debilidades conocidas en estos algoritmos, explotarlas requeriría un alto nivel de habilidad técnica y una capacidad computacional significativa. Además, un atacante necesitaría interceptar el tráfico.
+#### Recomendación
+Se recomienda deshabilitar las transformadas más débiles y requerir el uso de algoritmos más robustos como AES-256-SHA.
 
-{==OPTION==} Note that an ASA software update may be required to support the most complete range of modern encryption ciphers.
+{==OPTION==} Tenga en cuenta que puede ser necesaria una actualización del software ASA para admitir el rango más completo de cifrados de cifrado modernos.

@@ -2,17 +2,17 @@
 category: "UPD"
 cvss: "4.2"
 ---
-### Cisco ASA Intel CPU Hardware Failure
-The Cisco ASA firewall{s listed below|| HOSTNAME} appears to be affected by a hardware issue related to the Intel C2000 SoC the device is based on. This fault can cause the firewall to completely fail after a number of years of operation.
+### Fallo de Hardware en CPU Intel del Cisco ASA
+El firewall{s listed below|| HOSTNAME} Cisco ASA parece estar afectado por un problema de hardware relacionado con el SoC Intel C2000 en el que se basa el dispositivo. Este defecto puede causar un fallo completo del firewall tras varios años de operación.
 
-The device{s||} should be eligible for a replacement if a support contract is in place. {==OPTION==} Note that as this device is part of a failover pair, the other firewall in the pair may also be affected.
+El dispositivo{s||} debería ser elegible para reemplazo si cuenta con un contrato de soporte vigente. {==OPTION==} Tenga en cuenta que, al ser este dispositivo parte de un par de failover, el otro firewall del par también podría verse afectado.
 
-Further information can be found in the following Cisco support article:
+Puede encontrarse más información en el siguiente artículo de soporte de Cisco:
 
 [https://www.cisco.com/c/en/us/support/web/clock-signal.html#~faqs]()
-#### Impact: High
-The device may suffer from a complete hardware failure, rendering the network unavailable.
-#### Likelihood: Medium
-The firewall is part of a failover pair, and although this issue increases the likelihood of a failure, large numbers of affected devices are still functioning.
-#### Recommendation
-Confirm whether the device is eligible for replacement, and if so begin the process of requesting a replacement from Cisco. Otherwise, consider replacing it with a different model or device that is covered by a support contract and is not affected.
+#### Impacto: Alto
+El dispositivo podría sufrir un fallo completo de hardware, dejando la red inoperativa.
+#### Probabilidad: Medio
+El firewall forma parte de un par de failover y, aunque este problema aumenta la probabilidad de un fallo, un gran número de dispositivos afectados sigue funcionando.
+#### Recomendación
+Se recomienda confirmar si el dispositivo es elegible para reemplazo y, de ser así, iniciar el proceso de solicitud de reemplazo con Cisco. De lo contrario, considere reemplazarlo por un modelo o dispositivo diferente que esté cubierto por un contrato de soporte y no se vea afectado por este problema.

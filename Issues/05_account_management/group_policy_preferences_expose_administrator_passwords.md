@@ -2,19 +2,19 @@
 category: "CNF"
 cvss: "8.7"
 ---
-### Group Policy Preferences Expose Administrator Passwords
-Group Policy is used to set the password for local accounts on a number of systems within the network. The passwords for these accounts are stored using a static encryption key in readable files on the domain controllers. The encryption key is publicly available and as such it is trivial to obtain the clear text passwords.
+### Preferencias de Directiva de Grupo Exponen Contraseñas de Administrador
+La Directiva de Grupo se utiliza para establecer la contraseña de las cuentas locales en varios sistemas de la red. Las contraseñas de estas cuentas se almacenan usando una clave de cifrado estática en archivos legibles en los controladores de dominio. La clave de cifrado está disponible públicamente y, por tanto, obtener las contraseñas en texto claro es trivial.
 
 {==UNCPATH==}
 ```
 Username:
 Password:
 ```
-#### Impact: High
-An attacker gaining access to these passwords would quickly be able to compromise a large number of internal systems and potentially compromise the entire domain.
-#### Likelihood: High
-This vulnerability is well known, and a number of publicly available tools exist that can automatically search for and decrypt the passwords.
-#### Recommendation
-Avoid setting local administrator passwords through Group Policy preferences. Alternatively, consider implementing the Windows Local Administrator Password Solution (Windows LAPS), which automatically changes the Administrator password to a strong unique password on each system, changes the password every two weeks and stores the passwords in Active Directory. Please see the following article for further information:
+#### Impacto: Alto
+Un atacante que obtenga acceso a estas contraseñas podría comprometer rápidamente un gran número de sistemas internos y potencialmente comprometer todo el dominio. Esto podría resultar en la pérdida total del control sobre el entorno de Active Directory.
+#### Probabilidad: Alto
+Esta vulnerabilidad es ampliamente conocida y existen varias herramientas disponibles públicamente que pueden buscar y descifrar automáticamente las contraseñas.
+#### Recomendación
+Se recomienda evitar establecer contraseñas de administrador local mediante las preferencias de Directiva de Grupo. Alternativamente, considere implementar la Solución de Contraseña de Administrador Local de Windows (Windows LAPS), que cambia automáticamente la contraseña del Administrador a una contraseña única y robusta en cada sistema, cambia la contraseña cada dos semanas y almacena las contraseñas en Active Directory. Consulte el siguiente artículo para más información:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview]()

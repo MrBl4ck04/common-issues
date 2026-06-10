@@ -2,23 +2,23 @@
 category: "PRC"
 cvss: "N/A"
 ---
-### Insufficient Rotation of Access Keys
-Manual inspection indicated the following access keys for a number of administrators and low privileged user accounts are not rotated every 90 days or less.
+### Rotación Insuficiente de Claves de Acceso
+La inspección manual indicó que las siguientes claves de acceso de varias cuentas de administradores y usuarios con privilegios bajos no se rotan cada 90 días o con menor frecuencia.
 
 {==TABLE: Access Key ID|Create Date|User|Role==}
 
-{==OPTION==}Additionally, several accounts were seen to have multiple keys (see section {==XREF_Multiple_Access_Keys_Assigned_to_Users==}).
-#### Impact: Medium
-An attacker compromising an access key would be able to use it to perform malicious activities indefinitely or until the key is revoked or deleted. The level of access would depend on the permissions granted to the compromised account.
-#### Likelihood: Medium
-Access keys that are not periodically rotated are more likely to be compromised for example as a result of sharing keys. However, an attacker would still need to gain access to the keys, for example by compromising a system where keys are stored or by retrieving them from public S3 buckets or repositories.
-#### Recommendation
-Consider periodically rotating access keys as recommended by AWS best practices.
+{==OPTION==} Además, se observó que varias cuentas tienen múltiples claves (véase la sección {==XREF_Multiple_Access_Keys_Assigned_to_Users==}).
+#### Impacto: Medio
+Un atacante que comprometa una clave de acceso podrá utilizarla para realizar actividades maliciosas de manera indefinida, o hasta que la clave sea revocada o eliminada. El nivel de acceso dependerá de los permisos otorgados a la cuenta comprometida.
+#### Probabilidad: Medio
+Las claves de acceso que no se rotan periódicamente tienen mayor probabilidad de ser comprometidas, por ejemplo como resultado del intercambio de claves. Sin embargo, un atacante aún necesitaría obtener acceso a las claves, por ejemplo comprometiendo un sistema donde estén almacenadas o recuperándolas de buckets S3 públicos o repositorios.
+#### Recomendación
+Se recomienda rotar periódicamente las claves de acceso siguiendo las mejores prácticas de AWS.
 
 [https://docs.aws.amazon.com/accounts/latest/reference/credentials-access-keys-best-practices.html]()
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_RotateAccessKey]()
 [https://aws.amazon.com/blogs/security/how-to-rotate-access-keys-for-iam-users/]()
 
-Alternatively consider using temporary security credentials to help reduce the risk in case credentials are accidentally exposed. The following page provides more information:
+Como alternativa, considere el uso de credenciales de seguridad temporales para reducir el riesgo en caso de que las credenciales sean expuestas accidentalmente. La siguiente página proporciona más información:
 
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html]()

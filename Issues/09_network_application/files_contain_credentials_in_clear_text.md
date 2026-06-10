@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "8.8"
 ---
-### Files Contain Credentials in Clear Text
-A review of the file shares available to the domain user "{==USER==}" revealed several files which contained credentials, and other potentially sensitive system information {==such as connection strings==}, in clear text. Some examples of these are shown below, with passwords masked where displayed. Please note that other files, not identified during testing, may also be present which contain credentials in clear text.
+### Archivos con Credenciales en Texto Claro
+Una revisión de los recursos compartidos disponibles para el usuario de dominio "{==USER==}" reveló varios archivos que contienen credenciales y otra información potencialmente sensible del sistema {==such as connection strings==} en texto claro. A continuación se muestran algunos ejemplos con las contraseñas enmascaradas donde corresponde. Cabe señalar que pueden existir otros archivos, no identificados durante las pruebas, que también contengan credenciales en texto claro.
 
 {==EXAMPLES==}
-#### Impact: High
-Anyone obtaining these credentials could use them to authenticate to other systems. Attackers would also test any obtained passwords against other user accounts to attempt to escalate privileges or access sensitive data.
-#### Likelihood: High
-These credentials would be identified through manual inspection of available network shares (see section {==XREF==}).
-#### Recommendation
-Ensure that files containing clear text credentials are created only when absolutely necessary, and that these are stored securely to prevent disclosure. {==OPTIONConnectionString==} Where possible, consider using integrated Windows authentication rather than mixed mode authentication (see section {==XREFMixedModeAuth==}) to avoid the need to store credentials in connection strings.
+#### Impacto: Alto
+Cualquier persona que obtenga estas credenciales podría utilizarlas para autenticarse en otros sistemas. Un atacante también probaría las contraseñas obtenidas en otras cuentas de usuario para intentar escalar privilegios o acceder a datos sensibles.
+#### Probabilidad: Alto
+Estas credenciales serían identificadas mediante la inspección manual de los recursos compartidos de red disponibles (véase la sección {==XREF==}).
+#### Recomendación
+Se recomienda asegurarse de que los archivos con credenciales en texto claro se creen únicamente cuando sea absolutamente necesario, y que se almacenen de forma segura para evitar su divulgación. {==OPTIONConnectionString==} Donde sea posible, considere utilizar autenticación integrada de Windows en lugar de autenticación en modo mixto (véase la sección {==XREFMixedModeAuth==}) para evitar la necesidad de almacenar credenciales en cadenas de conexión.
 
-Also consider performing a regular review of network shares to ensure no sensitive content is stored inappropriately. The following link provide guidelines on how to find sensitive information in file shares:
+También se recomienda realizar revisiones periódicas de los recursos compartidos de red para asegurarse de que no se almacene contenido sensible de forma inadecuada. El siguiente enlace proporciona directrices sobre cómo encontrar información sensible en recursos compartidos de archivos:
 
 [https://www.dionach.com/blog/discovering-sensitive-information-in-file-shares]()

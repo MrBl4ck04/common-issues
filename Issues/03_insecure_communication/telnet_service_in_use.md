@@ -14,13 +14,13 @@ generation:
       .map((x) => `* ${x}`)
       .join("\n")
 ---
-### Telnet Service in Use
-The affected system{s||} {are||is} running the Telnet service. Telnet is an insecure protocol in the sense that it is not encrypted. Anyone intercepting the data that passes between the Telnet client and the Telnet server will be able to read the clear text communication, including logins and passwords.
+### Servicio Telnet en Uso
+El sistema afectado{s||} {están||está} ejecutando el servicio Telnet. Telnet es un protocolo inseguro en el sentido de que no está cifrado. Cualquier persona que intercepte los datos que pasan entre el cliente Telnet y el servidor Telnet podrá leer la comunicación en texto claro, incluyendo inicios de sesión y contraseñas.
 
 {==PLACEHOLDER==}
-#### Impact: Medium
-If someone was able to intercept the data passing clear text over the network the username and password could be compromised, allowing unauthorised access to the host{s||}.
-#### Likelihood: Low
-To intercept the clear text passwords off the network an attacker on another host would need to use an attack such as an ARP poisoning attack.
-#### Recommendation
-Replace the Telnet service{s||} with a more secure protocol such as SSH.
+#### Impacto: Medio
+Si alguien pudiera interceptar los datos que pasan en texto claro por la red, el nombre de usuario y la contraseña podrían verse comprometidos, permitiendo el acceso no autorizado al host{||s}.
+#### Probabilidad: Bajo
+Para interceptar las contraseñas en texto claro de la red, un atacante en otro host necesitaría utilizar un ataque como el de envenenamiento ARP.
+#### Recomendación
+Se recomienda reemplazar el servicio Telnet{||s} con un protocolo más seguro como SSH.

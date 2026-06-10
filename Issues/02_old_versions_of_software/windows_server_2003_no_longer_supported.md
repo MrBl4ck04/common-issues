@@ -2,21 +2,21 @@
 category: "UPD"
 cvss: "9.8"
 ---
-### Windows Server 2003 No Longer Supported
-The affected server{s||} appear{s||} to be running Microsoft Windows Server 2003{==, although the specific build and patch level cannot be positively identified==}.
+### Windows Server 2003 Ya No Tiene Soporte
+El servidor afectado{s||} parece{||n} estar ejecutando Microsoft Windows Server 2003{==, aunque la versión específica y el nivel de parches no pueden identificarse de forma positiva==}.
 
 {==HOSTS==}
 
-Support for Windows Server 2003 ended on 14^th^ July 2015 and the product is now classed as obsolete and will no longer receive security updates.
-#### Impact: High
-No further updates for this operating system will be provided, and the software will become increasingly vulnerable to attack as time progresses. There are a number of remotely exploitable vulnerabilities in Windows Server 2003 for which exploit code is publicly available.
-#### Likelihood: High
-Windows Server 2003 is an extremely prolific operating system and is likely to be increasingly actively targeted as time progresses. Identifying the operating system is straightforward{==, as the version can be deduced from the IIS HTTP response headers (see issue XREF)==}.
-#### Recommendation
-Consider upgrading to a later operating system as soon as possible. Currently supported options include Windows Server 2016 and Windows Server 2019. Please note that Windows Server 2008, Windows Server 2008 R2, Windows Server 2012 and Windows Server 2012 R2 are currently in extended support. These will become end of life in January 2020 and October 2023, respectively, and it is therefore not recommended to upgrade to these versions unless explicitly required.
+El soporte de Windows Server 2003 finalizó el 14 de julio de 2015 y el producto ahora se clasifica como obsoleto y no recibirá más actualizaciones de seguridad.
+#### Impacto: Alto
+No se proporcionarán más actualizaciones para este sistema operativo, y el software será cada vez más vulnerable a ataques con el paso del tiempo. Existen varias vulnerabilidades explotables de forma remota en Windows Server 2003 para las cuales el código de exploit está disponible públicamente.
+#### Probabilidad: Alto
+Windows Server 2003 es un sistema operativo extremadamente extendido y es probable que sea cada vez más atacado activamente con el paso del tiempo. Identificar el sistema operativo es sencillo{==, ya que la versión puede deducirse de los encabezados de respuesta HTTP de IIS (véase el problema XREF)==}.
+#### Recomendación
+Se recomienda considerar la actualización a un sistema operativo más reciente a la brevedad posible. Las opciones actualmente compatibles incluyen Windows Server 2016 y Windows Server 2019. Tenga en cuenta que Windows Server 2008, Windows Server 2008 R2, Windows Server 2012 y Windows Server 2012 R2 se encuentran actualmente en soporte extendido. Estos alcanzarán el fin de vida en enero de 2020 y octubre de 2023, respectivamente, por lo que no se recomienda actualizar a estas versiones a menos que sea estrictamente necesario.
 
-The following link from NCSC provides short-term mitigation guidelines for organisations unable to migrate from obsolete software in time:
+El siguiente enlace del NCSC proporciona directrices de mitigación a corto plazo para organizaciones que no pueden migrar desde software obsoleto a tiempo:
 
 [https://www.ncsc.gov.uk/guidance/obsolete-platforms-security-guidance]()
 
-Please be aware that some legacy applications, such as those based on Classic ASP or older versions of the Microsoft .NET Framework may not work on later operating systems and so adequate testing and development time should be included in any migration plans.
+Tenga en cuenta que algunas aplicaciones heredadas, como las basadas en Classic ASP o versiones antiguas de Microsoft .NET Framework, pueden no funcionar en sistemas operativos más recientes, por lo que debe incluirse tiempo adecuado de prueba y desarrollo en cualquier plan de migración.

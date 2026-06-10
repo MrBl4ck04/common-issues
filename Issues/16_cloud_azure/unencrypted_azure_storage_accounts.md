@@ -2,21 +2,21 @@
 category: "CRY"
 cvss: "2.3"
 ---
-### Unencrypted Azure Storage Accounts
-A review of the Azure storage accounts revealed that the following accounts were not using Storage Service Encryption (SSE), which provides encryption of the information stored within them:
+### Cuentas de Almacenamiento de Azure Sin Cifrar
+Una revisión de las cuentas de almacenamiento de Azure reveló que las siguientes cuentas no utilizan el Cifrado del Servicio de Almacenamiento (SSE), que proporciona cifrado de la información almacenada en ellas:
 
 {==ACCOUNT_LIST==}
 
-{==OPTION==}Please note that these appear to be classic storage accounts, rather than the newer Azure Resource Manager storage accounts, and that SSE is not available on classic accounts. {==OPTION==}Note that other security features such as Role Based Access Control (RBAC) are also unavailable on classic storage accounts (see section {==XREF_Classic_Storage_Account==}).
-#### Impact: Medium
-Any information stored within these accounts is stored unencrypted, which could potentially allow someone with access to the underlying Azure infrastructure to gain access to it. Additionally, it may impact on the {==CLIENTNAME==}'s compliance with data protection standards.
-#### Likelihood: Low
-An attacker would need to gain privileged access to the Azure infrastructure in order to exploit this issue.
-#### Recommendation
-{==OPTION Classic Storage==}Consider migrating the data within the classic storage accounts into Azure Resource Manager storage accounts and configure SSE to encrypt the information (see section {==XREF_Classic_Storage_Account==}). The following Microsoft article contains further information:
+{==OPTION==}Tenga en cuenta que estas parecen ser cuentas de almacenamiento clásicas, en lugar de las cuentas de almacenamiento de Azure Resource Manager más recientes, y que SSE no está disponible en cuentas clásicas. {==OPTION==}Tenga en cuenta también que otras características de seguridad como el Control de Acceso Basado en Roles (RBAC) tampoco están disponibles en cuentas de almacenamiento clásicas (ver sección {==XREF_Classic_Storage_Account==}).
+#### Impacto: Medio
+Cualquier información almacenada en estas cuentas se encuentra sin cifrar, lo que podría permitir a alguien con acceso a la infraestructura subyacente de Azure acceder a ella. Además, esto podría afectar el cumplimiento de {==CLIENTNAME==} con los estándares de protección de datos.
+#### Probabilidad: Bajo
+Un atacante necesitaría obtener acceso privilegiado a la infraestructura de Azure para explotar este problema.
+#### Recomendación
+{==OPTION Classic Storage==}Se recomienda considerar migrar los datos de las cuentas de almacenamiento clásicas a cuentas de almacenamiento de Azure Resource Manager y configurar SSE para cifrar la información (ver sección {==XREF_Classic_Storage_Account==}). El siguiente artículo de Microsoft contiene más información:
 
 [https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption]()
 
-{==OPTION Misconfiguration==}Review data protection and secure disposal requirements and identify if any data or systems require additional protection prior to migrating it to Azure. Enable SSE on storage accounts that will be used to store sensitive data which has been identified as requiring additional protection. Please refer to the following Microsoft article for further information:
+{==OPTION Misconfiguration==}Revisar los requisitos de protección de datos y eliminación segura, e identificar si algún dato o sistema requiere protección adicional antes de migrarlo a Azure. Habilitar SSE en las cuentas de almacenamiento que se utilizarán para almacenar datos sensibles que hayan sido identificados como que requieren protección adicional. Para más información, consulte el siguiente artículo de Microsoft:
 
 [https://azure.microsoft.com/en-gb/documentation/articles/storage-service-encryption]()

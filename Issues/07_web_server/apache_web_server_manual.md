@@ -2,13 +2,13 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Apache Web Server Manual
-The affected website{s||} {have|has} the Apache web server manual available in the manual directory. This shows information including the version of Apache, as shown below:
+### Manual del Servidor Web Apache
+{Los sitios web afectados||El sitio web afectado} {tienen||tiene} el manual del servidor web Apache disponible en el directorio "manual". Esto expone información incluyendo la versión de Apache, como se muestra a continuación:
 
 {==URL==}
-#### Impact: Low
-The manual exposes the major version of Apache running, and also indicates that the server has not been sufficiently hardened.
-#### Likelihood: Medium
-This issue could be quickly identified by manual inspection or automated scanning tools.
-#### Recommendation
-The manual is unnecessary for a production web server and should be removed.
+#### Impacto: Bajo
+El manual expone la versión principal de Apache en ejecución, e indica además que el servidor no ha sido suficientemente reforzado.
+#### Probabilidad: Medio
+Este problema podría identificarse rápidamente mediante inspección manual o herramientas de escaneo automatizadas.
+#### Recomendación
+El manual no es necesario en un servidor web de producción y debe ser eliminado.

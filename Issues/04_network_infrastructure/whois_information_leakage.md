@@ -2,20 +2,20 @@
 category: "CNF"
 cvss: "5.8"
 ---
-### WHOIS Information Leakage
-WHOIS records for the {domains below reveal||DOMAINNAME domain reveals} personally identifiable information, including {==details about the registrant==}. This information could be of use to an attacker as part of a social engineering or client-side attack.
+### Filtración de Información en Registros Whois
+Los registros WHOIS para el{los dominios a continuación revelan||dominio DOMAINNAME revela} información de identificación personal, incluyendo {==detalles sobre el registrante==}. Esta información podría ser de utilidad para un atacante como parte de un ataque de ingeniería social o un ataque del lado del cliente.
 
 {==DOMAINLIST==}
 
-An example of the information available is shown below:
+A continuación se muestra un ejemplo de la información disponible:
 
 $ whois {==DOMAIN==}
 ```
 {==WHOISDATA==}
 ```
-#### Impact: Low
-While no obviously sensitive information is exposed, information about staff members is often harvested by attackers preparing for a social engineering attack. {==OPTION==} This data exposes the email naming convention for the organisation allowing an attacker to derive email addresses from employee names.
-#### Likelihood: Medium
-This information is publicly available, requiring very little technical knowledge to obtain. WHOIS entries are a common source of information for attackers.
-#### Recommendation
-Consider updating the WHOIS contact details to remove this information unless there is a specific business requirement for this information to be publicly available. {==OPTION==} Where email addresses are required, consider using generic accounts rather than individual's emails. Alternatively consider using privacy protection services, such as WhoisGuard, if possible.
+#### Impacto: Bajo
+Si bien no se expone información obviamente sensible, los datos sobre miembros del personal son frecuentemente recopilados por atacantes que se preparan para un ataque de ingeniería social. {==OPTION==} Estos datos exponen la convención de nomenclatura de correos electrónicos de la organización, lo que permite a un atacante derivar direcciones de correo a partir de nombres de empleados. Esto podría resultar en campañas de phishing dirigidas contra el personal.
+#### Probabilidad: Medio
+Esta información está disponible públicamente y requiere muy poco conocimiento técnico para obtenerla. Los registros WHOIS son una fuente de información habitual para los atacantes.
+#### Recomendación
+Se recomienda actualizar los datos de contacto WHOIS para eliminar esta información, a menos que exista un requisito comercial específico para que dicha información sea de acceso público. {==OPTION==} Cuando se requieran direcciones de correo electrónico, considere utilizar cuentas genéricas en lugar de correos personales. Alternativamente, considere el uso de servicios de protección de privacidad, como WhoisGuard, si es posible.

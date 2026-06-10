@@ -2,18 +2,18 @@
 category: "NET"
 cvss: "4.0"
 ---
-### Public IP Range In Use
-The {==DESCRIPTION==} internal network is using a public IP address range ({==RANGE==}), rather than one of the private network ranges defined in RFC 1918. This IP address belongs to a range owned by "{==OWNER==}", as shown below:
+### Uso de Rango de IP Público en Red Interna
+La red interna {==DESCRIPTION==} está utilizando un rango de direcciones IP públicas ({==RANGE==}), en lugar de uno de los rangos de red privada definidos en el RFC 1918. Esta dirección IP pertenece a un rango propiedad de "{==OWNER==}", como se muestra a continuación:
 
 $ whois {==RANGE==}
 ```
 WHOISDATA
 ```
-#### Impact: Medium
-Typically the use of a public IP range for an internal network could result in internal traffic being unintentionally routed to external systems, or cause connectivity issues should there be a requirement to communicate with the actual public network. {==OPTION==} However, Internet access is not available within the network and as such this issue currently has no security impact.
-#### Likelihood: Medium
-Connectivity issues would only arise if internal users need to access systems owned by {==OWNER==}, or if internal routing is misconfigured to send traffic externally.
-#### Recommendation
-Consider the use of a designated internal IP address range for the network in order to avoid potential issues should systems need to communicate with any external systems owned by {==OWNER==}. A list of IP ranges specifically allocated for internal use is available at the following URL:
+#### Impacto: Medio
+El uso de un rango de IP público para una red interna podría resultar en que el tráfico interno sea enrutado involuntariamente hacia sistemas externos, o causar problemas de conectividad en caso de que sea necesario comunicarse con la red pública real. {==OPTION==} Sin embargo, el acceso a Internet no está disponible dentro de la red y, por tanto, este problema actualmente no tiene impacto en la seguridad.
+#### Probabilidad: Medio
+Los problemas de conectividad solo surgirían si los usuarios internos necesitan acceder a sistemas propiedad de {==OWNER==}, o si el enrutamiento interno está mal configurado para enviar tráfico al exterior.
+#### Recomendación
+Se recomienda considerar el uso de un rango de direcciones IP interno designado para la red, con el fin de evitar posibles problemas en caso de que los sistemas necesiten comunicarse con sistemas externos propiedad de {==OWNER==}. Una lista de rangos de IP específicamente asignados para uso interno está disponible en la siguiente URL:
 
 https://en.wikipedia.org/wiki/Private_network

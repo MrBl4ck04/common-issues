@@ -2,21 +2,21 @@
 category: "UPD"
 cvss: "9.8"
 ---
-### Windows XP No Longer Supported
-The affected system{s||} {are||is} running the Microsoft Windows XP operating system. Windows XP security support ceased, and Windows XP became classified as obsolete software, on 8^th^ April 2014.
+### Windows XP Ya No Tiene Soporte
+El sistema afectado{s||} {están||está} ejecutando el sistema operativo Microsoft Windows XP. El soporte de seguridad de Windows XP finalizó y Windows XP fue clasificado como software obsoleto el 8 de abril de 2014.
 
 {==HOSTS==}
 
-An example is of the system {==HOSTNAME==} is shown below:
+A continuación se muestra un ejemplo del sistema {==HOSTNAME==}:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-No further updates for this operating system will be provided, and the software will become increasingly vulnerable to attack as time progresses. There are a number of remotely exploitable vulnerabilities in Windows XP for which exploit code is publicly available.
-#### Likelihood: High
-Obsolete software is typically less stable than actively supported software, as well as being a particularly desirable target for attack.
-#### Recommendation
-Consider upgrading to a later operating system as soon as possible. The following link from NCSC provides short-term mitigation guidelines for organisations unable to migrate from obsolete software in time:
+#### Impacto: Medio
+No se proporcionarán más actualizaciones para este sistema operativo, y el software será cada vez más vulnerable a ataques con el paso del tiempo. Existen varias vulnerabilidades explotables de forma remota en Windows XP para las cuales el código de exploit está disponible públicamente.
+#### Probabilidad: Alto
+El software obsoleto es típicamente menos estable que el software con soporte activo, además de ser un objetivo particularmente atractivo para los ataques.
+#### Recomendación
+Se recomienda considerar la actualización a un sistema operativo más reciente a la brevedad posible. El siguiente enlace del NCSC proporciona directrices de mitigación a corto plazo para organizaciones que no pueden migrar desde software obsoleto a tiempo:
 
 [https://www.ncsc.gov.uk/guidance/obsolete-platforms-security-guidance]()
 
-Please also note that many legacy applications will require specific operating system configuration changes to be made before they can be made to run successfully on the latest supported versions of Windows.
+Tenga en cuenta también que muchas aplicaciones heredadas requerirán cambios específicos en la configuración del sistema operativo antes de poder ejecutarse correctamente en las últimas versiones compatibles de Windows.

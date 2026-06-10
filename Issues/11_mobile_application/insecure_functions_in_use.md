@@ -2,19 +2,19 @@
 category: "MOB-PLF"
 cvss: "N/A"
 ---
-### Insecure Functions in Use
-Static analysis of the {==APK/IPA==} file{s||} revealed that a number of insecure functions are in use. The following table is a summary of the identified functions:
+### Uso de Funciones Inseguras
+El análisis estático del archivo {==APK/IPA==} reveló que se están utilizando una serie de funciones inseguras. La siguiente tabla es un resumen de las funciones identificadas:
 
 {==TABLE listing insecure functions reported by MobSF==}
 
-{==Weak crypto functions in use==} Note that the cryptographic functions, such as {==Random Number Generator and Java Hash Code==}, are considered to be cryptographically weak algorithms, which may result in collisions that could be exploited by attackers. In some cases, collision resistance may not be required and therefore these algorithms would not pose a security risk.
-#### Impact: Medium
-An attacker can potentially perform overflow attacks which can impact the logic of the application and potentially lead to execution of malicious code. {==OPTION Weak Crypto Function==} The use of cryptographically weak algorithms could allow attackers to decrypt and access unauthorised data.
-#### Likelihood: Low
-Successful exploitation of this issue will require significant time and resources.{==OPTION Due to time constraints Dionach did not attempt to exploit the vulnerabilities identified in these functions.==}
-#### Recommendation
-Review these functions and, where possible, replace them with secure alternatives. {==OPTION Examples of secure functions can be found at the following URLs:==}
+{==Funciones criptográficas débiles en uso==} Cabe señalar que las funciones criptográficas, como {==Generador de Números Aleatorios y Java Hash Code==}, se consideran algoritmos criptográficamente débiles, lo que puede dar lugar a colisiones que podrían ser explotadas por atacantes. En algunos casos, la resistencia a colisiones puede no ser necesaria y, por lo tanto, estos algoritmos no representarían un riesgo de seguridad.
+#### Impacto: Medio
+Un atacante puede potencialmente realizar ataques de desbordamiento que pueden afectar la lógica de la aplicación y potencialmente llevar a la ejecución de código malicioso. {==OPTION Weak Crypto Function==} El uso de algoritmos criptográficamente débiles podría permitir a los atacantes descifrar y acceder a datos no autorizados.
+#### Probabilidad: Bajo
+La explotación exitosa de este problema requerirá un tiempo y recursos significativos. {==OPTION Debido a limitaciones de tiempo, Dionach no intentó explotar las vulnerabilidades identificadas en estas funciones.==}
+#### Recomendación
+Se recomienda revisar estas funciones y, donde sea posible, reemplazarlas con alternativas seguras. {==OPTION Ejemplos de funciones seguras pueden encontrarse en las siguientes URLs:==}
 
 {==Provide links to secure alternatives to the weak functions listed above==}
 
-Otherwise, {==CLIENTNAME==} should perform a risk assessment to evaluate whether the use of insecure functions is an acceptable risk within the organisation.
+De lo contrario, {==CLIENTNAME==} debería realizar una evaluación de riesgos para evaluar si el uso de funciones inseguras es un riesgo aceptable dentro de la organización.

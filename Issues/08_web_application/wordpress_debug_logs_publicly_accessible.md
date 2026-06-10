@@ -2,24 +2,24 @@
 category: "APP-CNF"
 cvss: "N/A"
 ---
-### WordPress Debug Logs Publicly Accessible
-The WordPress "debug.log" file was found to be publicly accessible on the affected website{s||} via the following URL:
+### Registros de Depuración de WordPress Accesibles Públicamente
+Se encontró que el archivo "debug.log" de WordPress es accesible públicamente en el sitio web afectado{s||} a través de la siguiente URL:
 
 {==URL==}
 ```
 {==debug.log CONTENT==}
 ```
-#### Impact: Medium
-Internal system paths are unnecessarily exposed. Although in isolation this information may not be significant, an accumulation of information relating to internal systems can help an attacker to form an attack strategy.
-#### Likelihood: Low
-Debug and log pages are straightforward to discover by guessing common filenames and extensions, or by using website scanning tools.
-#### Recommendation
-Disable WordPress debugging by changing to the following "wp-config.php" file line:
+#### Impacto: Medio
+Las rutas internas del sistema están expuestas innecesariamente. Aunque esta información de forma aislada puede no ser significativa, la acumulación de información sobre sistemas internos puede ayudar a un atacante a formular una estrategia de ataque.
+#### Probabilidad: Bajo
+Las páginas de depuración y registro son sencillas de descubrir adivinando nombres de archivos y extensiones comunes, o utilizando herramientas de escaneo de sitios web.
+#### Recomendación
+Se recomienda deshabilitar la depuración de WordPress cambiando la siguiente línea en el archivo "wp-config.php":
 
 ```
 define( 'WP_DEBUG_LOG', false );
 ```
 
-More information can be found at the following URL:
+Puede encontrar más información en la siguiente URL:
 
 [https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/]()

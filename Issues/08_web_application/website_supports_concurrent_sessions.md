@@ -2,19 +2,19 @@
 category: "APP-ATH"
 cvss: "N/A"
 ---
-### Website Supports Concurrent Sessions
-The affected website{s||} allow{s||} multiple simultaneous logins, using the same valid credentials, each being granted a separate session.
-#### Impact: Medium
-There is little accountability if logins are shared, as audited actions cannot be tied to an individual person. As there is no alerting or prevention of concurrent sessions then users may be unaware if their account has been compromised.
-#### Likelihood: Low
-An attacker would need to either know or guess valid credentials in order to login to the website{s||}.
-#### Recommendation
-Institute server side controls to prevent concurrent sessions. For further information, please refer to the following URL:
+### El Sitio Web Admite Sesiones Concurrentes
+El sitio web afectado{s||} permite múltiples inicios de sesión simultáneos utilizando las mismas credenciales válidas, otorgando a cada uno una sesión independiente.
+#### Impacto: Medio
+La responsabilidad es escasa si las credenciales son compartidas, ya que las acciones auditadas no pueden vincularse a una persona específica. Al no existir alertas ni prevención de sesiones concurrentes, los usuarios podrían no saber si su cuenta ha sido comprometida.
+#### Probabilidad: Bajo
+Un atacante necesitaría conocer o adivinar credenciales válidas para iniciar sesión en el sitio web{s||}.
+#### Recomendación
+Se recomienda implementar controles del lado del servidor para prevenir sesiones concurrentes. Para más información, consulte la siguiente URL:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#simultaneous-session-logons]()
 
-{==OPTION==} For ASP.NET consider use of the property "System.Web.Security.MembershipUser.IsOnline". Further information can be found at the following URL:
+{==OPTION==} Para ASP.NET, considere el uso de la propiedad "System.Web.Security.MembershipUser.IsOnline". Puede encontrar más información en la siguiente URL:
 
 [https://learn.microsoft.com/en-gb/dotnet/api/system.web.security.membershipuser.isonline]()
 
-{==OPTION==} If preventing concurrent sessions is not feasible due to business requirements, consider implementing session monitoring to detect unusual patterns, such as multiple concurrent logins from different locations or devices. Ensure that alerts are triggered in the event of unusual patterns being detected and that the user and the security team are notified.
+{==OPTION==} Si prevenir las sesiones concurrentes no es factible por requisitos del negocio, considere implementar monitoreo de sesiones para detectar patrones inusuales, como múltiples inicios de sesión concurrentes desde diferentes ubicaciones o dispositivos. Se recomienda configurar alertas en caso de que se detecten patrones inusuales y notificar tanto al usuario como al equipo de seguridad.

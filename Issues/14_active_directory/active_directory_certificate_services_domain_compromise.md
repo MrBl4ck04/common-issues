@@ -2,81 +2,81 @@
 category: "CNF"
 cvss: "9.0"
 ---
-### Active Directory Certificate Services Domain Compromise
-Active Directory Certificate Services (AD CS) was seen to be deployed in the {==XREF_DOMAIN==} domain. AD CS is Microsoft's implementation of a public key infrastructure (PKI), and offers a variety of features, including file system encryption, digital signatures, and domain user authentication.
+### Compromiso de Dominio mediante Active Directory Certificate Services
+Se identificó que Active Directory Certificate Services (AD CS) se encuentra desplegado en el dominio {==XREF_DOMAIN==}. AD CS es la implementación de Microsoft de una infraestructura de clave pública (PKI) y ofrece diversas funcionalidades, incluyendo cifrado del sistema de archivos, firmas digitales y autenticación de usuarios del dominio.
 
-However, the deployment of AD CS can expose the Active Directory domain to a large number of critical vulnerabilities related to insufficient Certificate Authority (CA) server hardening and misconfiguration of certificate templates. These issues could allow a standard domain user to escalate their privileges to domain administrator, leading to a complete compromise of the Active Directory domain. The {==PSPKIAudit/Certify==} tool was run against the {==XREF_DOMAIN==} domain and reported multiple AD CS related security issues, as summarised in the following table.
+Sin embargo, el despliegue de AD CS puede exponer el dominio de Active Directory a una gran cantidad de vulnerabilidades críticas relacionadas con el endurecimiento insuficiente del servidor de Autoridad de Certificación (CA) y la mala configuración de plantillas de certificados. Estos problemas podrían permitir a un usuario de dominio con privilegios bajos escalar sus privilegios hasta alcanzar el nivel de administrador de dominio, resultando en el compromiso total del dominio de Active Directory. La herramienta {==PSPKIAudit/Certify==} fue ejecutada contra el dominio {==XREF_DOMAIN==} y reportó múltiples problemas de seguridad relacionados con AD CS, tal como se resume en la siguiente tabla.
 
-| Host | Vulnerable Component | Vulnerability | Reference |
-| SRV1-HOST | Certificate Authority: AUTH01 | NTLM Relay to AD CS HTTP Endpoints | ESC8 |
-| SRV2-HOST | Certificate Template: TemplateName | Misconfigured Certificate Templates | ESC1 |
+| Host | Componente Vulnerable | Vulnerabilidad | Referencia |
+| SRV1-HOST | Autoridad de Certificación: AUTH01 | Retransmisión NTLM a Endpoints HTTP de AD CS | ESC8 |
+| SRV2-HOST | Plantilla de Certificado: TemplateName | Plantillas de Certificado Mal Configuradas | ESC1 |
 |  |  |  |  |
 
 {==SELECT OR EXPLAIN THE RELEVANT ESC#. Please make sure to amend the below ACCORDINGLY. They are just examples and will need modifications, especially if you have several vulnerable ESC==}
 {==OPTION ESC1. MAKE SURE YOUR AMEND THE BELOW WITH THE MISCONF ON YOUR DOMAIN. The below is just an example==}
-Certificate Template Vulnerability (ESC1) {==Add this and underline to make it a small title if you list several ESC==}
-The combination of the following settings on the "{==XREF_TemplateName==}" certificate template allows any domain user to escalate their privileges and take full control of the {==XREF_DomainName==} domain:
+Vulnerabilidad en Plantilla de Certificado (ESC1) {==Add this and underline to make it a small title if you list several ESC==}
+La combinación de las siguientes configuraciones en la plantilla de certificado "{==XREF_TemplateName==}" permite a cualquier usuario del dominio escalar sus privilegios y tomar el control total del dominio {==XREF_DomainName==}:
 
-- The Certificate Authority ({==XREF_SRV_CA==}) grants low-privileged users enrolment rights.
-- Low-privileged users who are members of the "Domain Users" {==OPTION or "Domain Computers"==} group{==s==} are allowed to request a certificate.
-- Manager approval is disabled.
-- No authorised signatures are required.
-- An Extended Key Usage (EKU) for {==client authentication (OID 1.3.6.1.5.5.7.3.2)==} is defined.
-- Requesters are allowed to specify a Subject Alternative Name (SAN) in a certificate signing request (CSR).
+- La Autoridad de Certificación ({==XREF_SRV_CA==}) otorga derechos de inscripción a usuarios con privilegios bajos.
+- Los usuarios con privilegios bajos que son miembros del grupo "Domain Users" {==OPTION or "Domain Computers"==}{==s==} tienen permitido solicitar un certificado.
+- La aprobación del gestor está deshabilitada.
+- No se requieren firmas autorizadas.
+- Se define un Extended Key Usage (EKU) para {==autenticación de cliente (OID 1.3.6.1.5.5.7.3.2)==}.
+- Se permite a los solicitantes especificar un Subject Alternative Name (SAN) en una solicitud de firma de certificado (CSR).
 
-As such, since this certificate template is used for client authentication and authorise the requester to specify the "Subject Name" of the certificate, this allows an attacker with a domain account to request a valid authentication certificate on behalf of any domain user, including high privileged users. {==OPTION==} A proof of concept of this attack was described in the exploitation path section ({==XREF==}) and demonstrated how an attacker can take full control of the {==XREF_DomainName==} domain. {==OPTION 2: Include your Poc below==}
+Por lo tanto, dado que esta plantilla de certificado se utiliza para autenticación de cliente y autoriza al solicitante a especificar el "Subject Name" del certificado, esto permite a un atacante con una cuenta de dominio solicitar un certificado de autenticación válido en nombre de cualquier usuario del dominio, incluidos los usuarios con altos privilegios. {==OPTION==} Una prueba de concepto de este ataque fue descrita en la sección de ruta de explotación ({==XREF==}) y demostró cómo un atacante puede tomar el control total del dominio {==XREF_DomainName==}. {==OPTION 2: Include your Poc below==}
 
 {==OPTION ESC4==}
-Certificate Template Vulnerability (ESC4) {==Add this and underline to make it a small title if you list several ESC==}
-The output above shows that the "{==XREF_TEMPLATE==}" certificate template managed by the "{==XREF_CA==}" certificate authority on the {==XREF_HOST==} had insufficient access control since the "{==Authenticated Users==}" group has {=="FullControl" and "Write"==} rights on this template.
+Vulnerabilidad en Plantilla de Certificado (ESC4) {==Add this and underline to make it a small title if you list several ESC==}
+El resultado anterior muestra que la plantilla de certificado "{==XREF_TEMPLATE==}" gestionada por la autoridad de certificación "{==XREF_CA==}" en el host {==XREF_HOST==} tiene control de acceso insuficiente, ya que el grupo "{==Authenticated Users==}" tiene derechos de {=="FullControl" y "Write"==} sobre esta plantilla.
 
-Certificate templates are used to define all the settings a certificate authority needs to generate a valid certificate. Therefore, any domain user with "FullControl" and "Write" rights can modify the "{==XREF_TEMPLATE==}" certificate template in an attempt to escalate their privileges and take full control of the Active Directory domain.
+Las plantillas de certificado se utilizan para definir todas las configuraciones que una autoridad de certificación necesita para generar un certificado válido. Por lo tanto, cualquier usuario del dominio con derechos de "FullControl" y "Write" puede modificar la plantilla de certificado "{==XREF_TEMPLATE==}" en un intento de escalar sus privilegios y tomar el control total del dominio de Active Directory.
 
-For example, a malicious domain user can enable client authentication on the "{==XREF_TEMPLATE==}" certificate template by modifying the Extended Key Usage (EKU). The malicious user will then be able to request a certificate from the {==XREF_CA==} certificate authority and use it to authenticate to any system within the {==XREF_DOMAIN==} domain where they are authorised to.
+Por ejemplo, un usuario malicioso del dominio puede habilitar la autenticación de cliente en la plantilla de certificado "{==XREF_TEMPLATE==}" modificando el Extended Key Usage (EKU). El usuario malicioso podrá entonces solicitar un certificado de la autoridad de certificación {==XREF_CA==} y utilizarlo para autenticarse en cualquier sistema dentro del dominio {==XREF_DOMAIN==} donde esté autorizado.
 
-Furthermore, certificate templates contain a setting called Subject Alternative Name (SAN), which, if enabled, allows the requester to specify who the certificate will be issued for. The vulnerable "{==XREF_TEMPLATE==}" was seen to have this setting enabled, which means the attacker can request a certificate on behalf of any domain user and use it to log in to arbitrary systems. Successful exploitation of this misconfiguration would allow attackers to impersonate a domain administrator, resulting in the complete compromise of the {==XREF_DOMAIN==} domain.
+Además, las plantillas de certificado contienen una configuración llamada Subject Alternative Name (SAN) que, si está habilitada, permite al solicitante especificar para quién se emitirá el certificado. Se observó que la plantilla vulnerable "{==XREF_TEMPLATE==}" tiene esta configuración habilitada, lo que significa que el atacante puede solicitar un certificado en nombre de cualquier usuario del dominio y utilizarlo para iniciar sesión en sistemas arbitrarios. La explotación exitosa de esta mala configuración permitiría a los atacantes suplantar a un administrador de dominio, resultando en el compromiso total del dominio {==XREF_DOMAIN==}.
 
 {==POC==}
-{==OPTION_CAVEAT_NO_EXPLOITATION_ESC4==} Please note that due to the potential disruption that modifying an actively used certificate template could cause, Dionach did not attempt to exploit this issue. However, a similar misconfiguration has been reproduced internally in a test environment and successfully exploited to gain full administrative privileges on the Active Directory domain.
+{==OPTION_CAVEAT_NO_EXPLOITATION_ESC4==} Nótese que, debido a la posible interrupción que podría causar modificar una plantilla de certificado en uso activo, Dionach no intentó explotar este problema. Sin embargo, una mala configuración similar ha sido reproducida internamente en un entorno de pruebas y explotada exitosamente para obtener privilegios administrativos completos en el dominio de Active Directory.
 
 {==POC==}
 {==OPTION ESC7==}
-Certificate Authority Vulnerability ESC7 {==Add this and underline to make it a small title if you list several ESC==}
-The output above shows that the certificate authority "{==XREF_SRV_CA==}" has insufficient access control since the "{==Authenticated Users==}" group has {=="ManageCA/ManageCertificates"==} rights.
-A user or group, with said rights is allowed to:
-- perform modifications to the Certificate Authority.
-- enable or disable certificate templates.
-- request, approve, issue and retrieve certificates on behalf of any user, including any Domain Admin.
+Vulnerabilidad en Autoridad de Certificación ESC7 {==Add this and underline to make it a small title if you list several ESC==}
+El resultado anterior muestra que la autoridad de certificación "{==XREF_SRV_CA==}" tiene control de acceso insuficiente, ya que el grupo "{==Authenticated Users==}" tiene derechos de {=="ManageCA/ManageCertificates"==}.
+Un usuario o grupo con dichos derechos tiene permitido:
+- realizar modificaciones en la Autoridad de Certificación.
+- habilitar o deshabilitar plantillas de certificado.
+- solicitar, aprobar, emitir y recuperar certificados en nombre de cualquier usuario, incluyendo cualquier Administrador de Dominio.
 
-If an attacker manages to compromise an account with ManageCA or ManageCertificates rights, he will be able to enable the SubCA certificate template which is present by default (although disabled) and use it to request a certificate for a domain administrator, resulting in complete compromise.
+Si un atacante logra comprometer una cuenta con derechos de ManageCA o ManageCertificates, podrá habilitar la plantilla de certificado SubCA que está presente por defecto (aunque deshabilitada) y utilizarla para solicitar un certificado para un administrador de dominio, resultando en un compromiso total.
 
 {==OPTION ESC8==}
-Certificate Authority Vulnerability (ESC8) {==Add this and underline to make it a small title if you list several ESC==}
-The certificate authority "{==XREF_SRV_CA==}" was seen to expose HTTP-based certificate enrolment interfaces, which are vulnerable to NTLM relay attacks.
+Vulnerabilidad en Autoridad de Certificación (ESC8) {==Add this and underline to make it a small title if you list several ESC==}
+Se identificó que la autoridad de certificación "{==XREF_SRV_CA==}" expone interfaces de inscripción de certificados basadas en HTTP, las cuales son vulnerables a ataques de retransmisión NTLM.
 
-If an attacker manages to relay an NTLM authentication connection to these web enrolment interfaces, they will be able to impersonate the account and request a client authentication certificate based on a valid certificate template, such as the default "User" or "Machine" templates.
+Si un atacante logra retransmitir una conexión de autenticación NTLM a estas interfaces de inscripción web, podrá suplantar la cuenta y solicitar un certificado de autenticación de cliente basado en una plantilla de certificado válida, como las plantillas predeterminadas "User" o "Machine".
 
 {==POC==}
 {==OPTION ESC11==}
-Certificate Authority Vulnerability (ESC11) {==Add this and underline to make it a small title if you list several ESC==}
-The certificate authority "{==XREF_SRV_CA==}" was seen to expose RPC-based certificate enrolment interfaces, which are vulnerable to NTLM relay attacks.The server hosting the affected certificate authority was seen to also have SMB Signing disabled "{==XREF_SMB_SIGN==}".
+Vulnerabilidad en Autoridad de Certificación (ESC11) {==Add this and underline to make it a small title if you list several ESC==}
+Se identificó que la autoridad de certificación "{==XREF_SRV_CA==}" expone interfaces de inscripción de certificados basadas en RPC, las cuales son vulnerables a ataques de retransmisión NTLM. El servidor que aloja la autoridad de certificación afectada también tiene la firma SMB deshabilitada "{==XREF_SMB_SIGN==}".
 
-If an attacker manages to relay an NTLM authentication connection to these RPC enrolment interfaces, they will be able to impersonate the account and request a client authentication certificate based on a valid certificate template, such as the default "User" or "Machine" templates.
+Si un atacante logra retransmitir una conexión de autenticación NTLM a estas interfaces de inscripción RPC, podrá suplantar la cuenta y solicitar un certificado de autenticación de cliente basado en una plantilla de certificado válida, como las plantillas predeterminadas "User" o "Machine".
 
 
 {==POC==}
 
 {==OPTION ESC6 TO DO==}
 
-A complete description of the {==ESC_XREF==} misconfigurations can be found in the following blog post:
+Una descripción completa de las malas configuraciones {==ESC_XREF==} puede encontrarse en la siguiente publicación:
 
 [https://posts.specterops.io/certified-pre-owned-d95910965cd2]()
-#### Impact: High
-The misconfigurations observed in AD CS allow attackers to generate a valid certificate on behalf of any user {==OPTION==} or computer account, including domain administrator accounts. This could be leveraged to gain access to critical systems such as a domain controller, resulting in complete compromise of the {==XREF_Domain==} domain.
-#### Likelihood: Medium
-Any low privileged domain user can exploit these misconfigurations. AD CS is a common target within Active Directory and will be a primary focus for attackers. Additionally, public tools are available to detect and exploit this issue.
-#### Recommendation
-{==OPTION ESC6==} Disable EDITF_ATTRIBUTESUBJECTALTNAME2 on the certificate authority by running the following command with administrative privileges:
+#### Impacto: Alto
+Las malas configuraciones observadas en AD CS permiten a los atacantes generar un certificado válido en nombre de cualquier usuario {==OPTION==} o cuenta de equipo, incluyendo cuentas de administrador de dominio. Esto podría aprovecharse para obtener acceso a sistemas críticos como un controlador de dominio, resultando en el compromiso total del dominio {==XREF_Domain==}.
+#### Probabilidad: Medio
+Cualquier usuario de dominio con bajos privilegios puede explotar estas malas configuraciones. AD CS es un objetivo común dentro de Active Directory y será un foco principal para los atacantes. Además, existen herramientas públicas disponibles para detectar y explotar este problema.
+#### Recomendación
+{==OPTION ESC6==} Deshabilitar EDITF_ATTRIBUTESUBJECTALTNAME2 en la autoridad de certificación ejecutando el siguiente comando con privilegios administrativos:
 
 ```
 certutil -config "{==CA_HOST\CA_NAME==}" -setreg policy\EditFlags - EDITF_ATTRIBUTESUBJECTALTNAME2
@@ -84,53 +84,53 @@ certutil -config "{==CA_HOST\CA_NAME==}" -setreg policy\EditFlags - EDITF_ATTRIB
 Get-Service -ComputerName {==CA_HOST==} certsvc | Restart-Service -Force
 ```
 
-If this setting cannot be disabled, enable manager approvals for any certificate template that allows for domain authentication. More information about implementing Subject Alternative Name (SAN) setting in an Active Directory environment can be found in the following Microsoft article:
+Si esta configuración no puede deshabilitarse, habilitar las aprobaciones del gestor para cualquier plantilla de certificado que permita autenticación de dominio. Más información sobre la implementación de la configuración Subject Alternative Name (SAN) en un entorno de Active Directory puede encontrarse en el siguiente artículo de Microsoft:
 
 [https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ff625722(v=ws.10)]()
 
-{==OPTION ESC3==} Restrict which principals can act as enrolment agents, and for which users or templates those agents can enrol on behalf of. This can be configured on each certificate authority through the Certificate Authority MMC snap-in (certsrv.msc) by right clicking on the CA -> Properties -> Enrollment Agents. Details on configuring enrolment agents can be found at the following URL:
+{==OPTION ESC3==} Restringir qué entidades principales pueden actuar como agentes de inscripción y para qué usuarios o plantillas dichos agentes pueden inscribirse en su nombre. Esto puede configurarse en cada autoridad de certificación a través del complemento MMC de la Autoridad de Certificación (certsrv.msc) haciendo clic derecho en la CA -> Propiedades -> Agentes de Inscripción. Los detalles sobre la configuración de agentes de inscripción se encuentran en la siguiente URL:
 
 [https://learn.microsoft.com/en-us/archive/technet-wiki/10942.ad-cs-security-guidance#Establish_Restricted_Enrollment_Agents]()
 
-{==OPTION ESC7==} Remove the "Issue and Manage Certificates" and "Manage CA" permissions from the {==XREF_VULN_GROUP/USER==} group/user. {==CLIENTNAME==} should restrict these permissions to appropriate administrative groups.
+{==OPTION ESC7==} Eliminar los permisos "Emitir y Gestionar Certificados" y "Gestionar CA" del grupo/usuario {==XREF_VULN_GROUP/USER==}. {==CLIENTNAME==} debe restringir estos permisos a grupos administrativos apropiados.
 
-{==OPTION ESC6/ESC3/ESC7==} Ensure that the above recommendations are applied on every certificate authority within the {==CLIENTNAME==} internal network.
+{==OPTION ESC6/ESC3/ESC7==} Asegurarse de que las recomendaciones anteriores se apliquen en cada autoridad de certificación dentro de la red interna de {==CLIENTNAME==}.
 
-{==OPTION ESC1/ESC2/ESC3/ESC4/ESC5==} For each certificate authority, review published certificate templates in order to prevent domain administrator privilege escalation. It is possible to enumerate the templates published to a certificate authority through the Certificate Authority MMC snap-in (certsrv.msc), by expanding a CA, clicking on "Certificate Templates", right-clicking on "Certificate Templates", and then "Manage" to apply the following relevant recommendations.
+{==OPTION ESC1/ESC2/ESC3/ESC4/ESC5==} Para cada autoridad de certificación, revisar las plantillas de certificado publicadas con el fin de prevenir la escalada de privilegios de administrador de dominio. Es posible enumerar las plantillas publicadas en una autoridad de certificación a través del complemento MMC de la Autoridad de Certificación (certsrv.msc), expandiendo una CA, haciendo clic en "Plantillas de Certificado", haciendo clic derecho en "Plantillas de Certificado" y luego en "Gestionar" para aplicar las siguientes recomendaciones relevantes.
 
-{==OPTION ESC1/ESC2/ESC3==} Under the "Extension" tab, ensure that certificate templates specify the minimum number of Extended Key Usages (EKUs) necessary to function. The following EKUs allow domain authentication or grant excessive permissions, as such {==CLIENTNAME==} should ensure that they are enabled only if strictly necessary:
+{==OPTION ESC1/ESC2/ESC3==} En la pestaña "Extensión", asegurarse de que las plantillas de certificado especifiquen el número mínimo de Extended Key Usages (EKUs) necesarios para funcionar. Los siguientes EKUs permiten autenticación de dominio u otorgan permisos excesivos, por lo que {==CLIENTNAME==} debe asegurarse de que estén habilitados solo si es estrictamente necesario:
 
 - Client Authentication (1.3.6.1.5.5.7.3.2)
 - PKINIT Client Authentication (1.3.6.1.5.2.3.4)
 - Smart Card Logon (1.3.6.1.4.1.311.20.2.2)
 - Any Purpose (2.5.29.37.0)
-- SubCA (no EKUs)
+- SubCA (sin EKUs)
 
-{==OPTION ESC1==} Under the "Subject Name" tab, disable the "Supply in Request" setting for the affected templates to prevent requesters from controlling the subject name of a certificate. If this setting that allows domain user impersonation cannot be removed, enforce certificate approval on the template by enabling the "CA certificate manager approval" setting under the "Issuance Requirements" tab.
+{==OPTION ESC1==} En la pestaña "Subject Name", deshabilitar la configuración "Supply in Request" para las plantillas afectadas, con el fin de evitar que los solicitantes controlen el nombre del sujeto de un certificado. Si esta configuración que permite la suplantación de usuarios del dominio no puede eliminarse, aplicar la aprobación del certificado en la plantilla habilitando la configuración "CA certificate manager approval" en la pestaña "Issuance Requirements".
 
-{==OPTION ESC1/ESC2/ESC3==} Under the "Security" tab, restrict users and groups that have "Enroll" permission on the affected templates. {==OPTION==} Removing this permission from the "Authenticated User" group will prevent arbitrary domain users to request a certificate via this template.
+{==OPTION ESC1/ESC2/ESC3==} En la pestaña "Security", restringir los usuarios y grupos que tienen permiso de "Enroll" en las plantillas afectadas. {==OPTION==} Eliminar este permiso del grupo "Authenticated User" evitará que usuarios de dominio arbitrarios soliciten un certificado a través de esta plantilla.
 
-{==OPTION ESC4==} Under the "Security" tab, review and remove excessive permissions on the affected certificate templates. {==OPTION==} The "{==XREF_GROUP==}" group should {==only have "Read" and/or "Enroll" permissions==} on a certificate template.
+{==OPTION ESC4==} En la pestaña "Security", revisar y eliminar permisos excesivos en las plantillas de certificado afectadas. {==OPTION==} El grupo "{==XREF_GROUP==}" debe {==tener únicamente permisos de "Read" y/o "Enroll"==} sobre una plantilla de certificado.
 
-{==OPTION ESC5==} Remove "{==XREF_VULNERABLE_PERMISSION==}" permissions for the {=="XREF_GROUP/USER" group/user==} on the {=="XREF_PKI_OBJECT" computer account/object/containers==}.
+{==OPTION ESC5==} Eliminar los permisos "{==XREF_VULNERABLE_PERMISSION==}" para el grupo/usuario {=="XREF_GROUP/USER"==} sobre la cuenta de equipo/objeto/contenedores {=="XREF_PKI_OBJECT"==}.
 
-{==OPTION ESC8==} Remove AD CS HTTP endpoints on the affected certificate authority if they are not required. Otherwise, enforce HTTPS and restrict NTLM authentication. If disabling NTLM is infeasible, enforce HTTPS and enable Extended Protection for Authentication. More details can be found in the following article:
+{==OPTION ESC8==} Eliminar los endpoints HTTP de AD CS en la autoridad de certificación afectada si no son necesarios. De lo contrario, aplicar HTTPS y restringir la autenticación NTLM. Si deshabilitar NTLM no es viable, aplicar HTTPS y habilitar Extended Protection for Authentication. Más detalles se encuentran en el siguiente artículo:
 
 [https://support.microsoft.com/en-gb/topic/kb5005413-mitigating-ntlm-relay-attacks-on-active-directory-certificate-services-ad-cs-3612b773-4043-4aa9-b23d-b87910cd3429]()
 
-{==OPTION ESC11==} Remove AD CS RPC endpoints on the affected certificate authority if they are not required. Otherwise, enforce SMB Signing and restrict NTLM authentication.
+{==OPTION ESC11==} Eliminar los endpoints RPC de AD CS en la autoridad de certificación afectada si no son necesarios. De lo contrario, aplicar la firma SMB y restringir la autenticación NTLM.
 
-Furthermore, enforce encryption by setting the IF_ENFORCEENCRYPTICERTREQUEST flag with the following commands:
+Además, aplicar cifrado configurando el flag IF_ENFORCEENCRYPTICERTREQUEST con los siguientes comandos:
 
 ```
 certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST
 net stop certsvc & net start certsvc
 ```
 
-More details can be found in the following article:
+Más detalles se encuentran en el siguiente artículo:
 
 [https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-enforce-encryption-rpc]()
 
-{==OPTION ANY ESC==} Lastly, a complete guide on how to implement the above recommendations can be found at the following URL:
+{==OPTION ANY ESC==} Por último, una guía completa sobre cómo implementar las recomendaciones anteriores puede encontrarse en la siguiente URL:
 
 [https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf#page=100]()

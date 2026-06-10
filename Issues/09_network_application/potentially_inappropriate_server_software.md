@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Potentially Inappropriate Server Software
-A number of servers within the {==CLIENTNAME==} network were seen to have software installed which did not appear to be required for their function, and may not be appropriate. Examples of the software identified include:
+### Software de Servidor Potencialmente Inapropiado
+Se identificó que varios servidores dentro de la red de {==CLIENTNAME==} tenían instalado software que no parecía ser necesario para su función y que podría no ser apropiado. Entre los ejemplos de software identificado se incluyen:
 
  * {==LIST==}
 
-Please note that the above lists are not exhaustive, and it is possible that other potentially unnecessary software is installed which was not identified during testing.
-#### Impact: High
-Each of these applications increases the overall potential attack surface area of the servers, as they are all potential targets for remote and local attack. They also increase the administrative overhead involved in maintaining the servers' patch levels, and provide additional avenues for data infiltration and exfiltration. {==OPTION==} Note that some of this software was seen to be outdated, as discussed in section {==XREFOldVersionsOfThirdPartySoftware==}.
-#### Likelihood: Low
-In order for the installed software to be used to support attacks against the servers, they would need to be outdated or known to be vulnerable to remote or local compromise. {==OPTION==} Additionally, an attacker would need to find a way to interact with the software, for example if an administrator was browsing the internet from the server.
-#### Recommendation
-Review the servers' intended functions and ensure that only software which is specifically required is installed. This could be done through the use of carefully designed and maintained server build images, and monitored through tools such as Microsoft System Centre Configuration Manager (SCCM) and Microsoft System Centre Operations Manager (SCOM). Where software is deemed to be required, ensure that processes are in place to keep it up to date with necessary security patches.
+Tenga en cuenta que las listas anteriores no son exhaustivas, y es posible que exista otro software potencialmente innecesario instalado que no fue identificado durante las pruebas.
+#### Impacto: Alto
+Cada una de estas aplicaciones incrementa la superficie de ataque potencial de los servidores, ya que son objetivos potenciales para ataques remotos y locales. También incrementan la carga administrativa relacionada con el mantenimiento de los niveles de parches de los servidores y proporcionan vías adicionales para la infiltración y exfiltración de datos. {==OPTION==} Tenga en cuenta que parte de este software fue observado desactualizado, como se analiza en la sección {==XREFOldVersionsOfThirdPartySoftware==}.
+#### Probabilidad: Bajo
+Para que el software instalado sea utilizado para apoyar ataques contra los servidores, debería estar desactualizado o ser conocido como vulnerable a compromisos remotos o locales. {==OPTION==} Además, un atacante necesitaría encontrar una forma de interactuar con el software; por ejemplo, si un administrador estuviera navegando por internet desde el servidor.
+#### Recomendación
+Se recomienda revisar las funciones previstas de los servidores y asegurarse de que solo esté instalado el software específicamente necesario. Esto podría realizarse mediante el uso de imágenes de construcción de servidores cuidadosamente diseñadas y mantenidas, y monitoreadas mediante herramientas como Microsoft System Centre Configuration Manager (SCCM) y Microsoft System Centre Operations Manager (SCOM). En los casos en que el software se considere necesario, asegurarse de que existan procesos para mantenerlo actualizado con los parches de seguridad necesarios.

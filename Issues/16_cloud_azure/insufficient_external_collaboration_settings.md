@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Insufficient External Collaboration Settings
-A review of the external collaboration settings within Azure Active Directory (AAD) revealed that {==anyone including guests==} can add guests into the 365 environment and access resources, such as SharePoint, in order to provide collaboration on projects.{==OPTION==}Additionally, the invitations are not restricted by domain. These settings can be seen below:
+### Configuración Insuficiente de Colaboración Externa
+Una revisión de la configuración de colaboración externa en Azure Active Directory (AAD) reveló que {==anyone including guests==} puede agregar invitados al entorno 365 y acceder a recursos como SharePoint para colaborar en proyectos.{==OPTION==}Además, las invitaciones no están restringidas por dominio. Esta configuración puede verse a continuación:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-External access to 365 resources from non-verified users could result in sensitive information being disclosed, or an attacker gaining additional information about the environment to conduct further attacks.
-#### Likelihood: Low
-An attacker would need to persuade {==CLIENTNAME==} users to invite them into the 365 environment in order to gain access to these resources. Additionally, guest accounts have further restrictions limiting what they can access.
-#### Recommendation
-Review the external collaboration settings and restrict the ability for non-administrators to add guests into the environment, in addition to preventing these guests from adding other users also. For more information please refer to the following URL:
+#### Impacto: Medio
+El acceso externo a los recursos de 365 por parte de usuarios no verificados podría resultar en la divulgación de información sensible o en que un atacante obtenga información adicional sobre el entorno para llevar a cabo ataques posteriores.
+#### Probabilidad: Bajo
+Un atacante necesitaría persuadir a los usuarios de {==CLIENTNAME==} para que lo inviten al entorno 365 y así obtener acceso a estos recursos. Además, las cuentas de invitado tienen restricciones adicionales que limitan lo que pueden acceder.
+#### Recomendación
+Se recomienda revisar la configuración de colaboración externa y restringir la capacidad de los usuarios sin privilegios de administrador para agregar invitados al entorno, así como evitar que dichos invitados añadan otros usuarios. Para más información, consulte la siguiente URL:
 
 [https://learn.microsoft.com/en-us/microsoft-365/solutions/microsoft-365-guest-settings?view=o365-worldwide]()

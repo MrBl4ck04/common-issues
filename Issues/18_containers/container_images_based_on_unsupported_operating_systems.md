@@ -26,16 +26,16 @@ generation:
       ),
     ].join("\n");
 ---
-### Container Images Based on Unsupported Operating Systems
-Review of the above container images indicates that they are based on unsupported operating systems, as detailed below:
+### Imágenes de Contenedor Basadas en Sistemas Operativos Sin Soporte
+La revisión de las imágenes de contenedor anteriores indica que están basadas en sistemas operativos sin soporte, como se detalla a continuación:
 
 {==PLACEHOLDER==}
-#### Impact: High
-No further updates for {==this/these==} operating system{==s==} will be provided, and the software will become increasingly vulnerable to attack as time progresses. {==There are a number of remotely exploitable vulnerabilities in the above operating system versions for which exploit code is publicly available.==}
-#### Likelihood: Low
-Whilst {==this/these==} operating system{==s==} {==is/are==} likely to be increasingly actively targeted as time progresses, vulnerable components or configurations would need to be in use, and exposed by container functionality, for this issue to be exploitable.
-#### Recommendation
-Ensure that base container images are regularly updated. Consider the use of container vulnerability scanning to identify outdated and vulnerable components throughout the container lifecycle. Further information regarding container vulnerability scanning is also available at the following URL{==s==}:
+#### Impacto: Alto
+No se proporcionarán más actualizaciones para {==this/these==} sistema{==s==} operativo{==s==} y el software será cada vez más vulnerable a ataques con el paso del tiempo. {==There are a number of remotely exploitable vulnerabilities in the above operating system versions for which exploit code is publicly available.==}
+#### Probabilidad: Bajo
+Aunque {==this/these==} sistema{==s==} operativo{==s==} {==is/are==} probablemente objeto de ataques cada vez más frecuentes con el paso del tiempo, los componentes o configuraciones vulnerables necesitarían estar en uso y ser expuestos por la funcionalidad del contenedor para que este problema sea explotable.
+#### Recomendación
+Se recomienda asegurarse de que las imágenes de contenedor base se actualicen periódicamente. Considerar el uso de análisis de vulnerabilidades de contenedores para identificar componentes obsoletos y vulnerables a lo largo del ciclo de vida del contenedor. Más información sobre el análisis de vulnerabilidades de contenedores está disponible en la{==s==} siguiente{==s==} URL{==s==}:
 
 [https://owasp.org/www-project-devsecops-guideline/latest/02f-Container-Vulnerability-Scanning]()
 {==AWS==} [https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html]()

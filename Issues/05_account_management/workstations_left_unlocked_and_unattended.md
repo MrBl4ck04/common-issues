@@ -2,17 +2,17 @@
 category: "PRC"
 cvss: "6.8"
 ---
-### Workstations Left Unlocked and Unattended
-During testing, a number of workstations were observed to be unlocked and unattended, including in {==AREAS==}.
+### Estaciones de Trabajo Desbloqueadas y Desatendidas
+Durante las pruebas, se observó que varias estaciones de trabajo estaban desbloqueadas y desatendidas, incluyendo en {==AREAS==}.
 
 {==PHOTO==}
 
-{==OPTION==} Please note that automatic lock of systems was not seen implemented (see section {==XREFNoAutomaticWorkstationLocking==}).
+{==OPTION==} Nótese que no se observó implementado el bloqueo automático de sistemas (véase la sección {==XREFNoAutomaticWorkstationLocking==}).
 
-{==OPTION==} Please note that while workstations were configured to lock automatically, this only occurred after {==NUMBER==} minutes.
-#### Impact: Medium
-The confidentiality and integrity of any data accessed by an unlocked workstation cannot be guaranteed. Accountability and non-repudiation would be impossible as there is no way to ensure that a given action was actually taken by the recorded user account.
-#### Likelihood: Medium
-The majority of staff appeared to lock their workstations when leaving them unattended. {==OPTION==} The layout of the offices makes it unlikely that such an attack would go unnoticed, thus decreasing the likelihood of unattended workstations being compromised.
-#### Recommendation
-Implement, and test, automatic locking of unattended workstations. This can be achieved through Group Policy by forcing the screensaver to activate after a specified time and password protecting the screensaver. Additionally, ensure that all staff are aware of the process (Windows key+L) to lock a workstation, and that user education is performed to encourage them to do so.
+{==OPTION==} Nótese que, aunque las estaciones de trabajo estaban configuradas para bloquearse automáticamente, esto solo ocurría después de {==NUMBER==} minutos.
+#### Impacto: Medio
+La confidencialidad e integridad de cualquier dato accedido desde una estación de trabajo desbloqueada no puede garantizarse. La responsabilidad y el no repudio serían imposibles ya que no hay forma de asegurar que una acción determinada fue realmente realizada por la cuenta de usuario registrada. Esto podría resultar en acceso no autorizado a información sensible de la organización.
+#### Probabilidad: Medio
+La mayoría del personal parecía bloquear sus estaciones de trabajo al abandonarlas. {==OPTION==} La distribución de las oficinas hace poco probable que un ataque de este tipo pasara desapercibido, reduciendo así la probabilidad de que las estaciones de trabajo desatendidas sean comprometidas.
+#### Recomendación
+Se recomienda implementar y verificar el bloqueo automático de estaciones de trabajo desatendidas. Esto puede lograrse mediante la Directiva de Grupo, configurando el protector de pantalla para que se active después de un tiempo determinado y protegiéndolo con contraseña. Adicionalmente, asegúrese de que todo el personal conozca el proceso (tecla Windows + L) para bloquear una estación de trabajo, y que se realice capacitación a los usuarios para motivarlos a hacerlo.

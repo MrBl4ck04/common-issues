@@ -68,13 +68,13 @@ generation:
 
     return placeHolder.join("\n");
 ---
-### Container Images Missing Best Practices
-This is a generated helper issue which attempts to pull missing container image best practices from Trivy JSON.
+### Imágenes de Contenedor con Mejores Prácticas Faltantes
+Este es un problema auxiliar generado automáticamente que intenta extraer las mejores prácticas faltantes en imágenes de contenedor desde Trivy JSON.
 
 {==PLACEHOLDER==}
-#### Impact: Low
+#### Impacto: Bajo
 N/A
-#### Likelihood: Low
+#### Probabilidad: Bajo
 N/A
-#### Recommendation
+#### Recomendación
 N/A

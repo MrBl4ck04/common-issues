@@ -2,22 +2,22 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Lack of SSH Hardening
-A review of the SSH configuration files on the affected server{s||} indicated that {they had||it has} not been hardened in accordance with industry best practices.
+### Endurecimiento SSH Insuficiente
+Una revisión de los archivos de configuración de SSH en el servidor{s||} afectado indicó que {no han sido||no ha sido} endurecido conforme a las mejores prácticas de la industria.
 
-The service{s are|| is} not configured to require 2-factor authentication (see section {==XREFSingleFactorAuth==}). Additionally, a number of other security best practices were not seen to be in place, such as:
+El servicio{s no están|| no está} configurado para requerir autenticación de 2 factores (véase la sección {==XREFSingleFactorAuth==}). Además, no se observaron varias otras mejores prácticas de seguridad, tales como:
 
- * Blocking logins with the root account.
- * Blocking SSH port forwarding.
- * Blocking X11 forwarding.
- * Logging actions performed through SFTP.
- * Logging SSH key fingerprints when users authenticate.
- * Disabling weak encryption algorithms (see section {==XREFWeakSSHEncryption==})
-#### Impact: Medium
-The lack of hardening could allow aid an attacker in targeting other systems, and could hamper incident response and detection.
-#### Likelihood: Low
-An attacker would need to be authenticated to exploit the majority of these issues.
-#### Recommendation
-Where possible, harden the SSH server configuration in line with industry best practices, as outlined in the Mozilla guidance below:
+ * Bloqueo de inicios de sesión con la cuenta root.
+ * Bloqueo del reenvío de puertos SSH.
+ * Bloqueo del reenvío X11.
+ * Registro de acciones realizadas a través de SFTP.
+ * Registro de huellas dactilares de claves SSH cuando los usuarios se autentican.
+ * Deshabilitación de algoritmos de cifrado débiles (véase la sección {==XREFWeakSSHEncryption==})
+#### Impacto: Medio
+La falta de endurecimiento podría facilitar que un atacante apunte a otros sistemas y podría dificultar la respuesta a incidentes y su detección.
+#### Probabilidad: Bajo
+Un atacante necesitaría estar autenticado para explotar la mayoría de estos problemas.
+#### Recomendación
+Se recomienda endurecer la configuración del servidor SSH conforme a las mejores prácticas de la industria, tal como se describe en la guía de Mozilla a continuación:
 
 [https://infosec.mozilla.org/guidelines/openssh.html#configuration]()

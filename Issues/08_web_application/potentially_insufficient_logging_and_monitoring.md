@@ -2,23 +2,23 @@
 category: "APP-LOG"
 cvss: "N/A"
 ---
-### Potentially Insufficient Logging and Monitoring
-During testing Dionach observed behaviour that may indicate potentially insufficient logging and monitoring{==, although this cannot be positively verified from the viewpoint of a web application penetration test==}. Details are listed below{==OPTION==}, however, note that the points below may be false positives as {==CLIENTNAME==} may have sufficient logging and monitoring controls in place within the infrastructure to cover all relevant areas.
+### Registro y Monitoreo Potencialmente Insuficientes
+Durante las pruebas se observaron comportamientos que podrían indicar un registro y monitoreo potencialmente insuficientes{==, aunque esto no puede verificarse positivamente desde el punto de vista de una prueba de penetración de aplicaciones web==}. Los detalles se enumeran a continuación{==OPTION==}; sin embargo, se advierte que los puntos siguientes podrían ser falsos positivos, ya que {==CLIENTNAME==} podría contar con controles de registro y monitoreo suficientes dentro de su infraestructura para cubrir todas las áreas relevantes.
 
 {==OPTION==}
- * {==Examination of the administrative panel indicated that there is no logging and monitoring functionality in place, in particular with login events.==}
- * {==Discussions with relevant IT staff indicated that no alerts were received during submission of numerous failed login attempts and vulnerability scans.==}
- * {==During the time period of testing, Dionach have not been contacted to confirm whether potential alerts or logs generated on the {==CLIENTNAME==}'s systems were triggered by Dionach tools and methodologies.==}
+ * {==El examen del panel administrativo indicó que no existe funcionalidad de registro y monitoreo, en particular respecto a los eventos de inicio de sesión.==}
+ * {==Las conversaciones con el personal de TI relevante indicaron que no se recibieron alertas durante el envío de numerosos intentos fallidos de inicio de sesión y escaneos de vulnerabilidades.==}
+ * {==Durante el período de pruebas, Dionach no fue contactado para confirmar si las posibles alertas o registros generados en los sistemas de {==CLIENTNAME==} fueron activados por las herramientas y metodologías de Dionach.==}
  * {==...==}
-#### Impact: Medium
-Lack of logging and monitoring deprives organisations of sufficient oversight in the context of identifying and managing potential attacks. Additionally, logs which could be used for forensic investigations or incident response plans might not be available.
-#### Likelihood: Low
-Attackers commonly rely on the lack of sufficient logging and monitoring when targeting organisations. Security logs can very often be found within the infrastructure such as in databases, firewalls or system backups.{==OPTION: Remove if strong evidence==} As the above points may be false positives, this issue is included for completeness to align with the OWASP Top 10 requirements.
-#### Recommendation
-Liaise with relevant IT staff and investigate the application and server logs that have been generated following this security assessment to ensure that logging and monitoring is sufficient. Additionally, review the current logging and monitoring procedures in place, and if required update them to accommodate all logging and monitoring security needs. Undertake a risk assessment to decide whether implementing further logging and monitoring within the application is required.
+#### Impacto: Medio
+La falta de registro y monitoreo priva a las organizaciones de la supervisión necesaria para identificar y gestionar posibles ataques. Adicionalmente, es posible que los registros que podrían utilizarse en investigaciones forenses o planes de respuesta a incidentes no estén disponibles.
+#### Probabilidad: Bajo
+Los atacantes suelen aprovechar la falta de registro y monitoreo suficiente al atacar organizaciones. Los registros de seguridad pueden encontrarse frecuentemente en la infraestructura, como en bases de datos, firewalls o copias de seguridad del sistema.{==OPTION: Remove if strong evidence==} Dado que los puntos anteriores podrían ser falsos positivos, este problema se incluye por exhaustividad para alinearse con los requisitos del OWASP Top 10.
+#### Recomendación
+Se recomienda coordinar con el personal de TI relevante e investigar los registros de la aplicación y del servidor generados tras esta evaluación de seguridad, para garantizar que el registro y monitoreo sean suficientes. Asimismo, se deben revisar los procedimientos actuales de registro y monitoreo, y si es necesario, actualizarlos para cubrir todas las necesidades de seguridad en esta área. Se debe realizar una evaluación de riesgos para determinar si es necesario implementar un registro y monitoreo adicional dentro de la aplicación.
 
-{==OPTION: WordPress==}For WordPress a number of plugins exist that can aid logging and monitoring, such as "WP Security Audit Log".
+{==OPTION: WordPress==}Para WordPress existen varios plugins que pueden facilitar el registro y monitoreo, como "WP Security Audit Log".
 
-For further information, see the following article:
+Para mayor información, véase el siguiente artículo:
 
 [https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/]()

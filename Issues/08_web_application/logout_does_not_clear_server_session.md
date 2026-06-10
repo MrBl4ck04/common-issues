@@ -2,13 +2,13 @@
 category: "APP-ATH"
 cvss: "4"
 ---
-### Logout Does Not Clear Server Session
-The logout function{s||} on the affected website{s||} {does|do} not {==clear the user's session on the server/invalidate the user's bearer tokens on the server, in the sense that the tokens remain active==}. {==When a user clicks the "Logout" link, they are redirected to the "logon.aspx" page, and their session cookie is removed==}. However, the session is not ended on the server, meaning that if the session cookie is recreated, the user's session is still active.
+### El Cierre de Sesión No Elimina la Sesión del Servidor
+La{==s==} función{==es==} de cierre de sesión del sitio web afectado{s||} {does|do} not {==eliminar la sesión del usuario en el servidor / invalidar los tokens bearer del usuario en el servidor, en el sentido de que los tokens permanecen activos==}. {==When a user clicks the "Logout" link, they are redirected to the "logon.aspx" page, and their session cookie is removed==}. Sin embargo, la sesión no finaliza en el servidor, lo que significa que si la cookie de sesión es recreada, la sesión del usuario sigue activa.
 
 {==OPTIONBearers: Change title to -> Logout Does Not Invalidate Bearer Tokens, remove this note==}
-#### Impact: Medium
-An attacker gaining access to a {==session ID/an API bearer token==} would still be able to continue the user's session, even after the original user had logged out of the website.
-#### Likelihood: Low
-An attacker would have to gain access to a valid {==session ID/API bearer token==}, either through a man-in-the-middle attack, or by exploiting another vulnerability in the website. {==OPTION==}{==Sessions/Bearer tokens==} on the website expire after 24 hours.
-#### Recommendation
-Ensure that {==the server-side session is ended/API bearer tokens are invalidated==} when the user logs out.
+#### Impacto: Medio
+Un atacante que obtenga acceso a {==un ID de sesión / un token bearer de API==} seguirá pudiendo continuar la sesión del usuario, incluso después de que el usuario original haya cerrado sesión en el sitio web.
+#### Probabilidad: Bajo
+Un atacante tendría que obtener acceso a {==un ID de sesión / un token bearer de API==} válido, ya sea mediante un ataque de intermediario (man-in-the-middle) o explotando otra vulnerabilidad en el sitio web. {==OPTION==}Las {==sesiones / los tokens bearer==} del sitio web expiran tras 24 horas.
+#### Recomendación
+Se recomienda garantizar que {==la sesión del lado del servidor finalice / los tokens bearer de API sean invalidados==} cuando el usuario cierre sesión.

@@ -2,16 +2,16 @@
 category: "PRV"
 cvss: "7.8"
 ---
-### Insecure Service File Permissions
-A review of the services running on sample server{s||} and workstation{s||} identified that some services and executables have permissive access rights on the above host{s||}. The {==built-in==} "{==GROUP==}" has full permission over the following executables.
+### Permisos Inseguros en Archivos de Servicio
+Una revisión de los servicios en ejecución en una muestra de servidor{es||} y estacion{es||} de trabajo identificó que algunos servicios y ejecutables tienen permisos de acceso permisivos en el{||los} host{s||} anteriores. El {==built-in==} "{==GROUP==}" tiene permisos completos sobre los siguientes ejecutables.
 
 {==Table==}
 {==|Host|Executatble Path|Used by Service==}
 
-As such, a low privileged user could modify or overwrite these executables, allowing them to execute malicious code when the services will restart. {==OPTION1==} If the services are running under the "NT AUTHORITY\SYSTEM" account, the code will be run with administrative permissions, granting the attacker full control of the affected host{s||}. {==OPTION2==} As these services are running under SYSTEM privilege, the code will be run with administrative permissions, granting the attacker full control of the affected host{s||}.
-#### Impact: High
-An attacker with access to the affected host{s||} {==may be able to/could==} escalate their privileges on the local system. Should administrative access be gained, the attacker could attempt further exploits, such as retrieving cached logged-in domain user credentials, in an effort to compromise the domain.
-#### Likelihood: Low
-An attacker will first need to gain or be granted access to the above system{s||} to exploit this issue.
-#### Recommendation
-Review service file permissions and restrict write/full control permissions to only those responsible for maintaining the software. Additionally, review and reduce the privileges assigned to these services. There are very few situations where services require privileged permissions such as "LocalSystem", and typically the local "Network Service" account, or a named low-privileged domain account, would be sufficient.
+Por lo tanto, un usuario con bajos privilegios podría modificar o sobrescribir estos ejecutables, permitiéndole ejecutar código malicioso cuando los servicios se reinicien. {==OPTION1==} Si los servicios se ejecutan bajo la cuenta "NT AUTHORITY\SYSTEM", el código se ejecutará con permisos administrativos, otorgando al atacante control total sobre el{||los} host{s||} afectado{s||}. {==OPTION2==} Dado que estos servicios se ejecutan bajo privilegios de SYSTEM, el código se ejecutará con permisos administrativos, otorgando al atacante control total sobre el{||los} host{s||} afectado{s||}.
+#### Impacto: Alto
+Un atacante con acceso al{||los} host{s||} afectado{s||} {==may be able to/could==} escalar sus privilegios en el sistema local. Si se obtiene acceso administrativo, el atacante podría intentar otros exploits, como recuperar credenciales de usuarios de dominio almacenadas en caché, con el objetivo de comprometer el dominio.
+#### Probabilidad: Bajo
+Un atacante primero necesitará obtener o haber obtenido acceso al{||los} sistema{s||} anterior{es||} para explotar este hallazgo.
+#### Recomendación
+Se recomienda revisar los permisos de los archivos de servicio y restringir los permisos de escritura y control total únicamente a los responsables del mantenimiento del software. Además, se deben revisar y reducir los privilegios asignados a estos servicios. Existen muy pocas situaciones en las que los servicios requieran permisos privilegiados como "LocalSystem"; en general, la cuenta local "Network Service", o una cuenta de dominio con bajos privilegios, será suficiente.

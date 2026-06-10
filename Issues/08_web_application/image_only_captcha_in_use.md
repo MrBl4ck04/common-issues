@@ -2,13 +2,13 @@
 category: "APP-ATH"
 cvss: "N/A"
 ---
-### Image Only CAPTCHA in Use
-The CAPTCHA on the website at {==URL==} is image based, and does not provide an alternate option for people who are visually impaired. This puts {==CLIENTNAME==} potentially in violation of accessibility legislation by excluding visually impaired users from using the website. It may also dissuade some visitors from accessing the website.
-#### Impact: Medium
-This could result in legal and financial consequences for {==CLIENTNAME==} if a lawsuit is brought against them for discrimination, as well as damage to the organisation's reputation.
-#### Likelihood: Low
-It is unlikely that legal action would be brought against {==CLIENTNAME==}; however, accessibility concerns are very important for many users.
-#### Recommendation
-Provide an alternate CAPTCHA system for visually impaired users, such as an audio message. Google's reCAPTCHA software provides this option. Please visit the following link for further information:
+### CAPTCHA Solo de Imagen en Uso
+El CAPTCHA del sitio web en {==URL==} está basado únicamente en imágenes y no ofrece una opción alternativa para personas con discapacidad visual. Esto podría poner a {==CLIENTNAME==} en posible incumplimiento de la legislación de accesibilidad al excluir a usuarios con discapacidad visual del uso del sitio web. También podría disuadir a algunos visitantes de acceder al sitio.
+#### Impacto: Medio
+Esto podría resultar en consecuencias legales y financieras para {==CLIENTNAME==} si se presenta una demanda por discriminación, así como daños a la reputación de la organización.
+#### Probabilidad: Bajo
+Es poco probable que se inicie una acción legal contra {==CLIENTNAME==}; sin embargo, las consideraciones de accesibilidad son muy importantes para muchos usuarios.
+#### Recomendación
+Se recomienda proporcionar un sistema CAPTCHA alternativo para usuarios con discapacidad visual, como un mensaje de audio. El software reCAPTCHA de Google ofrece esta opción. Para más información, consulte el siguiente enlace:
 
 [https://developers.google.com/recaptcha/docs/v3]()

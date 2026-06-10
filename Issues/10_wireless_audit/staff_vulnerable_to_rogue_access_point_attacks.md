@@ -2,30 +2,30 @@
 category: "CNF"
 cvss: "8"
 ---
-### Staff Vulnerable to Rogue Access Point Attacks
-Staff are vulnerable to credentials being intercepted via an attack using an access point with an identical SSID to a legitimate wireless network, known as an "Evil Twin" attack.
+### Personal Vulnerable a Ataques de Punto de Acceso Falso
+El personal es vulnerable a que sus credenciales sean interceptadas mediante un ataque que utiliza un punto de acceso con un SSID idéntico al de una red inalámbrica legítima, conocido como ataque "Evil Twin".
 
-A rogue access point broadcasting the SSID "{==SSID==}" was set up at the {==LOCATION==} building on {==DATE==}. When a client was connected to the rogue access point any web traffic was redirected to the following login portal, which invited the user to enter domain credentials in order to grant access to the network.
+Se configuró un punto de acceso falso que transmitía el SSID "{==SSID==}" en el edificio {==LOCATION==} el {==DATE==}. Cuando un cliente se conectó al punto de acceso falso, todo el tráfico web fue redirigido al siguiente portal de inicio de sesión, que invitaba al usuario a ingresar credenciales de dominio para obtener acceso a la red.
 
 {==SCREENSHOT_OF_PORTAL==}
 
-{==OPTION==} The SSID "{==SSID==}" was used for the interception test due to having the largest number of connected clients. In general, the more clients that are connected, the more chance that a victim will connect to the rogue access point.
-{==ALTERNATIVE==} As the genuine services uses WPA2, a {==OPTION==} generic SSID of "Free Open Wireless" was setup {==OPTION==} misspelling of the SSID of the genuine service was setup as "{==SSID==}".
+{==OPTION==} El SSID "{==SSID==}" fue utilizado para la prueba de interceptación debido a tener el mayor número de clientes conectados. En general, cuantos más clientes estén conectados, mayor es la probabilidad de que una víctima se conecte al punto de acceso falso.
+{==ALTERNATIVE==} Como el servicio genuino utiliza WPA2, se configuró {==OPTION==} un SSID genérico "Free Open Wireless" {==OPTION==} una ortografía incorrecta del SSID del servicio genuino como "{==SSID==}".
 
-During the time available the following credentials were obtained:
+Durante el tiempo disponible, se obtuvieron las siguientes credenciales:
 
 ```
-{==NUMBER==} times the password of the shared "guest" account were submitted
-{==NUMBER==} domain user credentials were submitted.
+{==NUMBER==} veces se ingresó la contraseña de la cuenta "guest" compartida
+{==NUMBER==} credenciales de usuarios de dominio fueron enviadas.
 ```
 
-{==OPTION==} The obtained domain credentials were checked, and one account was seen to be valid as shown in the image below.
+{==OPTION==} Las credenciales de dominio obtenidas fueron verificadas y se comprobó que una cuenta era válida, como se muestra en la imagen a continuación.
 {==SCREENSHOT==}
-#### Impact: High
-An attacker setting up a rogue access point is able to harvest domain user credentials and captive portal logins. When this information is obtained, it can be used to access {==CLIENTNAME==} network and resources.
-#### Likelihood: High
-This type of attack is straightforward to execute and generally has highly success rate. Although an attacker would have to have physical access to the site, they may be more motivated to target the wireless networks due to a low chance for being located.
-#### Recommendation
-Where possible, consider migrating wireless networks to WPA2 Enterprise with authentication utilising a valid server certificate to help validate the services authenticity. Ensure security training makes staff aware of the importance of not ignoring certificate errors and where possible consider configuring devices to not allow the ignoring of certificate errors.
+#### Impacto: Alto
+Un atacante que configure un punto de acceso falso puede capturar credenciales de usuarios de dominio e inicios de sesión de portales cautivos. Una vez obtenida esta información, puede ser utilizada para acceder a la red y los recursos de {==CLIENTNAME==}.
+#### Probabilidad: Alto
+Este tipo de ataque es sencillo de ejecutar y generalmente tiene una alta tasa de éxito. Aunque un atacante necesitaría tener acceso físico al sitio, podría estar más motivado para atacar las redes inalámbricas debido a la baja probabilidad de ser detectado.
+#### Recomendación
+Siempre que sea posible, se recomienda migrar las redes inalámbricas a WPA2 Enterprise con autenticación que utilice un certificado de servidor válido para ayudar a validar la autenticidad del servicio. Garantizar que la formación en seguridad conciencie al personal sobre la importancia de no ignorar los errores de certificado y, cuando sea posible, considerar configurar los dispositivos para que no permitan ignorar los errores de certificado.
 
-Consider installing wireless intrusion prevention systems to constantly monitor the radio spectrum for the detection of unauthorised access points with identical or similar SSIDS.
+Se recomienda instalar sistemas de prevención de intrusiones inalámbricas para monitorear constantemente el espectro de radio en busca de puntos de acceso no autorizados con SSIDs idénticos o similares.

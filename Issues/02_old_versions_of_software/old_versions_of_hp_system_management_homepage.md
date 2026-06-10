@@ -2,15 +2,15 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old Versions of HP System Management Homepage
-The affected system{s||} {are||is} running {||an }outdated version{s||} of HP System Management Homepage (SMH). The latest version of SMH is {==Check [https://support.hpe.com/hpesc/public/km/product/344320/system-management-homepage#t=DriversandSoftware]()==}.
+### Versiones Desactualizadas de HP System Management Homepage
+El sistema afectado{s||} {ejecutan||ejecuta} {||una} versión{es||} desactualizada{s||} de HP System Management Homepage (SMH). La última versión de SMH es {==Consultar [https://support.hpe.com/hpesc/public/km/product/344320/system-management-homepage#t=DriversandSoftware]()==}.
 
 {==HOSTS==}
-#### Impact: Medium
-A number of security flaws have been reported in older versions of HP SMH, including {==information leakage, cross-site scripting, and authentication bypass flaws==}.
-#### Likelihood: Medium
-The version information would be easily identified, however, many of the reported vulnerabilities require an authenticated session to be exploitable, or are more likely to lead to a denial of service than a system compromise.
-#### Recommendation
-If SMH is not required, consider removing it. If it is required, update to the latest version, available from the following URL:
+#### Impacto: Medio
+Se han reportado varias fallas de seguridad en versiones anteriores de HP SMH, incluyendo {==fuga de información, cross-site scripting y evasión de autenticación==}.
+#### Probabilidad: Medio
+La información de versión puede ser identificada fácilmente; sin embargo, muchas de las vulnerabilidades reportadas requieren una sesión autenticada para ser explotables, o es más probable que conduzcan a una denegación de servicio que a un compromiso del sistema.
+#### Recomendación
+Si SMH no es requerido, se recomienda considerar su eliminación. Si es necesario, se recomienda actualizar a la última versión, disponible en la siguiente URL:
 
 [https://support.hpe.com/hpesc/public/km/product/344320/system-management-homepage#t=DriversandSoftware]()

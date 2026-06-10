@@ -2,23 +2,23 @@
 category: "ATH"
 cvss: "6.8"
 ---
-### Multi Factor Authentication Not Enabled
-A review of the {==CLIENTNAME==} {==CLOUDENVNAME==} revealed that users accounts do not enforce multi factor authentication (MFA/2FA). {==OPTION==} Note that {==CLIENTNAME==} users authenticate to the portal using the on-premises Active Directory which requires MFA.
+### Autenticación Multifactor No Habilitada
+La revisión del entorno {==CLOUDENVNAME==} de {==CLIENTNAME==} reveló que las cuentas de usuario no aplican la autenticación multifactor (MFA/2FA). {==OPTION==} Tenga en cuenta que los usuarios de {==CLIENTNAME==} se autentican en el portal mediante el Active Directory local, el cual requiere MFA.
 
 {==[SCREENSHOT]==}
-#### Impact: High
-An attacker obtaining a user's password, for example through password guessing or social engineering attacks, would gain continuing access to the {==CLOUDENVNAME==} environment as the victim. In case an administrator account is compromised, this could allow the attacker to take full control of the {==CLOUDENVNAME==} environment, which can have reputational implications for {==CLIENTNAME==}, and affect the confidentiality and integrity of the environment.
-#### Likelihood: Medium
-An attacker would need to guess a weak password, exploit a re-used password disclosed elsewhere, compromise the environment where the passwords are stored such as an administrator's laptop or perform a social engineering attack in order to steal valid credentials.
-#### Recommendation
-Enforce MFA for all user accounts. If it is not possible to enforce MFA for all users, it should, at a minimum, be required for administrative accounts. Ensure that MFA is enabled for access methods utilising passwords or access keys.
+#### Impacto: Alto
+Un atacante que obtenga la contraseña de un usuario, por ejemplo mediante ataques de adivinación de contraseñas o ingeniería social, obtendría acceso continuo al entorno {==CLOUDENVNAME==} como si fuera la víctima. En caso de que una cuenta de administrador sea comprometida, el atacante podría tomar el control total del entorno {==CLOUDENVNAME==}, lo que podría tener implicaciones reputacionales para {==CLIENTNAME==} y afectar la confidencialidad e integridad del entorno.
+#### Probabilidad: Medio
+Un atacante necesitaría adivinar una contraseña débil, explotar una contraseña reutilizada expuesta en otro lugar, comprometer el entorno donde se almacenan las contraseñas (como el equipo portátil de un administrador) o realizar un ataque de ingeniería social para robar credenciales válidas.
+#### Recomendación
+Se recomienda aplicar MFA para todas las cuentas de usuario. Si no es posible aplicarlo a todos los usuarios, debe exigirse como mínimo para las cuentas administrativas. Asegúrese de que MFA esté habilitado para los métodos de acceso que utilicen contraseñas o claves de acceso.
 
-{==[OPTION AWS]==} Please see the following URL for more details of MFA in the AWS environment:
+{==[OPTION AWS]==} Consulte el siguiente enlace para obtener más información sobre MFA en el entorno de AWS:
 
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html]()
 
-{==[OPTION AZURE]==} The following article provides further information regarding MFA in Azure:
+{==[OPTION AZURE]==} El siguiente artículo proporciona más información sobre MFA en Azure:
 
 [https://docs.microsoft.com/en-us/azure/multi-factor-authentication/multi-factor-authentication]()
 
-If MFA is not possible for business reasons, consider other controls such as conditional access policies - for example preventing login for normal users out of pre defined hours or not from specific trusted source network ranges.
+Si MFA no es posible por razones de negocio, considere implementar otros controles como políticas de acceso condicional, por ejemplo, restringiendo el inicio de sesión de usuarios normales fuera de horarios predefinidos o desde rangos de red de origen no confiables.

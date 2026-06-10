@@ -2,14 +2,14 @@
 category: "CNF"
 cvss: "3.7"
 ---
-### Strict SSH Host Key Checking Disabled
-The firewall{s below have|| HOSTNAME has} strict SSH host key checking disabled. This means that when a file is copied from the firewall using the SCP protocol, the host key will not be checked, and will be accepted regardless of whether it has been seen before or not.
-#### Impact: Medium
-SSH host key checking is used to defend against man in the middle attackers, or an attacker impersonating a valid SSH server, which could potentially allow them to obtain sensitive information or to exploit weaknesses in the SSH protocol. Disabling the protection increases the likelihood of such an attack being successful.
-#### Likelihood: Low
-This issue would be very difficult to exploit, and would require an attacker to perform a man in the middle attack, or otherwise impersonate a legitimate server.
-#### Recommendation
-Enable strict SSH host key checking with the following command:
+### Verificación Estricta de Clave de Host SSH Deshabilitada
+El firewall{s a continuación tienen|| HOSTNAME tiene} la verificación estricta de clave de host SSH deshabilitada. Esto significa que cuando se copia un archivo desde el firewall mediante el protocolo SCP, la clave de host no será verificada y será aceptada independientemente de si ha sido vista anteriormente o no.
+#### Impacto: Medio
+La verificación de clave de host SSH se utiliza para defenderse contra ataques de hombre en el medio o contra un atacante que suplante un servidor SSH válido, lo que podría permitirle obtener información sensible o explotar debilidades en el protocolo SSH. Deshabilitar esta protección aumenta la probabilidad de que dicho ataque sea exitoso.
+#### Probabilidad: Bajo
+Este problema sería muy difícil de explotar y requeriría que un atacante realice un ataque de hombre en el medio o suplante de otra forma a un servidor legítimo.
+#### Recomendación
+Se recomienda habilitar la verificación estricta de clave de host SSH con el siguiente comando:
 
 ```
 ssh stricthostkeycheck

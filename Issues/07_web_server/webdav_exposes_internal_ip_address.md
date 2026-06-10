@@ -2,15 +2,15 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### WebDAV Exposes Internal IP Address
-The web server{s belowserver{s||} listed above expose{s its||their } internal IP address{es||} through the WebDAV interface. This information can be useful to an attacker.
+### WebDAV Expone la Dirección IP Interna
+{Los servidores web||El servidor web} listados anteriormente exponen {sus||su} dirección{es IP||es IP} interna{s||} a través de la interfaz WebDAV. Esta información puede ser útil para un atacante.
 
-{==OPTION==} Note that requirement 1.4.5 of PCI DSS states that internal IP addresses must not be disclosed.
-#### Impact: Low
-Unnecessary system information is exposed.
-#### Likelihood: Medium
-This information is easily available through automated scanning or manual inspection.
-#### Recommendation
-Disable WebDAV if this functionality is not used. The link below has instructions on how to do this on IIS 5.
+{==OPTION==} Nótese que el requisito 1.4.5 del estándar PCI DSS establece que las direcciones IP internas no deben ser divulgadas.
+#### Impacto: Bajo
+Se expone información innecesaria del sistema.
+#### Probabilidad: Medio
+Esta información está fácilmente disponible mediante escaneo automatizado o inspección manual.
+#### Recomendación
+Deshabilitar WebDAV si esta funcionalidad no se utiliza. El siguiente enlace contiene instrucciones sobre cómo hacerlo en IIS 5.
 
 [https://support2.microsoft.com/default.aspx?kbid=241520]()

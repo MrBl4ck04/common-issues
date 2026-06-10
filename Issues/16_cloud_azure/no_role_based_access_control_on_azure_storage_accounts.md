@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "6.3"
 ---
-### No Role Based Access Control on Azure Storage Accounts
-A review of the Azure storage accounts revealed that Role Based Access Control (RBAC) was not configured. As such, any user or system with access to the storage account has full control of all of the information stored within them. The {following storage accounts were||storage account XREF_NAME was} identified without RBAC{:||.}
+### Sin Control de Acceso Basado en Roles en Cuentas de Almacenamiento de Azure
+Una revisión de las cuentas de almacenamiento de Azure reveló que el Control de Acceso Basado en Roles (RBAC) no estaba configurado. Por lo tanto, cualquier usuario o sistema con acceso a la cuenta de almacenamiento tiene control total sobre toda la información almacenada en ellas. Se identificaron {las siguientes cuentas de almacenamiento||la cuenta de almacenamiento XREF_NAME} sin RBAC{:||.}
 
 {==ACCOUNTS==}
 
-{==OPTION==} Please note that these appear to be classic storage accounts (see section {==XREF_ClassicAcc==}), rather than the newer Azure Resource Manager storage accounts, and that RBAC is not available on classic accounts. Note that other security features such as Storage Service Encryption (SSE) are also unavailable on classic storage accounts (see section {==XREFNoStorageServiceEncryption==}).
-#### Impact: Medium
-An attacker compromising a system that utilises {one of||} the storage account{s||} would gain full control of all the data within the storage account{s||}, potentially allowing them access to compromise other systems that also relied rely on that storage account.
-#### Likelihood: Low
-An attacker would need to compromise a system or user with access to {one of||} the storage account{s||} in order to exploit this issue.
-#### Recommendation
-Consider migrating the data within the classic storage accounts into Azure Resource Manager storage accounts, which would allow RBAC to be used to configure granular access on user accounts. This access should be granted based on the principle of least privilege, with accounts only being granted the minimum level of access required for their function. The following Microsoft article contains further information about RBAC:
+{==OPTION==} Tenga en cuenta que estas parecen ser cuentas de almacenamiento clásicas (ver sección {==XREF_ClassicAcc==}), en lugar de las cuentas de almacenamiento de Azure Resource Manager más recientes, y que RBAC no está disponible en cuentas clásicas. Tenga en cuenta también que otras características de seguridad como el Cifrado del Servicio de Almacenamiento (SSE) tampoco están disponibles en cuentas de almacenamiento clásicas (ver sección {==XREFNoStorageServiceEncryption==}).
+#### Impacto: Medio
+Un atacante que comprometa un sistema que utilice {una de||} las cuenta{s||} de almacenamiento obtendrá control total sobre todos los datos en dicha cuenta, lo que podría permitirle comprometer otros sistemas que también dependan de esa cuenta de almacenamiento.
+#### Probabilidad: Bajo
+Un atacante necesitaría comprometer un sistema o usuario con acceso a {una de||} las cuenta{s||} de almacenamiento para explotar este problema.
+#### Recomendación
+Se recomienda considerar migrar los datos de las cuentas de almacenamiento clásicas a cuentas de almacenamiento de Azure Resource Manager, lo que permitiría utilizar RBAC para configurar acceso granular en las cuentas de usuario. Este acceso debe otorgarse basándose en el principio de privilegio mínimo, con cuentas que solo tengan el nivel mínimo de acceso requerido para su función. El siguiente artículo de Microsoft contiene más información sobre RBAC:
 
 [https://docs.microsoft.com/en-gb/azure/storage/blobs/security-recommendations]()

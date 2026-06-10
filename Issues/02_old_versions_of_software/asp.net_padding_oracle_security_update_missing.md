@@ -2,15 +2,15 @@
 category: "UPD"
 cvss: "5.3"
 ---
-### ASP.NET Padding Oracle Security Update Missing
-Automated scanning suggests that the affected system{s||} may be missing the security update MS10-070, which addresses a weakness in the ASP.NET framework. This weakness, relating to the mechanism in which the framework creates encrypted URL parameters, could allow an attacker to directly access sensitive web application files, such as the "web.config" configuration file, which would not normally be accessible.
+### Actualización de Seguridad Ausente para ASP.NET Padding Oracle
+El análisis automatizado sugiere que el sistema{s||} afectado{s||} podría estar faltando la actualización de seguridad MS10-070, que aborda una debilidad en el framework ASP.NET. Esta debilidad, relacionada con el mecanismo mediante el cual el framework crea parámetros de URL cifrados, podría permitir a un atacante acceder directamente a archivos sensibles de la aplicación web, como el archivo de configuración "web.config", que normalmente no sería accesible.
 
-{==OPTION==} Please note that Dionach were not able to verify or exploit this vulnerability during testing, and that automated tools are prone to false positives. As such, this issue may not actually be valid.
-#### Impact: High
-If an attacker sends a sufficient number of specially crafted requests to the web server, they can obtain the server's encryption key. This can then be used to request sensitive content which would not otherwise be accessible.
-#### Likelihood: Low
-While this vulnerability is widely reported and well-known, exploitation generally requires a large number of crafted requests to be sent to the web server, and a high level of technical skill.
-#### Recommendation
-Review the web server configuration and ensure that all relevant security updates have been installed. The security bulletin at the following URL gives more information on this particular flaw:
+{==OPTION==} Cabe señalar que Dionach no pudo verificar ni explotar esta vulnerabilidad durante las pruebas, y que las herramientas automatizadas son propensas a falsos positivos. Por lo tanto, es posible que este problema no sea válido.
+#### Impacto: Alto
+Si un atacante envía una cantidad suficiente de solicitudes especialmente diseñadas al servidor web, puede obtener la clave de cifrado del servidor. Esta clave podría entonces utilizarse para solicitar contenido sensible que de otra forma no sería accesible.
+#### Probabilidad: Bajo
+Si bien esta vulnerabilidad está ampliamente documentada y es bien conocida, su explotación generalmente requiere el envío de un gran número de solicitudes diseñadas al servidor web y un alto nivel de habilidad técnica.
+#### Recomendación
+Se recomienda revisar la configuración del servidor web y asegurarse de que todas las actualizaciones de seguridad relevantes estén instaladas. El boletín de seguridad en la siguiente URL proporciona más información sobre esta vulnerabilidad en particular:
 
 [https://docs.microsoft.com/en-gb/security-updates/SecurityBulletins/2010/ms10-070]()

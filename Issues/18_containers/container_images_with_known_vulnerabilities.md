@@ -73,13 +73,13 @@ generation:
 
     return placeHolder.join("\n");
 ---
-### Container Images with Known Vulnerabilities
-This is a generated helper issue which attempts to pull container image with known vulnerabilities from Trivy JSON.
+### Imágenes de Contenedor con Vulnerabilidades Conocidas
+Este es un problema auxiliar generado automáticamente que intenta extraer imágenes de contenedor con vulnerabilidades conocidas desde Trivy JSON.
 
 {==PLACEHOLDER==}
-#### Impact: Low
+#### Impacto: Bajo
 N/A
-#### Likelihood: Low
+#### Probabilidad: Bajo
 N/A
-#### Recommendation
+#### Recomendación
 N/A

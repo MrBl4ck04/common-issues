@@ -2,17 +2,17 @@
 category: "PRC"
 cvss: "5.8"
 ---
-### Staff Facebook Profiles Available
-Some {==CLIENTNAME==} staff have publicly accessible profiles on the social networking website "Facebook", which can be easily viewed by anyone with a Facebook account.
+### Perfiles de Facebook del Personal Disponibles Públicamente
+Algunos miembros del personal de {==CLIENTNAME==} cuentan con perfiles de acceso público en la red social "Facebook", que pueden ser visualizados fácilmente por cualquier persona que tenga una cuenta en dicha plataforma.
 
-In some cases, a large quantity of personal and professional information can be obtained, including job titles, friends, interests, and likely holiday destinations and schedules, all of which is of interest to a social engineer or identity thief.
+En algunos casos, es posible obtener una gran cantidad de información personal y profesional, incluyendo cargos, contactos, intereses, así como probables destinos y horarios de vacaciones, toda la cual resulta de interés para un atacante de ingeniería social o un ladrón de identidad.
 
 {==URL + SCREENSHOT==}
-#### Impact: Low
-Information of potential use to an attacker planning a social engineering attack is revealed.
-#### Likelihood: Medium
-Facebook is a particularly popular target for someone planning a social engineering attack against an organisation, as it can provide a large amount of personal information about a target's employees.
-#### Recommendation
-Ensure that all staff are aware that any information posted about themselves or {==CLIENTNAME==} on social networking websites can quickly become publicly available, and as such should be appropriately sanitised. Ensure also that all staff are aware of the privacy functions built into most social media websites. The following guide details such settings on the Facebook website:
+#### Impacto: Bajo
+Se revela información de potencial utilidad para un atacante que planifique un ataque de ingeniería social.
+#### Probabilidad: Medio
+Facebook es un objetivo particularmente popular para quien planifique un ataque de ingeniería social contra una organización, ya que puede proporcionar una gran cantidad de información personal sobre los empleados de la misma.
+#### Recomendación
+Se recomienda asegurarse de que todo el personal sea consciente de que cualquier información publicada sobre sí mismos o sobre {==CLIENTNAME==} en redes sociales puede volverse rápidamente de acceso público, por lo que debe ser adecuadamente gestionada. Se sugiere también que el personal conozca las funciones de privacidad disponibles en la mayoría de los sitios de redes sociales. La siguiente guía detalla dichas configuraciones en el sitio web de Facebook:
 
 [https://www.facebook.com/help/325807937506242]()

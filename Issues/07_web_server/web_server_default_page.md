@@ -36,13 +36,13 @@ generation:
       )
       .join("\n\n");
 ---
-### Web Server Default Page
-The web server{s below display default pages|| at URL displays a default page}.
+### Página Predeterminada del Servidor Web
+{Los servidores web a continuación muestran páginas predeterminadas||El servidor web en la URL muestra una página predeterminada}.
 
 {==PLACEHOLDER==}
-#### Impact: Low
-This indicates that the web server{s have|| has} not been hardened.
-#### Likelihood: Medium
-This is disclosed by navigating to the website root{s||} in a web browser.
-#### Recommendation
-Remove the default page{s||} and replace {them||it} with a redirect. Remove any other unnecessary services and pages.
+#### Impacto: Bajo
+Esto indica que {los servidores web no han||el servidor web no ha} sido reforzado.
+#### Probabilidad: Medio
+Esto se revela navegando a {las raíces||la raíz} del sitio web en un navegador web.
+#### Recomendación
+Eliminar {las páginas predeterminadas||la página predeterminada} y reemplazar{las||la} con una redirección. Eliminar cualquier otro servicio y página innecesarios.

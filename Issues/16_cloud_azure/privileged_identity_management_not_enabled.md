@@ -2,23 +2,23 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Privileged Identity Management Not Enabled
-{==ONLY Report if Azure AD P2 License==}Inspection of the tenant revealed that Azure Privileged Identity Management was not enabled. Privileged Identity Management offers the following features:
+### Privileged Identity Management No Habilitado
+{==ONLY Report if Azure AD P2 License==}La inspección del tenant reveló que Azure Privileged Identity Management no estaba habilitado. Privileged Identity Management ofrece las siguientes funcionalidades:
 
-* Provide just-in-time privileged access to Azure AD and Azure resources.
-* Assign time-bound access to resources using start and end dates.
-* Require approval to activate privileged roles.
-* Enforce multi-factor authentication to activate any role.
-* Use justification to understand why users want to escalate their privileges.
-* Get notifications when privileged roles are activated.
-* Conduct access reviews to ensure users still require the roles assigned to them.
-* Download audit history for internal or external audit.
-* Prevents removal of the last active Global Administrator role.
-#### Impact: High
-An attacker could potentially gain administrative permissions to the Azure tenancy and launch further attacks against the organisation. This will affect the integrity, confidentiality and availability of the information on the environment.
-#### Likelihood: Low
-An attacker would need to compromise an administrative account in order to be able to exploit this weakness. {==OPTION==}However, multi-factor authentication was seen to be enabled.
-#### Recommendation
-Consider enabling and configuring Privileged Identity Management in Azure. Please refer to the following Microsoft documentation for further information:
+* Proporcionar acceso privilegiado justo a tiempo a los recursos de Azure AD y Azure.
+* Asignar acceso limitado en el tiempo a los recursos mediante fechas de inicio y fin.
+* Requerir aprobación para activar roles con privilegios.
+* Aplicar autenticación multifactor para activar cualquier rol.
+* Utilizar justificaciones para comprender por qué los usuarios desean escalar sus privilegios.
+* Recibir notificaciones cuando se activan roles con privilegios.
+* Realizar revisiones de acceso para verificar que los usuarios aún requieren los roles asignados.
+* Descargar el historial de auditoría para auditorías internas o externas.
+* Previene la eliminación del último rol de Administrador Global activo.
+#### Impacto: Alto
+Un atacante podría potencialmente obtener permisos administrativos en el tenant de Azure y lanzar ataques adicionales contra la organización. Esto afectaría la integridad, confidencialidad y disponibilidad de la información en el entorno.
+#### Probabilidad: Bajo
+Un atacante necesitaría comprometer una cuenta administrativa para poder explotar esta debilidad. {==OPTION==}Sin embargo, se observó que la autenticación multifactor estaba habilitada.
+#### Recomendación
+Se recomienda considerar habilitar y configurar Privileged Identity Management en Azure. Para más información, consulte la siguiente documentación de Microsoft:
 
 <https://docs.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure>

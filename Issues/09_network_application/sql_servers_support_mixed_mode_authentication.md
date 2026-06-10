@@ -2,19 +2,19 @@
 category: "ATH"
 cvss: "N/A"
 ---
-### SQL Servers Support Mixed Mode Authentication
-The SQL Server instance{s||} installed on the affected system{s||} support{s||} SQL Server mixed mode authentication for connections from other network hosts.
+### Los Servidores SQL Soportan Autenticación en Modo Mixto
+Las instancias de SQL Server instaladas en el sistema{s||} afectado support{s||} la autenticación en modo mixto de SQL Server para conexiones desde otros hosts de la red.
 
-Mixed mode allows authentication against the database{s||} using SQL Server accounts, rather than Windows authentication which uses local Windows or Active Directory accounts only.
+El modo mixto permite la autenticación contra la base{s||} de datos utilizando cuentas de SQL Server, en lugar de la autenticación de Windows, que utiliza únicamente cuentas locales de Windows o de Active Directory.
 
-{==OPTIONUnecryptedSQL==} Please note that although the login credentials are encrypted with TLS, all other traffic is sent conducted in unencrypted, as discussed in section {==XREFUnencryptedSQLTraffic==}.
+{==OPTIONUnecryptedSQL==} Tenga en cuenta que, aunque las credenciales de inicio de sesión están cifradas con TLS, todo el tráfico restante se transmite sin cifrar, como se analiza en la sección {==XREFUnencryptedSQLTraffic==}.
 
-{==OPTIONUnknown==} Please note that by default the login credentials are generally encrypted with TLS, they may be sent unencrypted by legacy or badly written client applications. Additionally, all other communication with SQL Server is conducted in clear text unless encrypted communications are enabled.
-#### Impact: Medium
-SQL Server accounts are not subject to the same policies as Active Directory accounts, and as such may not have password policies and account lockout configured. Additionally, as they are not centrally managed, they are frequently overlooked, which can result in weak passwords that are not changed for long periods.
-#### Likelihood: Low
-An attacker would need to guess or brute-force a SQL Server password in order to exploit this issue. {==OPTION==} Note that some accounts were seen to have weak passwords, as discussed in section {==XREFWeakSQLServerPasswords==}.
-#### Recommendation
-As the server{s are|| is} part of the internal domain, and the clients will most likely be domain member systems, consider disabling SQL Server authentication and using Windows authentication instead. {==OPTION==} Also consider implementing encrypted communications for all SQL Server instances; with the use of a digital certificate signed by a trusted Certification Authority. This could be internal, and integrated into the existing infrastructure. See the following link for more information.
+{==OPTIONUnknown==} Tenga en cuenta que, por defecto, las credenciales de inicio de sesión generalmente están cifradas con TLS, aunque podrían enviarse sin cifrar a través de aplicaciones cliente heredadas o mal diseñadas. Además, toda la demás comunicación con SQL Server se realiza en texto claro a menos que se habiliten las comunicaciones cifradas.
+#### Impacto: Medio
+Las cuentas de SQL Server no están sujetas a las mismas políticas que las cuentas de Active Directory, por lo que es posible que no tengan configuradas políticas de contraseñas ni bloqueo de cuentas. Además, al no gestionarse de forma centralizada, suelen ser ignoradas, lo que puede derivar en contraseñas débiles que no se cambian durante largos períodos.
+#### Probabilidad: Bajo
+Un atacante necesitaría adivinar o aplicar fuerza bruta a una contraseña de SQL Server para explotar este problema. {==OPTION==} Tenga en cuenta que algunas cuentas fueron identificadas con contraseñas débiles, como se analiza en la sección {==XREFWeakSQLServerPasswords==}.
+#### Recomendación
+Dado que el servidor{s are|| is} parte del dominio interno y los clientes serán muy probablemente sistemas miembros del dominio, se recomienda deshabilitar la autenticación de SQL Server y utilizar la autenticación de Windows en su lugar. {==OPTION==} También se recomienda implementar comunicaciones cifradas para todas las instancias de SQL Server, mediante el uso de un certificado digital firmado por una Autoridad de Certificación de confianza. Esto podría ser interno e integrado en la infraestructura existente. Consulte el siguiente enlace para más información.
 
 [https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode]()

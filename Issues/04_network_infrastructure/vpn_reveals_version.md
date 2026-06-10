@@ -2,16 +2,16 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### VPN Reveals Version
-The affected VPN device{s||} expose{s its||their} versions{s||} in response to specific Internet Key Exchange (IKE) requests.
+### VPN Revela Información de Versión
+El dispositivo{s||} VPN afectado{s||} expone{n||} su{s||} versión en respuesta a solicitudes específicas del Intercambio de Claves de Internet (IKE).
 
 ```
 {==$ ike-scan COMMAND==}
 {==OUTPUT==}
 ```
-#### Impact: Low
-The version information can be useful information to an attacker when searching for vulnerabilities. Unnecessary system information is exposed.
-#### Likelihood: Medium
-This information is can be easily obtained using IKE scanning tools.
-#### Recommendation
-Contact the {==VENDOR==} and request a patch for this vulnerability.
+#### Impacto: Bajo
+La información de versión puede ser útil para un atacante al buscar vulnerabilidades conocidas. Se expone información innecesaria del sistema que podría resultar en la facilitación de ataques dirigidos al dispositivo.
+#### Probabilidad: Medio
+Esta información puede obtenerse fácilmente utilizando herramientas de escaneo IKE.
+#### Recomendación
+Se recomienda contactar a {==VENDOR==} y solicitar un parche para esta vulnerabilidad.

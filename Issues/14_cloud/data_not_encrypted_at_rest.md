@@ -2,31 +2,31 @@
 category: "CRY"
 cvss: "4.7"
 ---
-### Data Not Encrypted at Rest
-{==OPTION AWS==} Inspection of the S3 buckets revealed that encryption at rest is not enforced {==OPTION==}consistently. The screenshot below shows a backup of the {==NAME==} bucket which is not encrypted.
+### Datos Sin Cifrar en Reposo
+{==OPTION AWS==} La inspección de los buckets S3 reveló que el cifrado en reposo no se aplica {==OPTION==}de manera consistente. La captura de pantalla a continuación muestra un respaldo del bucket {==NAME==} que no está cifrado.
 
 {==[SCREENSHOT OF BUCKET ENCRYPTION PROPERTIES]==}
 
-{==OPTION AZURE==} The operating system volumes of the Azure virtual machines available in the "{==RESOURCEGROUP==}" resource group are not encrypted, as shown in the screenshot below:
+{==OPTION AZURE==} Los volúmenes del sistema operativo de las máquinas virtuales de Azure disponibles en el grupo de recursos "{==RESOURCEGROUP==}" no están cifrados, como se muestra en la siguiente captura de pantalla:
 
 {==[IMAGE]==}
-#### Impact: High
-As data is not encrypted at rest, an attacker gaining access to a virtual hard disk could exploit this to gain access to data stored on the disk.
+#### Impacto: Alto
+Dado que los datos no están cifrados en reposo, un atacante que obtenga acceso a un disco duro virtual podría aprovechar esta situación para acceder a la información almacenada en el disco.
 
-{==OPTION AWS==} Buckets containing {==CLIENTNAME==} information could be accessible by an attacker who has compromised AWS servers or a valid access key (see section {==XREFKeyDisclosure==}).
+{==OPTION AWS==} Los buckets que contienen información de {==CLIENTNAME==} podrían ser accesibles por un atacante que haya comprometido los servidores de AWS o que posea una clave de acceso válida (véase la sección {==XREFKeyDisclosure==}).
 
-{==OPTION AZURE==} An attacker gaining access to the virtual hard disks would have unrestricted access to the information stored on it. This may include sensitive information, saved login credentials, or local passwords.
-#### Likelihood: Low
-{==OPTION AWS==} An attacker would still need to compromise the server which hosts unencrypted S3 buckets of {==CLIENTNAME==} or obtained valid AWS access.
+{==OPTION AZURE==} Un atacante que obtenga acceso a los discos duros virtuales tendría acceso sin restricciones a la información almacenada en ellos. Esto podría incluir información sensible, credenciales de inicio de sesión guardadas o contraseñas locales.
+#### Probabilidad: Bajo
+{==OPTION AWS==} Un atacante aún necesitaría comprometer el servidor que aloja los buckets S3 sin cifrar de {==CLIENTNAME==} u obtener acceso válido a AWS.
 
-{==OPTION AZURE==} An attacker would have to gain access to a workstation of a user who has downloaded a copy of the virtual hard disk.
-#### Recommendation
-{==OPTION AWS==} Consider enforcing server side encryption on all S3 buckets. Please see the following URL for further information:
+{==OPTION AZURE==} Un atacante tendría que acceder a la estación de trabajo de un usuario que haya descargado una copia del disco duro virtual.
+#### Recomendación
+{==OPTION AWS==} Se recomienda aplicar cifrado del lado del servidor en todos los buckets S3. Consulte el siguiente enlace para obtener más información:
 
 [https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html]()
 
-{==OPTION AZURE==} Enable and deploy Azure Disk Encryption on all virtual hard disks. In addition, ensure secure key management procedures are in place. The Azure Key Vault is one possible solution.
+{==OPTION AZURE==} Se recomienda habilitar e implementar Azure Disk Encryption en todos los discos duros virtuales. Además, asegúrese de contar con procedimientos seguros de gestión de claves. Azure Key Vault es una posible solución.
 
-More information can be found at the following URL:
+Puede encontrar más información en el siguiente enlace:
 
 [https://docs.microsoft.com/en-gb/azure/security/fundamentals/azure-disk-encryption-vms-vmss]()

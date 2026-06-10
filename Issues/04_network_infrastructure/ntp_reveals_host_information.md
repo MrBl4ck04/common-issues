@@ -2,11 +2,11 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.3"
 ---
-### NTP Reveals Host Information
-Information about the affected system{s||} can be determined by querying the Network Time Protocol (NTP) variables, including the OS descriptor and time settings, as shown below.
-#### Impact: Low
-Although this does not allow an attacker to cause any immediate damage to the network, it does unnecessarily give away useful information that may help formulate an attack strategy.
-#### Likelihood: Medium
-Sending a query to NTP is a simple and common information gathering technique.
-#### Recommendation
-Restrict default access to ignore all NTP information packets. Update the NTP server software if required. Ensure that the NTP server{s are|| is} updated to the latest available version, as older releases have been vulnerable to buffer overflow issues.
+### NTP Revela Información del Host
+Es posible determinar información sobre el sistema{s||} afectado{s||} consultando las variables del Protocolo de Tiempo de Red (NTP), incluyendo el descriptor del sistema operativo y los ajustes de tiempo, como se muestra a continuación.
+#### Impacto: Bajo
+Aunque esto no permite a un atacante causar daño inmediato a la red, expone de forma innecesaria información útil que podría ayudar a formular una estrategia de ataque.
+#### Probabilidad: Medio
+El envío de una consulta a NTP es una técnica de recopilación de información sencilla y habitual.
+#### Recomendación
+Se recomienda restringir el acceso predeterminado para ignorar todos los paquetes de información NTP. Actualizar el software del servidor NTP si es necesario. Se debe garantizar que el servidor{es||} NTP esté{n||} actualizado{s||} a la última versión disponible, ya que versiones antiguas han sido vulnerables a problemas de buffer overflow.

@@ -2,30 +2,30 @@
 category: "NET"
 cvss: "4.7"
 ---
-### Wireless Network Captive Portal Bypass
-The "{==SSID==}" wireless network allows any client to connect to it, however the network is configured to use a captive portal. A captive portal is a web page that a user of a public-access network is obliged to view and interact with before access to the wireless network is granted. It was found that the captive portal in use relies on the MAC address of clients to verify who has access and who does not. By spoofing a valid MAC address it is possible to bypass the captive portal authentication mechanism and access the network, as shown below.
+### Evasión del Portal Cautivo de la Red Inalámbrica
+La red inalámbrica "{==SSID==}" permite que cualquier cliente se conecte a ella; sin embargo, la red está configurada para utilizar un portal cautivo. Un portal cautivo es una página web con la que el usuario de una red de acceso público está obligado a interactuar antes de que se le conceda acceso a la red inalámbrica. Se encontró que el portal cautivo en uso depende de la dirección MAC de los clientes para verificar quién tiene acceso y quién no. Al falsificar una dirección MAC válida, es posible evadir el mecanismo de autenticación del portal cautivo y acceder a la red, como se muestra a continuación.
 
-The following image shows the original MAC address of the wireless adapter used by the consultant to connect to the above networks:
+La siguiente imagen muestra la dirección MAC original del adaptador inalámbrico utilizado por el consultor para conectarse a las redes anteriores:
 {==SCREENSHOT==}
 
-Once connected to one of the above networks the following login page is shown when trying to access any site on internet:
+Una vez conectado a una de las redes anteriores, se muestra la siguiente página de inicio de sesión al intentar acceder a cualquier sitio de Internet:
 {==SCREENSHOT_OF_PORTAL==}
 
-In order to bypass this captive portal authentication login page, a malicious user would have to intercept traffic of other legitimates user connected to the network to grab one of their MAC addresses, this is shown below:
+Para evadir esta página de inicio de sesión del portal cautivo, un usuario malicioso tendría que interceptar el tráfico de otros usuarios legítimos conectados a la red para obtener una de sus direcciones MAC, como se muestra a continuación:
 {==SCREENSHOT==}
 
-Once one or more valid MAC addresses are discovered, an attacker would proceed to spoof one of them:
+Una vez descubiertas una o más direcciones MAC válidas, un atacante procedería a suplantar una de ellas:
 {==MACCHANGER_SCREENSHOT==}
 
-Finally, access to internet is granted without entering any valid credentials:
+Finalmente, se obtiene acceso a Internet sin necesidad de ingresar credenciales válidas:
 {==GOOGLE_SCREENSHOT==}
-#### Impact: Medium
-An attacker bypassing the captive portal authentication login page will gain access to the wireless network without valid credentials, and could potentially perform illegal activities that would have an impact in the reputation of {==CLIENTNAME==}.
-#### Likelihood: Medium
-A malicious user would have to be within the signal range of this wireless network and also have some technical knowledge in order to carry out the above described attack. An attacker would need to be motivated to attack {==CLIENTNAME==} in this manner {==OPTION_NO_INTERNAL==} as only internet connectivity would be gained. {==OPTION_INTERNAL_ROUTING==} which the access to internal resources may provide if known of in advance.
-#### Recommendation
-{==OPTION_IS_GUESTNETWORK==} It's not possible to prevent MAC address spoofing on an unencrypted guest network, as such conduct a risk assessment of providing the service. Ensure only guests are using the service, that the service only allows traffic to the internet and that precautions against abuse are in place. To dissuade use of the guest system by staff, ensure that staff have a secure supported alternative such as a system based on WPA2-Enterprise.
+#### Impacto: Medio
+Un atacante que evada la página de inicio de sesión del portal cautivo obtendrá acceso a la red inalámbrica sin credenciales válidas, y podría potencialmente realizar actividades ilícitas que tendrían un impacto en la reputación de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+Un usuario malicioso tendría que estar dentro del rango de señal de esta red inalámbrica y tener ciertos conocimientos técnicos para llevar a cabo el ataque descrito anteriormente. Un atacante necesitaría estar motivado para atacar a {==CLIENTNAME==} de esta manera {==OPTION_NO_INTERNAL==} ya que solo se obtendría conectividad a Internet. {==OPTION_INTERNAL_ROUTING==} dado que el acceso a recursos internos podría estar disponible si se conoce de antemano.
+#### Recomendación
+{==OPTION_IS_GUESTNETWORK==} No es posible prevenir la suplantación de direcciones MAC en una red de invitados sin cifrado; por lo tanto, se recomienda realizar una evaluación de riesgos sobre la prestación del servicio. Asegurar que solo los invitados utilicen el servicio, que el servicio solo permita tráfico hacia Internet y que existan precauciones contra el uso indebido. Para desalentar el uso del sistema de invitados por parte del personal, garantizar que el personal disponga de una alternativa segura y compatible, como un sistema basado en WPA2-Enterprise.
 
-{==OPTION_IS_STAFFNETWORK==} Consider using a more secure configuration such as pre-shared key implementation to protect the initial network itself, such as WPA2-PSK.
+{==OPTION_IS_STAFFNETWORK==} Se recomienda utilizar una configuración más segura, como una implementación de clave precompartida para proteger la red en sí misma, como WPA2-PSK.
 
-In the longer term, consider migrating to a secure alternative such as a WPA2-Enterprise with a RADIUS server and a guest account creation process for legitimate verified visitors.
+A largo plazo, se recomienda migrar a una alternativa segura como WPA2-Enterprise con un servidor RADIUS y un proceso de creación de cuentas de invitado para visitantes legítimos verificados.

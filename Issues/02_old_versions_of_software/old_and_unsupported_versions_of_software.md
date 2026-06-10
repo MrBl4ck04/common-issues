@@ -2,10 +2,10 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old and Unsupported Versions of Software
-{==The sampled workstations and servers==} listed above were found to be running old versions of client software. The following list gives examples of identified old versions of client and server software. In some cases, installed versions were also seen to be unsupported by the respective vendors. Please note that this list is not exhaustive.
+### Versiones Desactualizadas y Sin Soporte de Software
+{==Las estaciones de trabajo y servidores muestreados==} listados anteriormente ejecutan versiones antiguas de software cliente. La siguiente lista muestra ejemplos de versiones antiguas de software cliente y servidor identificados. En algunos casos, las versiones instaladas también dejaron de contar con soporte del fabricante correspondiente. Cabe señalar que esta lista no es exhaustiva.
 
-Client Software
+Software Cliente
 {==
  * Adobe AIR
  * Adobe Reader
@@ -13,14 +13,14 @@ Client Software
  * Microsoft Visio
  * Java
 ==}
-#### Impact: High
-Numerous security vulnerabilities exist in old versions of the above software. In some cases, {==exploits are publicly available and actively exploited==}.
-#### Likelihood: High
-This issue could be exploited by a remote attacker, and client software, such as {==Adobe Reader==}, is an extremely common target for attackers, due to the large number of vulnerabilities in the software. Successful exploitation may be dependent on the configuration of the specific system.
-#### Recommendation
-Ensure that central patch management is configured for third party software, that it covers all hosts, and that the identified updates are applied promptly. Consider also using a vulnerability scanning tool to check for missing security updates. Review patch management policies for third party software, and consider implementing software restrictions on workstations to prevent users from installing software that will not be updated.
+#### Impacto: Alto
+Existen numerosas vulnerabilidades de seguridad en las versiones antiguas del software mencionado. En algunos casos, {==existen exploits disponibles públicamente que se utilizan activamente==}.
+#### Probabilidad: Alto
+Este problema podría ser explotado por un atacante remoto, y el software cliente, como {==Adobe Reader==}, es un objetivo extremadamente habitual para los atacantes debido a la gran cantidad de vulnerabilidades presentes en el software. El éxito de la explotación puede depender de la configuración del sistema específico.
+#### Recomendación
+Se recomienda asegurarse de que la gestión centralizada de parches esté configurada para el software de terceros, que cubra todos los hosts y que las actualizaciones identificadas se apliquen con prontitud. Se sugiere también utilizar una herramienta de análisis de vulnerabilidades para verificar la presencia de actualizaciones de seguridad pendientes. Se recomienda revisar las políticas de gestión de parches para software de terceros y considerar la implementación de restricciones de software en las estaciones de trabajo para evitar que los usuarios instalen software que no será actualizado.
 
-{==OPTION M365==} Ensure that installed software is monitored to allow IT staff to remove or update any vulnerable versions discovered or software that is not strictly necessary. Microsoft Defender Advanced Hunting can be used to assist in the identification of vulnerable and outdated software and affected systems. For example, the following query will show all inventoried instances of vulnerable software:
+{==OPTION M365==} Se recomienda asegurarse de que el software instalado sea monitoreado para que el personal de TI pueda eliminar o actualizar versiones vulnerables o software que no sea estrictamente necesario. Microsoft Defender Advanced Hunting puede utilizarse para identificar software vulnerable y desactualizado y los sistemas afectados. Por ejemplo, la siguiente consulta mostrará todos los casos de software vulnerable inventariado:
 
 [https://security.microsoft.com/v2/advanced-hunting]()
 ```
@@ -29,7 +29,7 @@ DeviceTvmSoftwareVulnerabilities
 | sort by SoftwareVendor asc, SoftwareName asc
 ```
 
-The following query will show all inventoried instances of unsupported software:
+La siguiente consulta mostrará todos los casos de software sin soporte inventariado:
 
 [https://security.microsoft.com/v2/advanced-hunting]()
 ```
@@ -39,6 +39,6 @@ DeviceTvmSoftwareInventory
 | sort by SoftwareVendor asc, SoftwareName asc
 ```
 
-Finally, ensure that installed software is monitored to allow IT staff to remove or update any vulnerable versions discovered or software that is not strictly necessary. For example, all users may not require a specific version of Java. If an old version of Java is required, please see the following article for guidance of reducing the risk of running it:
+Finalmente, se recomienda asegurarse de que el software instalado sea monitoreado para que el personal de TI pueda eliminar o actualizar versiones vulnerables o software que no sea estrictamente necesario. Por ejemplo, es posible que no todos los usuarios necesiten una versión específica de Java. Si se requiere una versión antigua de Java, consulte el siguiente artículo para orientación sobre cómo reducir el riesgo de su uso:
 
 [https://www.dionach.com/blog/minimising-the-risk-of-using-java]()

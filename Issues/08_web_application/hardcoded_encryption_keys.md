@@ -2,15 +2,15 @@
 category: "APP-DAT"
 cvss: "3.8"
 ---
-### Hardcoded Encryption Keys
-Inspection of the {==application source code==} identified a number of hardcoded encryption keys, as shown below:
+### Claves de Cifrado Embebidas en el Código
+La inspección del {==application source code==} identificó varias claves de cifrado embebidas directamente en el código, como se muestra a continuación:
 
 {==FIXME==}
-#### Impact: Medium
-An attacker could potentially use these keys to decrypt sensitive information, or to perform further attacks against the application.
-#### Likelihood: Low
-An attacker gaining access to the application code would quickly identify these keys, as well as the encryption algorithms that they are used with. {==OPTION==} However, it is unknown whether these encryption keys are currently in use in the application.
-#### Recommendation
-Wherever possible, do not hardcode keys in applications; instead store them in configuration files or the back-end database used by the application. Ideally, these keys should be stored in an encrypted form.
+#### Impacto: Medio
+Un atacante podría utilizar estas claves para descifrar información sensible o para llevar a cabo ataques adicionales contra la aplicación.
+#### Probabilidad: Bajo
+Un atacante que obtenga acceso al código fuente de la aplicación identificaría rápidamente estas claves, así como los algoritmos de cifrado con los que se utilizan. {==OPTION==} Sin embargo, se desconoce si estas claves de cifrado están actualmente en uso en la aplicación.
+#### Recomendación
+Se recomienda no embeber claves directamente en el código de las aplicaciones; en su lugar, deben almacenarse en archivos de configuración o en la base de datos del backend utilizada por la aplicación. Lo ideal es que estas claves se almacenen de forma cifrada.
 
-If applications only need to be able to encrypt data, rather than decrypting it, consider the use of public key cryptography, with only the public key available to the application.
+Si las aplicaciones solo necesitan cifrar datos y no descifrarlos, se recomienda considerar el uso de criptografía de clave pública, de modo que solo la clave pública esté disponible para la aplicación.

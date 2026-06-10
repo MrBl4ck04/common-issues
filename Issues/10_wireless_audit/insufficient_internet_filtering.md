@@ -2,15 +2,15 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Insufficient Internet Filtering
-Internet access did not appear to be filtered on any of the wireless networks. As a result, an attacker can access inappropriate websites and download malicious content from the Internet. For example:
+### Filtrado de Internet Insuficiente
+El acceso a Internet no parecía estar filtrado en ninguna de las redes inalámbricas. Como resultado, un atacante puede acceder a sitios web inapropiados y descargar contenido malicioso desde Internet. Por ejemplo:
 
- * {==OPTION==} It was possible to browse to the "Exploit-DB" website, which is a well-known repository for public exploits at [https://www.exploit-db.com]()
- * {==OPTION==} It was possible to download an "EICAR" dummy test virus from [https://www.eicar.org/download-anti-malware-testfile/]()
- * {==OPTION==} It was possible to download the well known "Cain and Abel" exploitation program from [http://www.oxid.it/cain.html]()
-#### Impact: Medium
-An attacker can access arbitrary content on the Internet and download malicious software to compromise the affected systems or attack connected systems on the network. Furthermore, staff could be infected by malware or Trojans when they surf the Internet using the wireless networks. A potential liability may also exist if an attacker can misuse the connection, for example to download pirate material.
-#### Likelihood: Medium
-An attacker would first need to compromise a system connected to the wireless network or staff would need to visit a malicious website.
-#### Recommendation
-Ensure that web requests are filtered through a web proxy which adequately blocks unauthorised and malicious websites.{==OPTION==} Consider conducting a risk assessment to evaluate the risk on surfing of potential malicious website by {==CLIENTNAME==} staff.
+ * {==OPTION==} Fue posible navegar al sitio web "Exploit-DB", que es un repositorio conocido de exploits públicos en [https://www.exploit-db.com]()
+ * {==OPTION==} Fue posible descargar un virus de prueba ficticio "EICAR" desde [https://www.eicar.org/download-anti-malware-testfile/]()
+ * {==OPTION==} Fue posible descargar el conocido programa de explotación "Cain and Abel" desde [http://www.oxid.it/cain.html]()
+#### Impacto: Medio
+Un atacante puede acceder a contenido arbitrario en Internet y descargar software malicioso para comprometer los sistemas afectados o atacar sistemas conectados en la red. Además, el personal podría infectarse con malware o troyanos al navegar por Internet usando las redes inalámbricas. También podría existir una responsabilidad potencial si un atacante hace un uso indebido de la conexión, por ejemplo, para descargar material pirata.
+#### Probabilidad: Medio
+Un atacante primero necesitaría comprometer un sistema conectado a la red inalámbrica, o el personal necesitaría visitar un sitio web malicioso.
+#### Recomendación
+Se recomienda garantizar que las solicitudes web sean filtradas a través de un proxy web que bloquee adecuadamente los sitios web no autorizados y maliciosos. {==OPTION==} Se recomienda realizar una evaluación de riesgos para evaluar el riesgo de que el personal de {==CLIENTNAME==} navegue por sitios web potencialmente maliciosos.

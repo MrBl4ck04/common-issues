@@ -2,36 +2,36 @@
 category: "CNF"
 cvss: "4.7"
 ---
-### Insufficient Memory Protection
-{The host was||Several hosts were} seen to not have sufficient security protections against memory leakage attacks. Windows stores passwords in memory which can be extracted in clear text using publicly available tools, if the following security configurations are not configured:
+### Protección de Memoria Insuficiente
+{El host||Varios hosts} no cuenta{n||} con protecciones de seguridad suficientes contra ataques de filtración de memoria. Windows almacena contraseñas en memoria que pueden extraerse en texto claro mediante herramientas de acceso público si las siguientes configuraciones de seguridad no están habilitadas:
 
-* LSA protections
-* Wdigest protections
+* Protecciones LSA
+* Protecciones Wdigest
 * Credential Guard
 
-Please note that local administrator rights are required on the system{||s} to perform this attack. More information about these protections can be found at the following URLs:
+Tenga en cuenta que se requieren derechos de administrador local en el{||los} sistema{s||} para llevar a cabo este ataque. Se puede encontrar más información sobre estas protecciones en las siguientes URLs:
 
 [https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/]()
 [https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection]()
 [https://support.microsoft.com/en-us/topic/microsoft-security-advisory-update-to-improve-credentials-protection-and-management-may-13-2014-93434251-04ac-b7f3-52aa-9f951c14b649]()
-#### Impact: High
-An attacker can obtain clear text passwords from memory. If credentials of highly privileged domain accounts can be obtained, this could result in a complete compromise of the Active Directory domain.
-#### Likelihood: Low
-The techniques for obtaining clear text passwords from memory are well known, and a number of publicly available tools exist to perform these attacks. However, an attacker would first need to obtain local administrator privileges on the host{||s}.
-#### Recommendation
-{==OPTION==}Enforce LSA protection by creating the following registry keys with the corresponding values in "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa":
+#### Impacto: Alto
+Un atacante puede obtener contraseñas en texto claro desde la memoria. Si se obtienen credenciales de cuentas de dominio con altos privilegios, esto podría resultar en un compromiso total del dominio de Active Directory.
+#### Probabilidad: Bajo
+Las técnicas para obtener contraseñas en texto claro desde la memoria son ampliamente conocidas, y existen diversas herramientas públicas para llevar a cabo estos ataques. Sin embargo, un atacante primero necesitaría obtener privilegios de administrador local en el{||los} host{s||}.
+#### Recomendación
+{==OPTION==}Aplique la protección LSA creando las siguientes claves de registro con los valores correspondientes en "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa":
 
 * RunAsPPL=1
 * DisableRestrictedAdmin=0
 * DisableRestrictedAdminOutboundCreds=1
 
-{==OPTION==}Enforce Wdigest protection by creating the registry key UseLogonCredential in "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurityProviders\WDigest" and set the value to 0.
+{==OPTION==}Aplique la protección Wdigest creando la clave de registro UseLogonCredential en "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurityProviders\WDigest" y establezca el valor en 0.
 
-{==OPTION==}Enable Windows Defender Credential Guard to protect LSA.
+{==OPTION==}Habilite Windows Defender Credential Guard para proteger LSA.
 
-The following articles provide further information regarding the prevention and detection of this type of attacks:
+Los siguientes artículos proporcionan más información sobre la prevención y detección de este tipo de ataques:
 
 [https://attack.mitre.org/techniques/T1003/]()
 [https://www.sans.org/white-papers/36780/]()
 
-Please note that a motivated attacker may be able to disable these protection configurations and still gain access to sensitive information stored in memory. As such, good housekeeping such as terminating idle sessions should also be performed.
+Tenga en cuenta que un atacante motivado podría ser capaz de deshabilitar estas configuraciones de protección y aún así acceder a información sensible almacenada en memoria. Por lo tanto, también se deben adoptar buenas prácticas de mantenimiento, como cerrar sesiones inactivas.

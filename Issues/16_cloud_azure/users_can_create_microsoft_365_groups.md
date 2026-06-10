@@ -2,20 +2,20 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Users Can Create Microsoft 365 Groups
-Users are allowed to create Microsoft 365 groups as shown below:
+### Los Usuarios Pueden Crear Grupos de Microsoft 365
+Se permite a los usuarios crear grupos de Microsoft 365, como se muestra a continuación:
 
 <https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/~/General/menuId/General>
 {==SCREENSHOT==}
 
-When creating an Microsoft 365 group a number of resources are typically provisioned, including SharePoint sites, Teams groups, and Exchange mailboxes. The following examples show a number of SharePoint sites that have been created by users and may be inappropriate:
+Al crear un grupo de Microsoft 365, generalmente se aprovisionan varios recursos, incluyendo sitios de SharePoint, grupos de Teams y buzones de Exchange. Los siguientes ejemplos muestran varios sitios de SharePoint que han sido creados por usuarios y pueden ser inapropiados:
 
 {==EXAMPLES==}
-#### Impact: Low
-Allowing users to create groups without interaction with IT support may result in the creation of resources that do not meet business standards or comply with change control processes. Creation of a large number of groups can also increase the administrative burden of managing the tenant.
-#### Likelihood: Medium
-It is trivial for users to create Microsoft 365 groups and users may not be aware of the consequences of additional resource creation when creating groups in applications such as Teams or Planner. During the review, a number of groups were identified which were named in a manner which may suggest they are inappropriate.
-#### Recommendation
-Consider preventing users from creating Microsoft 365 groups, or alternatively restrict group creation to a group of authorised users. Further information regarding restricting group creation is available at the following URL:
+#### Impacto: Bajo
+Permitir que los usuarios creen grupos sin interacción con el soporte de TI puede resultar en la creación de recursos que no cumplan con los estándares empresariales o los procesos de control de cambios. La creación de un gran número de grupos también puede aumentar la carga administrativa de gestionar el tenant.
+#### Probabilidad: Medio
+Es trivial para los usuarios crear grupos de Microsoft 365 y puede que no sean conscientes de las consecuencias de la creación de recursos adicionales al crear grupos en aplicaciones como Teams o Planner. Durante la revisión, se identificaron varios grupos con nombres que podrían indicar que son inapropiados.
+#### Recomendación
+Se recomienda considerar impedir que los usuarios creen grupos de Microsoft 365, o alternativamente restringir la creación de grupos a un grupo de usuarios autorizados. Más información sobre cómo restringir la creación de grupos está disponible en la siguiente URL:
 
 <https://docs.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups>

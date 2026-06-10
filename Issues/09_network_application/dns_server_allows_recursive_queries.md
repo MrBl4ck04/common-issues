@@ -2,11 +2,11 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### DNS Server Allows Recursive Queries
-The Domain Name System (DNS) service at {==IPADDRESS==} allows recursive queries. This means that anyone from any remote location is able to use these servers to resolve third-party names. This can also be used for a distributed denial of service attack.
-#### Impact: Low
-Anyone can use the DNS service as a public name resolution service. The service can also be used for a distributed denial of service attack.
-#### Likelihood: Medium
-It is straightforward to determine if DNS servers allow recursive queries.
-#### Recommendation
-Restrict recursive queries to only those hosts that should use these name servers, such as those of the LAN connected to it.
+### Servidor DNS Permite Consultas Recursivas
+El servicio de Sistema de Nombres de Dominio (DNS) en {==IPADDRESS==} permite consultas recursivas. Esto significa que cualquier persona desde cualquier ubicación remota puede utilizar estos servidores para resolver nombres de terceros. Esto también puede emplearse para llevar a cabo un ataque de denegación de servicio distribuido.
+#### Impacto: Bajo
+Cualquier persona puede utilizar el servicio DNS como un servicio público de resolución de nombres. El servicio también puede ser empleado para un ataque de denegación de servicio distribuido.
+#### Probabilidad: Medio
+Es sencillo determinar si los servidores DNS permiten consultas recursivas.
+#### Recomendación
+Se recomienda restringir las consultas recursivas únicamente a los hosts que deban utilizar estos servidores de nombres, como los de la red LAN conectada a ellos.

@@ -2,27 +2,27 @@
 category: "MOB-TAM"
 cvss: "3.1"
 ---
-### Mobile Application Does Not Implement Root/Jailbreak Detection
+### Aplicación Móvil Sin Detección de Root/Jailbreak
 {==NOTE: Issue title (change plural in the issue if both iOS/Android). This risk of this issue can be from informational up to high depending on the sensitivity of the app (i.e. monetary gain) Adjust the risk level by amending the impact only. ==}
-The mobile application{s do|| does} not perform any {==root or jailbreak==} detection checks, therefore, {they||it} can potentially be installed and run on {==rooted Android or jailbroken iOS==} devices.
+La aplicación móvil{s do|| does} no realiza ninguna verificación de detección de {==root o jailbreak==}, por lo que {they||it} puede instalarse y ejecutarse en dispositivos {==rooted Android or jailbroken iOS==}.
 
-Rooting {==Android devices and jailbreaking iOS devices==} is a well-known mechanism that allows all user-installed applications to execute privileged operations typically unavailable in the device's default configuration. Applications running with root privileges, granted after {==rooting or jailbreaking==} a device, have complete control over the device, and can therefore access any resource on the device. An attacker compromising a {==rooted or jailbroken==} device or a malicious application running on a {==rooted or jailbroken==} device can potentially access and modify any data that the application utilises, as shown in the following proof of concept {==examples==}.
+Realizar {==root en dispositivos Android y jailbreak en dispositivos iOS==} es un mecanismo ampliamente conocido que permite a todas las aplicaciones instaladas por el usuario ejecutar operaciones privilegiadas que normalmente no están disponibles en la configuración predeterminada del dispositivo. Las aplicaciones que se ejecutan con privilegios root, otorgados tras {==rootear o hacer jailbreak==} a un dispositivo, tienen control total sobre el mismo y pueden acceder a cualquier recurso del dispositivo. Un atacante que comprometa un dispositivo {==rooted o con jailbreak==}, o una aplicación maliciosa que se ejecute en un dispositivo {==rooted o con jailbreak==}, puede potencialmente acceder y modificar cualquier dato que utilice la aplicación, como se muestra en la siguiente prueba de concepto {==examples==}.
 
 {==(TRY: to read sensitive database files or dump sensitive data from memory such as credentials, visa numbers etc)==}
 
-For further information, please see the following link from OWASP:
+Para más información, consulte el siguiente enlace de OWASP:
 
 [https://wiki.owasp.org/index.php/Mobile_Jailbreaking_Cheat_Sheet?oldid=233121]()
-#### Impact: Medium
-If an attacker took control of a {==rooted or jailbroken==} device running the {==AppName==} application, it would be possible to access and manipulate any sensitive information utilised by the application. The integrity and confidentiality of the data used by the application may be affected.
-#### Likelihood: Medium
-The possibility of running the application on {==rooted or jailbroken==} devices widens the attack surface from the perspective of a malicious user or malware, although a compromise of the device would still be required. An attacker could also {==root or jailbreak==} a lost or stolen device and perform the same malicious actions.
-#### Recommendation
-Consider modifying the application to implement detection mechanisms and controls for preventing the application from running on {==rooted Android and jailbroken iOS==} devices. For more information on how to implement these detection mechanisms, please refer to the following article{==s==}, as well as the device's official documentation:
+#### Impacto: Medio
+Si un atacante tomara el control de un dispositivo {==rooted o con jailbreak==} con la aplicación {==AppName==} instalada, sería posible acceder y manipular cualquier información sensible utilizada por la aplicación. La integridad y confidencialidad de los datos utilizados por la aplicación podrían verse afectadas.
+#### Probabilidad: Medio
+La posibilidad de ejecutar la aplicación en dispositivos {==rooted o con jailbreak==} amplía la superficie de ataque desde la perspectiva de un usuario malicioso o de malware, aunque igualmente se requeriría comprometer el dispositivo. Un atacante también podría {==rootear o hacer jailbreak==} a un dispositivo perdido o robado y realizar las mismas acciones maliciosas.
+#### Recomendación
+Se recomienda modificar la aplicación para implementar mecanismos de detección y controles que impidan su ejecución en dispositivos {==Android rooteados y iOS con jailbreak==}. Para más información sobre cómo implementar estos mecanismos de detección, consulte el siguiente artículo{==s==} y la documentación oficial del dispositivo:
 
 [https://owasp.org/www-project-mobile-top-10/2014-risks/m10-lack-of-binary-protections]()
 {==OPTION ANDROID==}[https://www.dionach.com/android-binary-protection-methods]()
 
-{==OPTION==} Alternatively, consider displaying a disclaimer when {==a rooted or a jailbroken==} device is detected, highlighting the potential risks of running the application on {==a rooted or a jailbroken==} device.
+{==OPTION==} Alternativamente, considere mostrar un aviso cuando se detecte un dispositivo {==rooted o con jailbreak==}, destacando los riesgos potenciales de ejecutar la aplicación en dicho dispositivo.
 
-As a user with root access to a device is in total control of it, it is highly likely that any of these controls can be bypassed, and therefore {==CLIENTNAME==} should conduct a risk assessment to decide whether this issue represents an acceptable risk.
+Dado que un usuario con acceso root a un dispositivo tiene control total sobre él, es muy probable que cualquiera de estos controles pueda ser eludido, por lo que {==CLIENTNAME==} debería realizar una evaluación de riesgos para determinar si esta vulnerabilidad representa un riesgo aceptable.

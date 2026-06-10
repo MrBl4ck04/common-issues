@@ -2,16 +2,16 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### NTP Sources Not Authenticated
-A review of the firewall configurations revealed that NTP authentication was disabled for the devices. Time synchronisation for network devices is inherently important, not just for the various services that make use of time, but also for accurate logging of events. The IP addresses of the NTP servers for {==each/the==} firewall are listed below:
+### Fuentes NTP Sin Autenticación
+Una revisión de las configuraciones del firewall reveló que la autenticación NTP estaba deshabilitada en los dispositivos. La sincronización de tiempo para los dispositivos de red es inherentemente importante, no solo para los distintos servicios que hacen uso del tiempo, sino también para el registro preciso de eventos. Las direcciones IP de los servidores NTP para {==each/the==} firewall se indican a continuación:
 
 {==Bullet list per firewall==}
-#### Impact: Medium
-If an attacker is able to modify a device's time with an inaccurate time update, then it would be more difficult during a forensic examination to correlate the system logs. Furthermore, any services that depend on an accurate time, such as some authentication services, could be disrupted and potentially cause a denial of service.
-#### Likelihood: Low
-With no NTP time authentication configured, an attacker could attempt to update the time by sending malicious time updates. An attacker could do this using available tools or by sending customized network packets and spoofing the source address.
-#### Recommendation
-Consider configuring NTP time authentication. {==OPTION If Cisco==} This can be achieved using the following commands:
+#### Impacto: Medio
+Un atacante que logre modificar la hora de un dispositivo con una actualización de tiempo incorrecta dificultaría la correlación de los registros del sistema durante un análisis forense. Esto podría resultar en la interrupción de servicios que dependen de una hora precisa, como algunos servicios de autenticación, generando potencialmente una denegación de servicio.
+#### Probabilidad: Bajo
+Sin autenticación NTP configurada, un atacante podría intentar actualizar la hora enviando actualizaciones de tiempo maliciosas. Un atacante podría hacer esto utilizando herramientas disponibles o enviando paquetes de red personalizados y suplantando la dirección de origen.
+#### Recomendación
+Se recomienda configurar la autenticación de tiempo NTP. {==OPTION If Cisco==} Esto puede lograrse mediante los siguientes comandos:
 
 ```
 ntp authenticate
@@ -20,4 +20,4 @@ ntp authentication-key <key-id> md5 <key-string>
 ntp server <ip-address> key <key-id>
 ```
 
-At a minimum, ensure that multiple independent and trusted time sources are configured, such as three or more, so that inaccurate time sources will be automatically ignored by the NTP service software.
+Como mínimo, asegúrese de configurar múltiples fuentes de tiempo independientes y confiables, como tres o más, de modo que el software NTP ignore automáticamente las fuentes con hora incorrecta.

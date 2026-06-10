@@ -2,13 +2,13 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Potentially Unnecessary Test Accounts in Active Directory
-The following accounts on the {==DOMAIN==} domain appeared to be used for testing purposes.
+### Cuentas de Prueba Potencialmente Innecesarias en Active Directory
+Las siguientes cuentas en el dominio {==DOMAIN==} parecen haber sido utilizadas con fines de prueba.
 
 {==LIST==}
-#### Impact: Low
-Compromising a test account will allow attackers to gain a foothold within the {==DOMAIN==} domain. Subsequently, they could utilise this access to launch further attacks that are only feasible with a domain account.
-#### Likelihood: Medium
-Test accounts are a common target for attackers as they are frequently over privileged and have weak passwords. However, an attacker will need to exploit another vulnerability, such as the use of weak passwords, to take advantage of this issue.
-#### Recommendation
-Ensure that when test accounts are created, they are only granted permissions relevant to their purpose, have a strong and unique password, are set to expire after a short period of time, and are manually disabled or removed when no longer required.
+#### Impacto: Bajo
+Un atacante que comprometa una cuenta de prueba podría establecer un punto de apoyo dentro del dominio {==DOMAIN==}. Esto podría resultar en que dicho acceso sea utilizado para lanzar ataques adicionales que solo son posibles con una cuenta de dominio.
+#### Probabilidad: Medio
+Las cuentas de prueba son un objetivo frecuente para los atacantes, ya que suelen tener privilegios excesivos y contraseñas débiles. Sin embargo, un atacante necesitaría explotar otra vulnerabilidad, como el uso de contraseñas débiles, para aprovechar este problema.
+#### Recomendación
+Se recomienda asegurarse de que cuando se creen cuentas de prueba, solo se les otorguen los permisos relevantes para su propósito, tengan una contraseña fuerte y única, estén configuradas para expirar tras un período de tiempo corto, y sean deshabilitadas o eliminadas manualmente cuando ya no sean necesarias.

@@ -2,13 +2,13 @@
 category: "APP-CNF"
 cvss: "9.1"
 ---
-### Website Admin Allows Script File Upload
-Website administrators manage the website at {==URL==}. This section should just allow documents and images to be uploaded, however there is no restriction on the type of file that can be uploaded. This means that script files can be uploaded and run in the context of the web server, as shown in the example below:
+### El Administrador del Sitio Web Permite Subir Archivos de Script
+Los administradores del sitio web gestionan el sitio en {==URL==}. Esta sección debería permitir únicamente la carga de documentos e imágenes; sin embargo, no existe ninguna restricción sobre el tipo de archivo que puede subirse. Esto significa que se pueden subir archivos de script y ejecutarlos en el contexto del servidor web, como se muestra en el siguiente ejemplo:
 
 {==PoC==}
-#### Impact: Medium
-Someone getting access to the administration section can upload script files such as {==CFM==} and {==ASP==} files, and get access to the operating system on the web server. An attacker could then has access any {==other websites and databases==} on the web server.
-#### Likelihood: Low
-An attacker would need to gain authenticated access to the administration section first.
-#### Recommendation
-Restrict uploading of file types to certain extensions, for example only documents and images. Do not allow scripts to be run in the document directories by removing that flag in {==IIS==}.
+#### Impacto: Medio
+Alguien que obtenga acceso a la sección de administración puede subir archivos de script como {==CFM==} y {==ASP==}, y obtener acceso al sistema operativo en el servidor web. Un atacante podría entonces acceder a {==otros sitios web y bases de datos==} en el servidor web.
+#### Probabilidad: Bajo
+Un atacante necesitaría obtener acceso autenticado a la sección de administración previamente.
+#### Recomendación
+Se recomienda restringir la carga de archivos a ciertas extensiones, por ejemplo solo documentos e imágenes. No se debe permitir la ejecución de scripts en los directorios de documentos, eliminando dicho permiso en {==IIS==}.

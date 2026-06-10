@@ -2,16 +2,16 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Tomcat Shows Version in Error Messages
-When an error in Tomcat is encountered by the web server{s||} listed above, the version of Tomcat installed on the server is displayed in the error page:
+### Tomcat Revela la Versión en los Mensajes de Error
+Cuando {los servidores web||el servidor web} listados anteriormente encuentran un error en Tomcat, la versión de Tomcat instalada en el servidor se muestra en la página de error:
 
 {==URL + SCREENSHOT==}
-#### Impact: Low
-Unnecessary system information is revealed.
-#### Likelihood: Medium
-Generating error messages is a standard part of any attack strategy.
-#### Recommendation
-Restrict Tomcat error messages by adding a custom error page, then referencing it in the "web.xml" file as follows:
+#### Impacto: Bajo
+Se revela información innecesaria del sistema.
+#### Probabilidad: Medio
+Generar mensajes de error es una parte estándar de cualquier estrategia de ataque.
+#### Recomendación
+Restringir los mensajes de error de Tomcat agregando una página de error personalizada y referenciándola en el archivo "web.xml" de la siguiente manera:
 
 ```
 <error-page>

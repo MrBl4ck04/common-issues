@@ -2,13 +2,13 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Internet Access Allowed On Servers
-A sample review of the servers in scope revealed that outbound Internet access was allowed, as shown in the following proof of concept:
+### Acceso a Internet Permitido en Servidores
+Una revisión de los servidores en alcance reveló que el acceso a Internet saliente estaba permitido, como se muestra en la siguiente prueba de concepto:
 
 {==SCREENSHOT==}
-#### Impact: High
-An attacker who has compromised a server can maintain persistent access and attempt to compromise further internal systems by downloading malicious scripts and tools. Additionally, the server could be compromised by malware through drive by downloads.
-#### Likelihood: Low
-An attacker would first need to compromise a server or an administrator would need to visit a malicious website.
-#### Recommendation
-Unless Internet access is specifically required, for example on WSUS servers to download Microsoft patches, it should be disabled or restricted to specific source destinations and services.
+#### Impacto: Alto
+Un atacante que haya comprometido un servidor puede mantener acceso persistente e intentar comprometer otros sistemas internos descargando scripts y herramientas maliciosas. Además, el servidor podría ser comprometido por malware mediante descargas no autorizadas al navegar por la web.
+#### Probabilidad: Bajo
+Un atacante primero necesitaría comprometer un servidor, o un administrador necesitaría visitar un sitio web malicioso.
+#### Recomendación
+A menos que el acceso a Internet sea específicamente necesario, por ejemplo en servidores WSUS para descargar parches de Microsoft, debe ser deshabilitado o restringido a destinos y servicios específicos.

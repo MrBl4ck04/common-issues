@@ -2,22 +2,22 @@
 category: "MOB-PLF"
 cvss: "1.7"
 ---
-### Android Application Vulnerable to Tapjacking
-The Android application is vulnerable to Tapjacking, a vulnerability which allows a malicious application to overlay fake user interface elements over an activity (a single screen) of the vulnerable application, in order to trick the victim into clicking something unintentionally.
-{==OPTION (if MWR PoC was used)==}This can be seen in the following proof of concept example, where a "Terms and Conditions" dialog box is placed over the application's {==XREF==} button.
+### Aplicación Android Vulnerable a Tapjacking
+La aplicación Android es vulnerable a Tapjacking, una vulnerabilidad que permite a una aplicación maliciosa superponer elementos falsos de interfaz de usuario sobre una actividad (una sola pantalla) de la aplicación vulnerable, con el fin de engañar a la víctima para que haga clic en algo de forma no intencionada.
+{==OPTION (si se utilizó PoC de MWR)==} Esto puede observarse en el siguiente ejemplo de prueba de concepto, donde un cuadro de diálogo de "Términos y Condiciones" se coloca sobre el botón {==XREF==} de la aplicación.
 {==SCREENSHOT==}
 
-As a result, an attacker could socially engineer a situation where a victim is directed into unknowingly performing actions on the Android application. For further information about this vulnerability, please refer to the following article:
+Como resultado, un atacante podría crear mediante ingeniería social una situación en la que una víctima sea dirigida a realizar acciones involuntariamente en la aplicación Android. Para obtener más información sobre esta vulnerabilidad, consulte el siguiente artículo:
 
 [https://developer.android.com/privacy-and-security/risks/tapjacking]()
-#### Impact: Medium
-A user may be manipulated into performing unintended actions on the application, which could potentially lead to sensitive data {==such as XREF==} being exposed, or impact on the accountability of actions performed on the application.
-#### Likelihood: Low
-This would be difficult to exploit, as apart from requiring an element of social engineering, it would also depend on specific configuration to be in place in the victim's device. This is because newer versions of the Android OS (Operating System) require specific permissions to be granted before allowing overlay elements, and additionally, some vendors have fixed this issue in the Android OS level. An attacker would need to devote time and resources to target the application in this manner.
-#### Recommendation
-To ensure that performing Tapjacking attacks on sensitive activities of the application is not possible, set the "filterTouchesWhenObscured" attribute to true on sensitive application Views. This can be done programmatically or by setting this value in the layout files of activities.
+#### Impacto: Medio
+Un usuario podría ser manipulado para realizar acciones no intencionadas en la aplicación, lo que podría potencialmente llevar a que datos sensibles {==como XREF==} sean expuestos, o afectar la responsabilidad de las acciones realizadas en la aplicación.
+#### Probabilidad: Bajo
+Esto sería difícil de explotar, ya que además de requerir un elemento de ingeniería social, también dependería de que existan configuraciones específicas en el dispositivo de la víctima. Esto se debe a que las versiones más recientes del sistema operativo Android requieren que se otorguen permisos específicos antes de permitir elementos superpuestos y, además, algunos fabricantes han solucionado este problema a nivel del sistema operativo Android. Un atacante necesitaría dedicar tiempo y recursos para atacar la aplicación de esta manera.
+#### Recomendación
+Para garantizar que no sea posible realizar ataques de Tapjacking en las actividades sensibles de la aplicación, se recomienda configurar el atributo "filterTouchesWhenObscured" en true en las vistas sensibles de la aplicación. Esto puede hacerse programáticamente o configurando este valor en los archivos de diseño de las actividades.
 
-Please see the following links for further information:
+Por favor, consulte los siguientes enlaces para obtener más información:
 
 [https://developer.android.com/reference/android/view/View#attr_android:filterTouchesWhenObscured]()
 [https://developer.android.com/reference/android/view/View#setFilterTouchesWhenObscured(boolean)]()

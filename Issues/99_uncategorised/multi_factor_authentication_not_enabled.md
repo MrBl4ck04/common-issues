@@ -2,18 +2,18 @@
 category: "ATH"
 cvss: "6.8"
 ---
-### Multi Factor Authentication Not Enabled
-The following portal{s||} below do not enforce multi factor authentication (MFA/2FA) for user accounts {==OPTION==} such as administrator accounts.
+### Autenticación Multifactor No Habilitada
+Los siguientes portal{es||} no aplican la autenticación multifactor (MFA/2FA) para las cuentas de usuario {==OPTION==} como las cuentas de administrador.
 
 {==XREFPORTALS==}
 
-The example below shows how MFA is not configured for the {==XREFUSERACCOUNT==} user account.
+El siguiente ejemplo muestra cómo MFA no está configurado para la cuenta de usuario {==XREFUSERACCOUNT==}.
 {==SCREENSHOT==}
-#### Impact: High
-An attacker obtaining a user's password, for example through password guessing or social engineering attacks, would gain continuing access to {these portals||this portal} as the victim. In case an administrator account is compromised, this could allow the attacker to take full control of the {==XREFPORTAL==} environment, which can have reputational implications for {==CLIENTNAME==}, and affect the confidentiality and integrity of the environment.
-#### Likelihood: Medium
-An attacker would need to guess a weak password, exploit a re-used password disclosed elsewhere, compromise the environment where the passwords are stored such as an administrator's laptop or perform a social engineering attack in order to steal valid credentials.
-#### Recommendation
-Enforce MFA for all user accounts. If it is not possible to enforce MFA for all users, it should, at a minimum, be required for administrative accounts. Ensure that MFA is enabled for access methods utilising passwords or access keys.
+#### Impacto: Alto
+Un atacante que obtenga la contraseña de un usuario, por ejemplo mediante ataques de adivinación de contraseñas o ingeniería social, obtendría acceso continuo a {estos portales||este portal} como la víctima. En caso de que se comprometa una cuenta de administrador, esto podría permitir al atacante tomar el control total del entorno {==XREFPORTAL==}, lo que puede tener implicaciones reputacionales para {==CLIENTNAME==} y afectar la confidencialidad e integridad del entorno.
+#### Probabilidad: Medio
+Un atacante necesitaría adivinar una contraseña débil, explotar una contraseña reutilizada expuesta en otro lugar, comprometer el entorno donde se almacenan las contraseñas, como el portátil de un administrador, o realizar un ataque de ingeniería social para robar credenciales válidas.
+#### Recomendación
+Se recomienda aplicar MFA para todas las cuentas de usuario. Si no es posible aplicar MFA para todos los usuarios, al menos debería ser obligatorio para las cuentas administrativas. Asegurarse de que MFA esté habilitado para los métodos de acceso que utilicen contraseñas o claves de acceso.
 
-If MFA is not possible for business reasons, consider other controls such as conditional access policies - for example preventing login for normal users out of pre-defined hours or not from specific trusted source network ranges.
+Si MFA no es posible por razones de negocio, considerar otros controles como políticas de acceso condicional; por ejemplo, impedir el inicio de sesión de usuarios normales fuera de horarios predefinidos o desde rangos de red de origen de confianza específicos.

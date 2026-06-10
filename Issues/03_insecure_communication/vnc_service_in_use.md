@@ -2,13 +2,13 @@
 category: "{==APP-DAT/NET==}"
 cvss: "6.5"
 ---
-### VNC Service in Use
-The affected system{s||} {are||is} running the VNC service on the indicated port.
+### Servicio VNC en Uso
+El sistema afectado{s||} {están||está} ejecutando el servicio VNC en el puerto indicado.
 
-VNC is an insecure protocol in the sense that it is not encrypted by default. Anyone intercepting the data that passes between the VNC client and the VNC server will be able to read the clear text communication, including entered credentials, as well as eavesdropping on, or interacting with, the currently logged on session.
-#### Impact: Medium
-If someone was able to intercept the data passing clear text over the network sensitive data such as credentials could be compromised, allowing unauthorised access to the affected system.
-#### Likelihood: Low
-To intercept the clear text passwords off the network an attacker on another host would need to use an attack such as an ARP poisoning attack.
-#### Recommendation
-Consider replacing the current VNC implementation with one which supports encryption, or use an alternative remote administration mechanism such as Microsoft Remote Desktop Protocol.
+VNC es un protocolo inseguro en el sentido de que no está cifrado por defecto. Cualquier persona que intercepte los datos que pasan entre el cliente VNC y el servidor VNC podrá leer la comunicación en texto claro, incluyendo las credenciales ingresadas, además de poder espiar o interactuar con la sesión del usuario actualmente conectado.
+#### Impacto: Medio
+Si alguien pudiera interceptar los datos que pasan en texto claro por la red, datos sensibles como credenciales podrían verse comprometidos, permitiendo el acceso no autorizado al sistema afectado.
+#### Probabilidad: Bajo
+Para interceptar las contraseñas en texto claro de la red, un atacante en otro host necesitaría utilizar un ataque como el de envenenamiento ARP.
+#### Recomendación
+Se recomienda considerar reemplazar la implementación VNC actual con una que soporte cifrado, o utilizar un mecanismo alternativo de administración remota como el Protocolo de Escritorio Remoto (RDP) de Microsoft.

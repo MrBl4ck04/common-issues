@@ -2,22 +2,22 @@
 category: "APP-ACC"
 cvss: "7.5"
 ---
-### Insufficient Static File Access Control
-The website stores a number of static files in the "{==assets==}" directory on the web server. These files include uploaded content, such as:
+### Control de Acceso Insuficiente en Archivos Estáticos
+El sitio web almacena una serie de archivos estáticos en el directorio "{==assets==}" del servidor web. Estos archivos incluyen contenido cargado, como:
 
 {==BULLETS==}
 
-No access control is enforced on the "{==assets==}" directory or its subdirectories and as such all files are available to anyone with network level access to the website, assuming they know a valid URL. {==OPTION==} The majority of files were seen to use GUIDs in the filenames, {==OR==} The files were seen to have predictable file names, as shown in the example below:
+No se aplica ningún control de acceso en el directorio "{==assets==}" ni en sus subdirectorios, por lo que todos los archivos están disponibles para cualquier persona con acceso a nivel de red al sitio web, siempre que conozca una URL válida. {==OPTION==} Se observó que la mayoría de los archivos utilizan GUIDs en los nombres de archivo, {==OR==} Se observó que los archivos tienen nombres de archivo predecibles, como se muestra en el siguiente ejemplo:
 
 {==URL==}
 {==SCREENSHOT==}
 
-{==OPTION==} During testing, none of the available content was deemed overly sensitive, although discussions with development staff indicated that this would be unlikely to be the case in production.
-#### Impact: High
-An attacker could gain access to potentially sensitive information stored within static files in the "{==assets==}" directory.
-#### Likelihood: Low
-This issue is readily exploitable with a standard web browser, however an attacker would need to know valid URLs in order to access specific files. {==OPTION==} As the web servers allows directory listing (see section {==XREFDirectoryListing==}, discovering the file names would be trivial. {==OPTION==} The use of GUIDs in filenames makes guessing a valid filename extremely unlikely.
-#### Recommendation
-Store static files outside of the web root and enforce access control using a file download handler. Where possible, a file download handler should be implemented using well-tested framework functionality, as there are a number of common vulnerabilities associated with custom file download handlers. The following OWASP guidance contains further information about potential vulnerabilities in file download handlers:
+{==OPTION==} Durante las pruebas, ninguno de los contenidos disponibles fue considerado excesivamente sensible, aunque las conversaciones con el personal de desarrollo indicaron que esto probablemente no sería el caso en producción.
+#### Impacto: Alto
+Un atacante podría obtener acceso a información potencialmente sensible almacenada en archivos estáticos dentro del directorio "{==assets==}". Esto podría resultar en la exposición de datos confidenciales.
+#### Probabilidad: Bajo
+Este problema es fácilmente explotable con un navegador web estándar; sin embargo, un atacante necesitaría conocer las URLs válidas para acceder a archivos específicos. {==OPTION==} Dado que el servidor web permite el listado de directorios (véase la sección {==XREFDirectoryListing==}), descubrir los nombres de archivos sería trivial. {==OPTION==} El uso de GUIDs en los nombres de archivo hace que adivinar un nombre de archivo válido sea extremadamente improbable.
+#### Recomendación
+Se recomienda almacenar los archivos estáticos fuera del directorio raíz del servidor web y aplicar controles de acceso mediante un manejador de descarga de archivos. Donde sea posible, se debe implementar el manejador de descarga de archivos utilizando funcionalidades bien probadas del framework, ya que existen varias vulnerabilidades comunes asociadas con los manejadores de descarga de archivos personalizados. La siguiente guía de OWASP contiene más información sobre las posibles vulnerabilidades en los manejadores de descarga de archivos:
 
 [https://www.owasp.org/index.php/Unrestricted_File_Upload]()

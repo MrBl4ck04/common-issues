@@ -9,11 +9,11 @@ generation:
       a.localeCompare(b)
     );
 ---
-### FTP Service Anonymous Access
-The File Transfer Protocol (FTP) service{s||} available on the affected system{s||} allow{s||} anonymous access:
-#### Impact: Low
+### Servicio FTP con Acceso Anónimo
+El{||s} servicio{||s} de Protocolo de Transferencia de Archivos (FTP) disponible{||s} en los sistemas afectados permite{||n} el acceso anónimo:
+#### Impacto: Bajo
 {==Write access is disabled, and there are no files to download.==}
-#### Likelihood: Medium
-Anonymous FTP servers can be easily discovered using automated scanning tools, and are a common target for attackers.
-#### Recommendation
-Restrict access to authenticated users. Additionally, consider replacing FTP with a more secure protocol, such as SFTP or FTPS (see section {==XREFFtpInUse==}).
+#### Probabilidad: Medio
+Los servidores FTP anónimos pueden ser descubiertos fácilmente mediante herramientas de escaneo automatizado y son un objetivo común para los atacantes.
+#### Recomendación
+Se recomienda restringir el acceso a usuarios autenticados. Adicionalmente, considerar reemplazar FTP con un protocolo más seguro, como SFTP o FTPS (véase la sección {==XREFFtpInUse==}).

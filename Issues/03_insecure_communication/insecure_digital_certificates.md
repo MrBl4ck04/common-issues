@@ -64,24 +64,24 @@ generation:
       ].join("\n"),
     ].join("\n");
 ---
-### Insecure Digital Certificates
-The SSL certificate{s provided by the services below are|| provided by the service below is} insecure. The following table shows the associated vulnerabilities.
+### Certificados Digitales Inseguros
+El certificado{s SSL proporcionados por los servicios indicados a continuación son||s SSL proporcionado por el servicio indicado a continuación es} inseguro{s||}. La siguiente tabla muestra las vulnerabilidades asociadas.
 
 {==PLACEHOLDER==}
 
 | Service | Weak Private Key | Weak Hashing Algorithm | Not Signed by Trusted CA | Certificate Expired |
 | 1.2.3.4:995 | | | | |
 | https://example.org | | | | |
-#### Impact: Medium
-{==IF_EITHER_WEAK==} An attacker may be able to derive the private key used to produce {these certificates||this certificate} in order to spoof the service{s||}.
-{==IF_SIGNED_OR_EXPIRED==} Users will encounter certificate warnings when accessing {these services||this service}. Prolonged exposure to certificate warnings may encourage users to disregard legitimate warnings, for example if an attacker was performing a man in the middle attack with a spoofed certificate.
-#### Likelihood: Low
-{==IF_EITHER_WEAK==} Deriving the private key would require significant computational resources. A determined attacker may be able to construct an apparently valid SSL certificate, however they would still need to perform a man-in-the-middle attack in order to utilise it.
-{==IF_SIGNED_OR_EXPIRED==} An attacker would have to perform a man in the middle attack with a spoofed certificate to exploit certificate trust issues.
-#### Recommendation
-{==IF_EITHER_WEAK==} Ensure that SSL certificates are securely generated using a key that is at least 2048 bits in length and is generated using a secure hashing algorithm such as SHA256.
-{==IF_SIGNED_OR_EXPIRED==} Ensure that all services use digital certificates that are valid and are signed by a trusted certificate authority.
+#### Impacto: Medio
+{==IF_EITHER_WEAK==} Un atacante podría derivar la clave privada utilizada para producir {estos certificados||este certificado} con el fin de suplantar el servicio{||s}.
+{==IF_SIGNED_OR_EXPIRED==} Los usuarios encontrarán advertencias de certificado al acceder a {estos servicios||este servicio}. La exposición prolongada a advertencias de certificado puede llevar a los usuarios a ignorar advertencias legítimas, por ejemplo si un atacante estuviera realizando un ataque de man-in-the-middle con un certificado falsificado.
+#### Probabilidad: Bajo
+{==IF_EITHER_WEAK==} Derivar la clave privada requeriría recursos computacionales significativos. Un atacante determinado podría construir un certificado SSL aparentemente válido; sin embargo, aún necesitaría realizar un ataque de man-in-the-middle para utilizarlo.
+{==IF_SIGNED_OR_EXPIRED==} Un atacante tendría que realizar un ataque de man-in-the-middle con un certificado falsificado para explotar los problemas de confianza del certificado.
+#### Recomendación
+{==IF_EITHER_WEAK==} Se recomienda asegurarse de que los certificados SSL sean generados de forma segura utilizando una clave de al menos 2048 bits de longitud y un algoritmo de hash seguro como SHA256.
+{==IF_SIGNED_OR_EXPIRED==} Se recomienda asegurarse de que todos los servicios utilicen certificados digitales válidos y firmados por una autoridad certificadora de confianza.
 
-Replace the affected certificate{s with ones that meet|| with one that meets} industry best practices, as outlined in the following article:
+Se recomienda reemplazar el certificado afectado{s con certificados que cumplan|| con uno que cumpla} con las mejores prácticas de la industria, como se describe en el siguiente artículo:
 
 [https://github.com/ssllabs/research/wiki/SSL-and-TLS-Deployment-Best-Practices]()

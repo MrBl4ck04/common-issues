@@ -3,16 +3,16 @@ category: "BUS"
 cvss: "5.8"
 report_on_external_network_test: true
 ---
-### Send To Friend Spam Abuse
-The send to a friend page allows a website visitor to send an email to an arbitrary email address. This type of function is commonly found to be vulnerable to abuse by spammers. In this case, the fields {==FIELDS allow any text and carriage returns/HTML==} to be inserted that allows the email message to be altered to suit the spammer. An example of a request and resulting email are shown below:
+### Abuso de Spam en Función "Enviar a un Amigo"
+La página "enviar a un amigo" permite a un visitante del sitio web enviar un correo electrónico a cualquier dirección de correo arbitraria. Este tipo de funcionalidad suele ser vulnerable al abuso por parte de spammers. En este caso, los campos {==FIELDS permiten cualquier texto y retornos de carro/HTML==} que posibilitan modificar el mensaje del correo para adaptarlo a los fines del spammer. A continuación se muestra un ejemplo de la solicitud y el correo resultante:
 
 {==FORM POST==}
 {==EMAIL==}
-#### Impact: Medium
-This would impact the reputation of {==COMPANY==}. The mail server may be denylisted by organisations that use services such as the Spamhaus block list. This would prevent emails being successfully delivered that use this mail server, which could be many other websites.
-#### Likelihood: High
-Spammers continually look for forms that send automated emails to see if they can be abused. This attack is relatively straightforward to implement.
-#### Recommendation
-Restrict the length of the name field and only allow certain characters, such as alphanumeric characters. Add a CAPTCHA to the send to friend form, one possible solution is Google's reCAPTCHA software, available at the following URL:
+#### Impacto: Medio
+Esto podría afectar la reputación de {==COMPANY==}. El servidor de correo podría ser incluido en listas de bloqueo por organizaciones que utilizan servicios como Spamhaus. Esto impediría la entrega exitosa de correos enviados desde dicho servidor, lo que podría afectar a muchos otros sitios web.
+#### Probabilidad: Alto
+Los spammers buscan continuamente formularios que envíen correos automáticos para verificar si pueden ser abusados. Este ataque es relativamente sencillo de implementar.
+#### Recomendación
+Se recomienda restringir la longitud del campo de nombre y permitir únicamente ciertos caracteres, como caracteres alfanuméricos. Se debe añadir un CAPTCHA al formulario de envío a un amigo; una solución posible es el software reCAPTCHA de Google, disponible en la siguiente URL:
 
 [https://www.google.com/recaptcha/intro/index.html]()

@@ -3,17 +3,17 @@ category: "APP-CNF"
 cvss: "5.3"
 report_on_external_network_test: true
 ---
-### SVN/Git/Mercurial Version Control Files
-{==SVN==} version control system files disclose system information such as usernames, file names and directories. As well as the files found below, there may be files in other folders. {==Each of the directories listed also have SVN files in all subdirectories.==}
+### Archivos de Control de Versiones SVN/Git/Mercurial
+Los archivos del sistema de control de versiones {==SVN==} revelan información del sistema como nombres de usuario, nombres de archivos y directorios. Además de los archivos encontrados a continuación, pueden existir archivos en otras carpetas. {==Cada uno de los directorios listados también tiene archivos SVN en todos sus subdirectorios.==}
 
 {==LIST==}
 
 ```
 {==EXAMPLE==}
 ```
-#### Impact: Low
-Information is exposed that is useful to an attacker. Files and folders can be browsed using the {==SVN==} files to look for configuration files or pages that may not have sufficient access control.
-#### Likelihood: Medium
-These files are straightforward to find manually or using a web site scanning tool.
-#### Recommendation
-Remove the {==SVN==} files from the production website.
+#### Impacto: Bajo
+Se expone información útil para un atacante. Los archivos y carpetas pueden explorarse utilizando los archivos {==SVN==} para buscar archivos de configuración o páginas que puedan no tener un control de acceso suficiente.
+#### Probabilidad: Medio
+Estos archivos son fáciles de encontrar manualmente o utilizando una herramienta de escaneo de sitios web.
+#### Recomendación
+Eliminar los archivos {==SVN==} del sitio web de producción.

@@ -3,27 +3,27 @@ category: "PRC"
 cvss: "N/A"
 report_on_external_network_test: false
 ---
-### Application Vulnerable to DLL Hijacking
-Inspection of the {==APPLICATION NAME==} application determined that while a number of dynamic-link library (DLL) files are loaded during the application launch, some of these files appear to be missing, and can be listed by applying the following Process Monitor filters:
+### Aplicación Vulnerable a DLL Hijacking
+La inspección de la aplicación {==APPLICATION NAME==} determinó que, si bien varios archivos de biblioteca de vínculos dinámicos (DLL) se cargan durante el inicio de la aplicación, algunos de estos archivos parecen estar ausentes y pueden listarse aplicando los siguientes filtros en Process Monitor:
 
-1. Process name equals {==application.exe==}
-2. Path ends with .dll
-3. Result contains NOT FOUND
+1. El nombre del proceso es igual a {==application.exe==}
+2. La ruta termina en .dll
+3. El resultado contiene NOT FOUND
 
-Once the filters are applied, Process Monitor shows that a number of files cannot be found, as shown below. A full list of files can be found in {==Appendix D==}.
+Una vez aplicados los filtros, Process Monitor muestra que no se pueden encontrar varios archivos, como se muestra a continuación. Una lista completa de archivos puede encontrarse en {==Appendix D==}.
 {==SCREENSHOT==}
 
-When an application is unable to find a DLL, or one is loaded without specifying a fully qualified path name, Windows attempts to locate the DLL by searching a well-defined set of directories in a particular order. If an attacker gains control of one of the directories on the DLL search path, they can place a copy of the DLL in that directory, designed to perform malicious actions or attempt privilege elevation if the application is running with administrator privileges.
+Cuando una aplicación no puede encontrar un DLL, o uno se carga sin especificar una ruta de nombre completa, Windows intenta localizar el DLL buscando en un conjunto bien definido de directorios en un orden específico. Si un atacante obtiene control de uno de los directorios en la ruta de búsqueda de DLL, puede colocar una copia del DLL en ese directorio diseñada para realizar acciones maliciosas o intentar una escalada de privilegios si la aplicación se ejecuta con privilegios de administrador.
 
-{==OPTION==} Note that while Windows enforces "safe DLL search mode" by default, it was possible to disable it during testing, as discussed in section {==XREF DLL Safe Search Mode can be Disabled==}. This is shown in the proof of concept below:
+{==OPTION==} Tenga en cuenta que, aunque Windows aplica el "modo de búsqueda segura de DLL" por defecto, fue posible deshabilitarlo durante las pruebas, como se discute en la sección {==XREF DLL Safe Search Mode can be Disabled==}. Esto se muestra en la prueba de concepto a continuación:
 
 {==POC==}
-#### Impact: High
-An attacker could exploit the missing files to launch a malicious DLL under the context of the application, and perform a number of arbitrary actions or commands in order to achieve a persistent presence on the system, for example. {==Note that as the application was seen to be running with administrative privileges (see section XREF_Admin_privs), it is possible to escalate the privileges of the user, as showing in the proof of concept above==}
-#### Likelihood: Low
-An attacker would need to have knowledge of the application, as well as local access to the system on which the application is run. To successfully exploit this, an attacker would require write permissions to a directory from which the missing DLLs might try to be loaded by the system.
-#### Recommendation
-{==.NET==}Ensure that fully qualified paths to DLL files are specified where possible when using the LoadLibrary, LoadLibraryEx, CreateProcess, or ShellExecute functions, and that "safe DLL search mode" is enabled and enforced.
+#### Impacto: Alto
+Un atacante podría aprovechar los archivos faltantes para lanzar un DLL malicioso bajo el contexto de la aplicación y realizar diversas acciones o comandos arbitrarios para lograr, por ejemplo, una presencia persistente en el sistema. {==Note that as the application was seen to be running with administrative privileges (see section XREF_Admin_privs), it is possible to escalate the privileges of the user, as showing in the proof of concept above==}
+#### Probabilidad: Bajo
+Un atacante necesitaría tener conocimiento de la aplicación, así como acceso local al sistema en el que se ejecuta. Para explotar esto con éxito, un atacante requeriría permisos de escritura en un directorio desde el cual el sistema pueda intentar cargar los DLLs faltantes.
+#### Recomendación
+{==.NET==}Se recomienda asegurarse de que se especifiquen rutas completas a los archivos DLL donde sea posible al usar las funciones LoadLibrary, LoadLibraryEx, CreateProcess o ShellExecute, y que el "modo de búsqueda segura de DLL" esté habilitado y aplicado.
 
-Further information about additional DLL protections can be found at the following URL:
+Más información sobre las protecciones adicionales de DLL puede encontrarse en la siguiente URL:
 [https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-security]()

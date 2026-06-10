@@ -2,25 +2,25 @@
 category: "APP-INJ"
 cvss: "6.1"
 ---
-### Emails HTML/URL Injection
-The website at {==URL==} sends automated emails to users {==whenever they carry out actions, such as resetting their password==}. By including specially crafted content in the vulnerable fields, it is possible to inject custom {==OPTION HTML/text==} in the website's automatically generated emails. {==IF URL injection only: ==} Although user input is restricted, weaknesses in data validation (see section {==XREF==}) allow a user to {==provide a domain name as part of the input, which will be converted into a hyperlink by most modern email clients==}.
+### Inyección HTML/URL en Correos Electrónicos
+El sitio web en {==URL==} envía correos electrónicos automatizados a los usuarios {==siempre que realizan acciones, como restablecer su contraseña==}. Al incluir contenido especialmente diseñado en los campos vulnerables, es posible inyectar {==OPTION HTML/text==} personalizado en los correos electrónicos generados automáticamente por el sitio web. {==IF URL injection only: ==} Aunque la entrada del usuario está restringida, las debilidades en la validación de datos (véase la sección {==XREF==}) permiten a un usuario {==proporcionar un nombre de dominio como parte de la entrada, que la mayoría de los clientes de correo electrónico modernos convertirán en un hipervínculo==}.
 
 {==As shown in the proof of concept example below, an attacker can inject FIXME==}
 
-The victim would then receive the following email:
+La víctima recibirá entonces el siguiente correo electrónico:
 
 {==XREF SCREENSHOT==}
 
-As a result, an attacker could carry out social engineering attacks against {==CLIENTNAME==} staff or website visitors.
+Como resultado, un atacante podría llevar a cabo ataques de ingeniería social contra el personal de {==CLIENTNAME==} o los visitantes del sitio web.
 
-{==OPTION==} Please note that as there is no CAPTCHA mechanism on the web form (see section {==XREF==}), an attacker can use automated scripts which will target a large number of email addresses.
-#### Impact: High
-An attacker could target {==CLIENTNAME==} staff and website users by including phishing content in emails in an attempt to compromise their credentials or other sensitive information. An attacker could also exploit this issue to include abusive or spam content in automated emails. As the emails are sent from {==CLIENTNAME's==} mail server, this could result in reputational damage, or in {==CLIENTNAME's==} servers being denylisted.
-#### Likelihood: Medium
-This issue would be quickly identified by an attacker, however in order to target website users an attacker would require knowledge of user email addresses {==(see section XREFUSERENUM)==} and this would also require an element of social engineering for a successful phishing attack. {==IF HTML injection==} Due to the fact that an attacker can fully control the HTML layout of the generated email, the likelihood of such an attack succeeding would be higher. {==IF URL Injection only==} Exploiting this issue would be difficult, as injecting {==arbitrary URLs and text==} will break the logical flow of the email and the email may look suspicious to the victim.
-#### Recommendation
-Encode all fields when displaying them in any manner, including email and web pages. Review user input validation for data entered into automated emails, in order to ensure that entered values are realistic, within required constraints, and only allow acceptable characters.
+{==OPTION==} Tenga en cuenta que, dado que no existe un mecanismo CAPTCHA en el formulario web (véase la sección {==XREF==}), un atacante puede utilizar scripts automatizados que atacarán un gran número de direcciones de correo electrónico.
+#### Impacto: Alto
+Un atacante podría dirigirse al personal de {==CLIENTNAME==} y a los usuarios del sitio web incluyendo contenido de phishing en los correos electrónicos en un intento de comprometer sus credenciales u otra información sensible. Un atacante también podría explotar este problema para incluir contenido abusivo o spam en correos electrónicos automatizados. Dado que los correos electrónicos se envían desde el servidor de correo de {==CLIENTNAME's==}, esto podría resultar en daño a la reputación o en que los servidores de {==CLIENTNAME's==} sean incluidos en listas negras.
+#### Probabilidad: Medio
+Este problema sería rápidamente identificado por un atacante; sin embargo, para dirigirse a los usuarios del sitio web, un atacante necesitaría conocer las direcciones de correo electrónico de los usuarios {==(véase la sección XREFUSERENUM)==} y esto también requeriría un elemento de ingeniería social para un ataque de phishing exitoso. {==IF HTML injection==} Debido a que un atacante puede controlar completamente el diseño HTML del correo electrónico generado, la probabilidad de que dicho ataque tenga éxito sería mayor. {==IF URL Injection only==} Explotar este problema sería difícil, ya que inyectar {==URLs y texto arbitrarios==} interrumpirá el flujo lógico del correo electrónico y el correo electrónico puede parecer sospechoso a la víctima.
+#### Recomendación
+Se recomienda codificar todos los campos al mostrarlos de cualquier manera, incluyendo correos electrónicos y páginas web. Revisar la validación de entrada del usuario para los datos ingresados en los correos electrónicos automatizados, con el fin de asegurar que los valores ingresados sean realistas, estén dentro de los límites requeridos y solo permitan caracteres aceptables.
 
-Please note that modern email clients convert domain names and IP addresses into hyperlinks, therefore it is important that validation is in place, and ensure that it is consistent and blocks potentially dangerous inputs, such as domain names.
+Tenga en cuenta que los clientes de correo electrónico modernos convierten los nombres de dominio y las direcciones IP en hipervínculos, por lo que es importante que la validación esté implementada y sea consistente, bloqueando entradas potencialmente peligrosas, como nombres de dominio.
 
-{==OPTION==} Additionally, consider using an effective CAPTCHA mechanism (see section {==XREF==}).
+{==OPTION==} Adicionalmente, considerar el uso de un mecanismo CAPTCHA eficaz (véase la sección {==XREF==}).

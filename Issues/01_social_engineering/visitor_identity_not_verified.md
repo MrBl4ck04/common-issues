@@ -2,11 +2,11 @@
 category: "PRC"
 cvss: "3.5"
 ---
-### Visitor Identity not Verified
-The Dionach consultant was accepted into the {==OFFICE==} building as an unannounced visitor and {==OFFICE==} building security provided a building pass to give access to the {==CLIENT==} offices. Suitable checks were not made to verify the consultant's identity and backstory before they were granted access to {==CLIENT==}'s offices.
-#### Impact: Medium
-An attacker gaining access to the offices without verification may be able to perform a number of actions such as stealing sensitive information, accessing restricted areas within the office and using computer systems.
-#### Likelihood: Medium
-It is possible for an attacker to obtain a {==OFFICE==} building pass without a pre-arranged appointment by simply conjuring a fictitious scenario. However an attacker would need to be motivated to target {==CLIENT==} in this manner.
-#### Recommendation
-Ensure that {==CLIENT==} staff always challenge visitors about their reasons of being in attendance, especially on occasions where nothing is known about the visitor and their purported visit purpose.
+### Identidad de Visitantes No Verificada
+El consultor de Dionach fue admitido en el edificio de {==OFFICE==} como visitante no anunciado y el personal de seguridad del edificio le proporcionó una credencial de acceso a las oficinas de {==CLIENT==}. No se realizaron las verificaciones adecuadas para confirmar la identidad y la historia del consultor antes de concederle acceso a las oficinas de {==CLIENT==}.
+#### Impacto: Medio
+Un atacante que acceda a las oficinas sin verificación podría llevar a cabo diversas acciones, como robar información sensible, acceder a áreas restringidas dentro de la oficina y utilizar sistemas informáticos.
+#### Probabilidad: Medio
+Es posible que un atacante obtenga una credencial de acceso al edificio de {==OFFICE==} sin una cita previa, simplemente inventando un escenario ficticio. Sin embargo, el atacante necesitaría estar motivado para atacar a {==CLIENT==} de esta manera.
+#### Recomendación
+Se recomienda que el personal de {==CLIENT==} siempre cuestione a los visitantes sobre los motivos de su presencia, especialmente en ocasiones en las que no se tenga conocimiento previo del visitante ni del propósito declarado de su visita.

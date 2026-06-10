@@ -2,13 +2,13 @@
 category: "MOB-ATH"
 cvss: "3.2"
 ---
-### Insufficient Session Management on Application Pause or Stop
-The mobile application{s do|| does} not log the user out when the application is paused{==, for example when switching between applications, returning to the home screen, or when the user manually terminates the application or restarts the device==}.
-#### Impact: Medium
-An attacker with access to a user's device could gain access to the application and the user's account.
-#### Likelihood: Low
-An attacker would first need physical access to a user's device and the user would need to have recently logged in to the application. Additionally, users may have other device restrictions enabled, such as a passcode or other authentication mechanism.
-#### Recommendation
-Consider prompting the user to re-authenticate to their account when the application is resumed.
+### Gestión de Sesión Insuficiente al Pausar o Detener la Aplicación
+La{||s} aplicación{||es} móvil{||es} no cierra{||n} la sesión del usuario cuando la aplicación es pausada{==, por ejemplo, al cambiar entre aplicaciones, regresar a la pantalla de inicio, o cuando el usuario termina manualmente la aplicación o reinicia el dispositivo==}.
+#### Impacto: Medio
+Un atacante con acceso al dispositivo de un usuario podría obtener acceso a la aplicación y a la cuenta del usuario.
+#### Probabilidad: Bajo
+Un atacante primero necesitaría acceso físico al dispositivo de un usuario y el usuario debería haber iniciado sesión en la aplicación recientemente. Además, los usuarios pueden tener otras restricciones del dispositivo habilitadas, como un código de acceso u otro mecanismo de autenticación.
+#### Recomendación
+Se recomienda solicitar al usuario que se vuelva a autenticar en su cuenta cuando la aplicación se reanude.
 
-{==OPTION==}Alternatively, consider providing users the option to refresh their access tokens using {==fingerprint/Touch ID==} authentication, or a PIN.
+{==OPTION==} Alternativamente, se recomienda proporcionar a los usuarios la opción de actualizar sus tokens de acceso mediante autenticación con {==huella dactilar/Touch ID==}, o un PIN.

@@ -2,20 +2,20 @@
 category: "CRY"
 cvss: "3.5"
 ---
-### Syslog Logging Configured With No Encryption
-The firewall{s below are|| HOSTNAME is} not configured to encrypt syslog traffic sent to remote systems.
-#### Impact: Medium
-An attacker could obtain potentially sensitive log information relating to the network and firewalls.
-#### Likelihood: Low
-An attacker would need to gain access to the internal network in order to intercept the syslog communication.
-#### Recommendation
-Consider encrypting syslog traffic. This can be achieved using the following command:
+### Registro Syslog Configurado Sin Cifrado
+El firewall{s a continuación no están|| HOSTNAME no está} configurado para cifrar el tráfico syslog enviado a sistemas remotos.
+#### Impacto: Medio
+Un atacante podría obtener información de registro potencialmente sensible relacionada con la red y los firewalls. Esto podría resultar en la exposición de datos relevantes para futuros ataques dirigidos.
+#### Probabilidad: Bajo
+Un atacante necesitaría obtener acceso a la red interna para interceptar la comunicación syslog.
+#### Recomendación
+Se recomienda cifrar el tráfico syslog. Esto puede lograrse mediante el siguiente comando:
 
 ```
 logging host <interface> <ip-address> tcp/<port> secure
 ```
 
-Note that the receiving host must also support secure connections and that by default ASAs will stop all traffic if the TCP syslog destination is unavailable . If undesired, this behaviour can be disabled with the following command:
+Tenga en cuenta que el host receptor también debe admitir conexiones seguras y que, por defecto, los ASA detendrán todo el tráfico si el destino syslog TCP no está disponible. Si no se desea este comportamiento, puede deshabilitarse con el siguiente comando:
 
 ```
 logging permit-hostdown

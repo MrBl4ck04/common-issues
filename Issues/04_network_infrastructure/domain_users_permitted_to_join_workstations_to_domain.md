@@ -2,17 +2,17 @@
 category: "CNF"
 cvss: "4.6"
 ---
-### Domain Users Permitted to Join Workstations to Domain
-During testing, it was possible to join the workstation {==NAME==} to the {==DOMAIN==} domain with the low privileged test user {==ACCOUNT==}, as shown below:
+### Usuarios de Dominio con Permiso para Unir Equipos al Dominio
+Durante las pruebas, fue posible unir la estación de trabajo {==NAME==} al dominio {==DOMAIN==} utilizando el usuario de prueba con bajos privilegios {==ACCOUNT==}, como se muestra a continuación:
 
 {==SCREENSHOT==}
 
-As a result, an attacker with access to a low privileged domain account can connect their computer to the {==DOMAI==} network and join it to the domain.
-#### Impact: Medium
-Any user can connect a system to the {==CLIENTNAME==} network and join the {==DOMAIN==} domain. This could be exploited to connect a system, such a personal laptop, to the domain. An attacker would have local admin rights on such a system, and this could be used to aid in further attacks against network resources.
-#### Likelihood: Medium
-This is the default Active Directory behaviour; however, an attacker would need a domain account in order to exploit this issue.
-#### Recommendation
-Review the users and groups allowed to join systems to the domain in order to ensure that such privileges are appropriate. The following TechNet article provides further guidance on restricting this policy:
+Como resultado, un atacante con acceso a una cuenta de dominio con bajos privilegios puede conectar su equipo a la red {==DOMAI==} y unirlo al dominio.
+#### Impacto: Medio
+Cualquier usuario puede conectar un sistema a la red de {==CLIENTNAME==} y unirlo al dominio {==DOMAIN==}. Esto podría ser explotado para conectar un sistema, como un equipo personal, al dominio. Un atacante tendría derechos de administrador local en dicho sistema, lo que podría ser utilizado para facilitar ataques adicionales contra los recursos de la red.
+#### Probabilidad: Medio
+Este es el comportamiento predeterminado de Active Directory; sin embargo, un atacante necesitaría una cuenta de dominio para explotar este problema.
+#### Recomendación
+Se recomienda revisar los usuarios y grupos con permiso para unir sistemas al dominio, a fin de garantizar que dichos privilegios sean apropiados. El siguiente artículo de TechNet proporciona orientación adicional para restringir esta política:
 
 [https://learn.microsoft.com/en-us/archive/technet-wiki/5446.active-directory-how-to-prevent-authenticated-users-from-joining-workstations-to-a-domain]()

@@ -2,13 +2,13 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Insufficient Administrative Interfaces Access Restrictions
-The firewall device{==s==} below have their administrative management interface{==s==}, which {==is|are==} available over HTTPS and SSH, accessible from a large number of internal network ranges{==OPTION Amend if they are also exposed externally==}. This could allow an attacker on the internal network to target the firewall's administrative interface{==s==}:
+### Restricciones de Acceso Insuficientes en las Interfaces Administrativas
+Los dispositivos de firewall {==s==} a continuación tienen sus interfaces{==s==} de gestión administrativa, disponibles a través de HTTPS y SSH, accesibles desde un gran número de rangos de red internos{==OPTION Amend if they are also exposed externally==}. Esto podría permitir a un atacante en la red interna apuntar hacia las interfaces{==s==} administrativas del firewall:
 
 {==List services, internal IP ranges and interfaces per device==}
-#### Impact: Medium
-An attacker who manages to obtain valid credentials, for example through social engineering or a brute-force attack, could take administrative control of {==these devices|this device==}.
-#### Likelihood: Low
-The service{==s==} would be quickly identified, however, an attacker would need to be on the internal network and require valid credentials to be able to proceed further.
-#### Recommendation
-Consider applying stricter access control to allow only select authorised IP addresses or IP ranges to access {==this service|these services==}. Furthermore, ensure that all administrative access is secured with a complex password compliant with the organisation's security policy.
+#### Impacto: Medio
+Un atacante que logre obtener credenciales válidas, por ejemplo mediante ingeniería social o un ataque de fuerza bruta, podría tomar el control administrativo de {==these devices|this device==}.
+#### Probabilidad: Bajo
+El servicio{==s==} sería identificado rápidamente; sin embargo, un atacante necesitaría estar en la red interna y contar con credenciales válidas para poder continuar.
+#### Recomendación
+Se recomienda aplicar controles de acceso más estrictos para permitir únicamente a direcciones IP o rangos de IP autorizados el acceso a {==this service|these services==}. Además, asegúrese de que todo el acceso administrativo esté protegido con una contraseña compleja que cumpla con la política de seguridad de la organización.

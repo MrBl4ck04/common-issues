@@ -2,18 +2,18 @@
 category: "APP-ATH"
 cvss: "5.8"
 ---
-### Cookies Scoped to Parent Domain
-The cookies listed below are scoped to the parent domain "{==PARENT==}", rather than to the domain of the site that creates them "{==DOMAIN==}".
+### Cookies con Ámbito en el Dominio Padre
+Las cookies listadas a continuación tienen ámbito en el dominio padre "{==PARENT==}", en lugar del dominio del sitio que las crea "{==DOMAIN==}".
 
 ```
 {==COOKIES==}
 ```
-This means that the cookies would be accessible from not only the parent domain, but also any other subdomains of the parent. {==OPTION==} This includes the following subdomains:
+Esto significa que las cookies serían accesibles no solo desde el dominio padre, sino también desde cualquier otro subdominio del padre. {==OPTION==} Esto incluye los siguientes subdominios:
 
 {==LIST==}
-#### Impact: Medium
-If an attacker were able to exploit a vulnerability in the parent domain, or in any other subdomain of the parent, they would be able to {==OPTION==} steal the cookies and thus gain access to the website{==OPTION something else sensitive, adjust impact==}.
-#### Likelihood: Low
-An attacker would need to identify a vulnerability in one of the other subdomains of the parent in order to exploit this issue.
-#### Recommendation
-Ensure that cookies have the minimum scope required for them to function. Note that if cookies are created without explicitly scoping them to a domain, they will be scoped to the current domain.
+#### Impacto: Medio
+Si un atacante pudiera explotar una vulnerabilidad en el dominio padre, o en cualquier otro subdominio del padre, podría {==OPTION==} robar las cookies y así obtener acceso al sitio web{==OPTION something else sensitive, adjust impact==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría identificar una vulnerabilidad en uno de los otros subdominios del padre para explotar este problema.
+#### Recomendación
+Se recomienda asegurarse de que las cookies tengan el ámbito mínimo necesario para su funcionamiento. Tenga en cuenta que si las cookies se crean sin definir explícitamente su ámbito en un dominio, tendrán ámbito en el dominio actual.

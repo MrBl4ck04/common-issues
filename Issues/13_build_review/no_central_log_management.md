@@ -2,11 +2,11 @@
 category: "LOG"
 cvss: "N/A"
 ---
-### No Central Log Management
-There did not appear to be any central collection and storage of system logs from the server{s below:|| at HOSTNAME.}
-#### Impact: Medium
-Events will be stored locally on the systems for a limited period of time before being overwritten. Additionally, if an attacker if able to compromise a system, they could modify or erase the existing event logs, which could hamper a forensic investigation.
-#### Likelihood: Low
-Event logs are primarily used for diagnostics, and the circumstances where they are required for forensic investigations are relatively rare. Additional logging may be in place at the network level.
-#### Recommendation
-Consider implementing central log collecting and archiving, so that event logs from all systems are collected into a single location, and are kept for an appropriate period of time, such as 90 days.
+### Sin Gestión Centralizada de Registros
+No se identificó ningún sistema de recopilación y almacenamiento centralizado de registros del sistema para el servidor{s below:|| en HOSTNAME.}
+#### Impacto: Medio
+Un atacante podría modificar o borrar los registros de eventos existentes si logra comprometer un sistema. Esto podría resultar en que los eventos solo se almacenen localmente durante un período limitado antes de ser sobrescritos, dificultando o imposibilitando cualquier investigación forense posterior.
+#### Probabilidad: Bajo
+Los registros de eventos se utilizan principalmente para diagnósticos, y las situaciones en las que se requieren para investigaciones forenses son relativamente poco frecuentes. Es posible que existan registros adicionales a nivel de red.
+#### Recomendación
+Se recomienda implementar un sistema centralizado de recopilación y archivo de registros, de modo que los eventos de todos los sistemas se consoliden en una única ubicación y se conserven durante un período de tiempo adecuado, como 90 días.

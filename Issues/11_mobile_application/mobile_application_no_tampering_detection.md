@@ -2,22 +2,22 @@
 category: "MOB-TAM"
 cvss: "2"
 ---
-### Mobile Application No Tampering Detection
+### Aplicación Móvil Sin Detección de Manipulación
 {==NOTE for iOS this is way more difficult, so likelihood could be lower==}
-The mobile application{s do|| does} not check whether {their||its} application code has been modified. This means that an attacker can alter the application's behaviour during runtime, {==OPTION Android==} or modify its source code and then recompile it, signing it with a custom certificate.
+La aplicación móvil{s do|| does} no verifica si {their||its} código de aplicación ha sido modificado. Esto significa que un atacante puede alterar el comportamiento de la aplicación en tiempo de ejecución, {==OPTION Android==} o modificar su código fuente y recompilarlo, firmándolo con un certificado personalizado.
 
 {==XREF POC if something meaningful can be done, for example, are you able to patch the APK to bypass login pages.==}
-#### Impact: Medium
-An attacker tampering with the application could circumvent security protections. {==OPTION Android==}Additionally, an attacker could inject malicious code in the application{s||} targeting legitimate users.
-#### Likelihood: Low
-Modifying an application's code requires a significant level of skill and knowledge. {==OPTION==} Additionally, the application{s do|| does} not seem to rely on client side code for handling sensitive information or providing sensitive functionality.
-#### Recommendation
-Consider modifying the application{s||} to include checks that compare {their||its} signature against {==CLIENTNAME's==} developer signature. Additionally, consider amending the application to send a notification to {== CLIENTNAME's==} servers with the incorrect signature for further analysis. These checks should be carried out periodically on the runtime to detect runtime modifications of the source code. Refer to the following page from OWASP for more information:
+#### Impacto: Medio
+Un atacante que manipule la aplicación podría eludir las protecciones de seguridad implementadas. {==OPTION Android==}Adicionalmente, un atacante podría inyectar código malicioso en la aplicación{s||} afectando a usuarios legítimos.
+#### Probabilidad: Bajo
+Modificar el código de una aplicación requiere un nivel significativo de habilidad y conocimiento. {==OPTION==} Además, la aplicación{s do|| does} no parece depender de código del lado del cliente para gestionar información sensible ni proporcionar funcionalidades críticas.
+#### Recomendación
+Se recomienda modificar la aplicación{s||} para incluir verificaciones que comparen {their||its} firma con la firma del desarrollador de {==CLIENTNAME's==}. Asimismo, considere modificar la aplicación para enviar una notificación a los servidores de {== CLIENTNAME's==} con la firma incorrecta para su análisis. Estas verificaciones deben realizarse periódicamente en tiempo de ejecución para detectar modificaciones del código fuente en tiempo real. Consulte la siguiente página de OWASP para más información:
 
 [https://owasp.org/www-project-mobile-top-10/2016-risks/m8-code-tampering]()
 
-{==OPTION Android==}The following article discusses a number of protection mechanisms which can be implemented on an Android application to deter attackers from tampering with the application:
+{==OPTION Android==}El siguiente artículo describe varios mecanismos de protección que pueden implementarse en una aplicación Android para disuadir a los atacantes de manipularla:
 
 [https://www.dionach.com/blog/android-binary-protection-methods]()
 
-Please note that although anti-tampering verification measures will increase the difficulty of modifying the application, they cannot prevent a determined and skilled attacker.
+Tenga en cuenta que, aunque las medidas de verificación anti-manipulación aumentarán la dificultad para modificar la aplicación, no pueden impedir a un atacante determinado y hábil.

@@ -2,15 +2,15 @@
 category: "NET"
 cvss: "4.2"
 ---
-### Insufficient Separation Between Live and Test Environments
-Both the Live and the Test environments exist in the same account infrastructure.{==CLIENTNAME==}'s AWS environment contains data and resources for {==live, testing, UAT and training==} under the same AWS account {==AWS_ACCOUNT_NAME==}. An example is shown below:
+### Separación Insuficiente entre Entornos de Producción y Prueba
+Tanto el entorno de producción como el de prueba coexisten en la misma infraestructura de cuenta. El entorno AWS de {==CLIENTNAME==} contiene datos y recursos para {==live, testing, UAT and training==} bajo la misma cuenta de AWS {==AWS_ACCOUNT_NAME==}. A continuación se muestra un ejemplo:
 
 {==SCREENSHOT==}
-#### Impact: High
-An attacker compromising an AWS account which was configured to access or manage {==testing, UAT and training data==} such as an API access key belonging to {==testing, UAT and training==} environment would be able to access content of the live environment. Additionally, unintentional changes to the live environment could be made by a legitimate user with access to {==testing, UAT and training==} environment.
-#### Likelihood: Low
-{==Testing, training, UAT ==} data and resources are typically less hardened and secure compared to live environments. However, an attacker would need to identify and exploit a vulnerability in one of the AWS resources in order to take advantage of this issue.
-#### Recommendation
-Consider using multiple AWS accounts in order to isolate the AWS live resources and data from {==testing, UAT and training ==} environment. Please refer to the following AWS resource for further information:
+#### Impacto: Alto
+Un atacante que comprometa una cuenta de AWS configurada para acceder o administrar {==testing, UAT and training data==}, como una clave de acceso API perteneciente al entorno de {==testing, UAT and training==}, podría acceder al contenido del entorno de producción. Además, un usuario legítimo con acceso al entorno de {==testing, UAT and training==} podría realizar cambios no intencionales en el entorno de producción.
+#### Probabilidad: Bajo
+Los datos y recursos de {==Testing, training, UAT==} suelen estar menos reforzados y ser menos seguros en comparación con los entornos de producción. Sin embargo, un atacante necesitaría identificar y explotar una vulnerabilidad en uno de los recursos de AWS para aprovechar este problema.
+#### Recomendación
+Se recomienda utilizar múltiples cuentas de AWS para aislar los recursos y datos de producción del entorno de {==testing, UAT and training==}. Consulte el siguiente recurso de AWS para obtener más información:
 
 [https://d0.awsstatic.com/aws-answers/AWS_Multi_Account_Security_Strategy.pdf]()

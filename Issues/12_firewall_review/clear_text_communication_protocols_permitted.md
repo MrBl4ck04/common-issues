@@ -2,11 +2,11 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Clear Text Communication Protocols Permitted
-A review of the device{s||} configuration indicated that external traffic using insecure protocols, such as {==Telnet, FTP, LDAP and HTTP==}, which are not encrypted, is allowed through the firewall{s||}. Anyone sniffing the data that passes between the client and the server will be able to read the clear text communication, including any sensitive information, such as credentials.
-#### Impact: Medium
-If someone is able to sniff data passing over the network such as login credentials, this could allow them to gain unauthorised access to devices, servers or applications. An attacker could leverage this to further attack the organisation's systems.
-#### Likelihood: Medium
-In order to sniff the clear text passwords or other sensitive information off the network, an attacker would need to successfully use another attack such as an ARP poisoning attack.
-#### Recommendation
-Consider only using encrypted communication protocols and services. {==OPTION Replace the Telnet services with a more secure protocol such as SSH. Replace clear-text FTP services with a more secure protocol such as SFTP, or tunnel FTP over SSL. Enforce websites to use HTTPS with a digital certificate signed by a trusted Certificate Authority==}.
+### Protocolos de Comunicación en Texto Claro Permitidos
+Una revisión de la configuración del dispositivo{s||} indicó que el tráfico externo que utiliza protocolos inseguros, como {==Telnet, FTP, LDAP and HTTP==}, los cuales no están cifrados, tiene permitido el paso a través del firewall{s||}. Cualquier persona que intercepte los datos que pasan entre el cliente y el servidor podrá leer la comunicación en texto claro, incluyendo cualquier información sensible, como credenciales de acceso.
+#### Impacto: Medio
+Si alguien logra interceptar datos que transitan por la red, como credenciales de inicio de sesión, podría obtener acceso no autorizado a dispositivos, servidores o aplicaciones. Un atacante podría aprovechar esto para continuar atacando los sistemas de la organización.
+#### Probabilidad: Medio
+Para interceptar contraseñas en texto claro u otra información sensible de la red, un atacante necesitaría utilizar con éxito otro tipo de ataque, como un ataque de envenenamiento ARP.
+#### Recomendación
+Se recomienda utilizar únicamente protocolos y servicios de comunicación cifrados. {==OPTION Replace the Telnet services with a more secure protocol such as SSH. Replace clear-text FTP services with a more secure protocol such as SFTP, or tunnel FTP over SSL. Enforce websites to use HTTPS with a digital certificate signed by a trusted Certificate Authority==}.

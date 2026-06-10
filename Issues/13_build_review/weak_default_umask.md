@@ -2,20 +2,20 @@
 category: "PRV"
 cvss: "3.3"
 ---
-### Weak Default Umask
-The Linux system{s||} listed above use{s||} the default umask of 022, which means that all files created by users will be world-readable by default.
+### Umask Predeterminado Débil
+El sistema{s Linux||} listado anteriormente utiliza el umask predeterminado de 022, lo que significa que todos los archivos creados por los usuarios serán legibles por cualquier usuario del sistema de forma predeterminada.
 
-This is shown in the example below, where a newly created file has the read permission set for all users on the system:
+Esto se ilustra en el siguiente ejemplo, donde un archivo recién creado tiene el permiso de lectura establecido para todos los usuarios del sistema:
 
 ```
 {==EXAMPLE==}
 ```
-#### Impact: Medium
-Any files created on the system can be read by any other users, assuming that they have permission to the folder containing these files. This could result in sensitive information or credentials being exposed (see section {==XREFFilesystemPermissions==}) to other users on the system.
-#### Likelihood: Low
-An attacker would need to have local access to the system in order to exploit this vulnerability.
-#### Recommendation
-Consider setting a strong umask so that files created by users are only accessible by the user and their group by default. This can be done by setting the following "UMASK" option in /etc/login.defs:
+#### Impacto: Medio
+Un atacante con acceso local al sistema podría leer cualquier archivo creado por otros usuarios, siempre que tenga permiso para acceder a la carpeta que los contiene. Esto podría resultar en la exposición de información sensible o credenciales (véase la sección {==XREFFilesystemPermissions==}) a otros usuarios del sistema.
+#### Probabilidad: Bajo
+Un atacante necesitaría tener acceso local al sistema para explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda establecer un umask más restrictivo para que los archivos creados por los usuarios solo sean accesibles por el propio usuario y su grupo de forma predeterminada. Esto puede realizarse estableciendo la siguiente opción "UMASK" en /etc/login.defs:
 
 ```
 UMASK           027

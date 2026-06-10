@@ -2,22 +2,22 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Computers Not Running LAPS
-Local Administrator Password Solution (LAPS) is a Windows feature that grants uniquely generated, strong and automatically managed password for local administrator accounts on domain joined machines.
+### Equipos sin LAPS en Ejecución
+Local Administrator Password Solution (LAPS) es una funcionalidad de Windows que proporciona contraseñas únicas, robustas y gestionadas automáticamente para las cuentas de administrador local en equipos unidos al dominio.
 
-A large number of systems within {==CLIENTNAME==}'s network{s||} were seen to not make use of LAPS, resulting in an increase in likelihood of the administrator password being reused across systems {==OPTION==} as detailed in section {==XREF_LOCAL_ADMIN_PW_REUSE==}.
+Se identificó que un gran número de sistemas dentro de la red de {==CLIENTNAME==}{s||} no hacen uso de LAPS, lo que incrementa la probabilidad de reutilización de la contraseña de administrador entre sistemas {==OPTION==}, tal como se detalla en la sección {==XREF_LOCAL_ADMIN_PW_REUSE==}.
 
-For more information about LAPS please refer to the following link:
+Para más información sobre LAPS, consultar el siguiente enlace:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview]()
-#### Impact: Medium
-Machines that do not have the local administrator password managed through LAPS are more likely to be subject to password reuse. An attacker that is able to compromise one system could potentially be able to leverage this access to compromise other computers in order to move laterally through {==CLIENTNAME==}'s network.
-#### Likelihood: Low
-{==OPTION If some computers have LAPS and other don't==}: A number of tested systems were seen to have LAPS enabled. However, many were seen to be missing LAPS. Systems with no LAPS are more likely to reuse local Administrator password.
-#### Recommendation
-{==OPTION If LAPS is already deployed==}Review whether the systems listed in the {==Appendix X==} should be incorporated into the existing LAPS deployment. For systems where this is not possible, ensure that unique and strong local administrator passwords are used.
-{==OPTION If No LAPS is deployed==} Consider deploying LAPS on all computers within the Active Directory environment.
+#### Impacto: Medio
+Los equipos que no tienen la contraseña de administrador local gestionada mediante LAPS son más propensos a la reutilización de contraseñas. Un atacante que logre comprometer un sistema podría potencialmente aprovechar dicho acceso para comprometer otros equipos y moverse lateralmente a través de la red de {==CLIENTNAME==}.
+#### Probabilidad: Bajo
+{==OPTION If some computers have LAPS and other don't==}: Se identificó que algunos sistemas evaluados tienen LAPS habilitado. Sin embargo, se observó que muchos carecen de LAPS. Los sistemas sin LAPS tienen mayor probabilidad de reutilizar la contraseña del Administrador local.
+#### Recomendación
+{==OPTION If LAPS is already deployed==} Se recomienda revisar si los sistemas listados en el {==Apéndice X==} deben incorporarse al despliegue de LAPS existente. Para los sistemas donde esto no sea posible, asegurarse de que se utilicen contraseñas de administrador local únicas y robustas.
+{==OPTION If No LAPS is deployed==} Considerar desplegar LAPS en todos los equipos dentro del entorno de Active Directory.
 
-For more information about LAPS deployment please refer to the following link:
+Para más información sobre el despliegue de LAPS, consultar el siguiente enlace:
 
 [https://techcommunity.microsoft.com/t5/itops-talk-blog/step-by-step-guide-how-to-configure-microsoft-local/ba-p/2806185]()

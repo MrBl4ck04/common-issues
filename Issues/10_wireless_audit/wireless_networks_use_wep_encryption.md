@@ -2,17 +2,17 @@
 category: "CRY"
 cvss: "4.6"
 ---
-### Wireless Networks Use WEP Encryption
-The wireless networks with SSID listed below are protected by the Wired Equivalent Privacy (WEP) security protocol.
+### Redes Inalámbricas con Cifrado WEP
+Las redes inalámbricas con los SSIDs listados a continuación están protegidas por el protocolo de seguridad Wired Equivalent Privacy (WEP).
 
 {==SSID_LIST==}
 
-While WEP is better than an unencrypted network, WEP suffers from a number of known weaknesses and by intercepting a sufficiently large amount of wireless network data, around fifty-thousand packets, an attacker can easily identify the WEP key in use. This key can then be used by the attacker to connect to the wireless network.
+Aunque WEP es mejor que una red sin cifrado, presenta una serie de debilidades conocidas y, interceptando una cantidad suficientemente grande de datos de la red inalámbrica, aproximadamente cincuenta mil paquetes, un atacante puede identificar fácilmente la clave WEP en uso. Esta clave puede ser utilizada posteriormente por el atacante para conectarse a la red inalámbrica.
 
-{==OPTION==} Note that, due to the low usage of the wireless networks, Dionach did not attempt to crack the wireless keys due to the time that would be required and as IT staff determined that a proof of concept was not required.
-#### Impact: High
-WEP encryption has a number of well-known technical flaws which could allow an attacker with a sufficient volume of intercepted encrypted traffic to identify the key in order to make an authenticated connection to the wireless network.
-#### Likelihood: Medium
-Breaking WEP encryption is relatively straightforward and there are a number of tutorials available online. In addition, the nature of wireless network communication means that many of the attacks against the network can be performed without being detected, and in some cases without being physically present at the site for more than a few minutes at a time. {==OPTION==} As the "{==SSID==}" network was not in use by client devices during the testing period, it could take a significant time for an attacker to obtain a sufficient amount of encrypted data in order to obtain the key.
-#### Recommendation
-Replace the WEP based network with a WPA2 based network as a matter of urgency.
+{==OPTION==} Nota: debido al bajo uso de las redes inalámbricas, Dionach no intentó descifrar las claves inalámbricas dado el tiempo que habría requerido y porque el personal de TI determinó que no era necesaria una prueba de concepto.
+#### Impacto: Alto
+El cifrado WEP presenta una serie de fallas técnicas conocidas que podrían permitir a un atacante con un volumen suficiente de tráfico cifrado interceptado identificar la clave para realizar una conexión autenticada a la red inalámbrica.
+#### Probabilidad: Medio
+Romper el cifrado WEP es relativamente sencillo y existen numerosos tutoriales disponibles en línea. Además, la naturaleza de las comunicaciones en redes inalámbricas significa que muchos de los ataques contra la red pueden realizarse sin ser detectados y, en algunos casos, sin necesidad de estar físicamente en el sitio durante más de unos pocos minutos a la vez. {==OPTION==} Como la red "{==SSID==}" no estaba siendo utilizada por dispositivos cliente durante el período de prueba, podría llevar un tiempo considerable que un atacante obtuviera una cantidad suficiente de datos cifrados para obtener la clave.
+#### Recomendación
+Se recomienda reemplazar la red basada en WEP por una red basada en WPA2 con carácter urgente.

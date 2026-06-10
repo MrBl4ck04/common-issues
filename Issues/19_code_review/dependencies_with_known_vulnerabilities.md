@@ -73,13 +73,13 @@ generation:
 
     return placeHolder.join("\n");
 ---
-### Dependencies with Known Vulnerabilities
-This is a generated helper issue which attempts to pull dependencies with known vulnerabilities from Trivy JSON.
+### Dependencias con Vulnerabilidades Conocidas
+Este es un problema auxiliar generado automáticamente que intenta extraer dependencias con vulnerabilidades conocidas desde Trivy JSON.
 
 {==PLACEHOLDER==}
-#### Impact: Low
+#### Impacto: Bajo
 N/A
-#### Likelihood: Low
+#### Probabilidad: Bajo
 N/A
-#### Recommendation
+#### Recomendación
 N/A

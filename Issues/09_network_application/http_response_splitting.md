@@ -2,25 +2,25 @@
 category: "APP-CNF"
 cvss: "N/A"
 ---
-### HTTP Response Splitting
-The affected website is vulnerable to HTTP response splitting. This is an indirect attack that allows arbitrary web content to be shown to a victim in the context of the website. This is done by adding custom headers to amend and split the responses. For this to be exploited by an attacker, a victim needs to visit a specially crafted link created by the attacker, for example sent to the victim in an email.
+### División de Respuesta HTTP
+El sitio web afectado es vulnerable a la división de respuesta HTTP. Se trata de un ataque indirecto que permite mostrar contenido web arbitrario a una víctima en el contexto del sitio web. Esto se logra añadiendo encabezados personalizados para modificar y dividir las respuestas. Para que un atacante lo explote, la víctima debe visitar un enlace especialmente construido por el atacante, por ejemplo, enviado a la víctima por correo electrónico.
 
-An example URL is as follows:
+Un ejemplo de URL es el siguiente:
 
 {==URLwithHeaders==}
 
-The response shows the fake headers inserted:
+La respuesta muestra los encabezados falsos insertados:
 
 ```
 {==Response==}
 ```
 
-Further information relating to this vulnerability can be found at the following links:
+Se puede encontrar más información sobre esta vulnerabilidad en los siguientes enlaces:
 
 [https://www.owasp.org/index.php/HTTP_Response_Splitting]()
-#### Impact: High
-This can be used to either mount a cross-site scripting attack, or a web cache poisoning attack.
-#### Likelihood: Low
-This vulnerability would be difficult to exploit and would require an amount of expertise.
-#### Recommendation
-Sanitize all user supplied data or properly encode output in HTTP headers that would otherwise be visible to users in order to prevent the injection of carriage return sequences.
+#### Impacto: Alto
+Esto puede utilizarse para ejecutar un ataque de cross-site scripting o un ataque de envenenamiento de caché web.
+#### Probabilidad: Bajo
+Esta vulnerabilidad sería difícil de explotar y requeriría un cierto nivel de experiencia.
+#### Recomendación
+Se recomienda sanear todos los datos proporcionados por el usuario o codificar correctamente la salida en los encabezados HTTP que de otro modo serían visibles para los usuarios, con el fin de prevenir la inyección de secuencias de retorno de carro.

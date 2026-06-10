@@ -2,17 +2,17 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### JBoss Error Messages Display Version in Error Messages
-When an error in JBoss is encountered, the version of JBoss installed on the server is displayed:
+### Mensajes de Error de JBoss Revelan la Versión
+Cuando se produce un error en JBoss, se muestra la versión de JBoss instalada en el servidor:
 
 {==URL==}
 {==SCREENSHOT==}
-#### Impact: Low
-Unnecessary system information is revealed.
-#### Likelihood: Medium
-Generating error messages is a standard part of any attack strategy.
-#### Recommendation
-Create custom error pages, then reference them in the web.xml file as follows:
+#### Impacto: Bajo
+Se revela información innecesaria del sistema.
+#### Probabilidad: Medio
+Generar mensajes de error es una parte estándar de cualquier estrategia de ataque.
+#### Recomendación
+Crear páginas de error personalizadas y referenciarlas en el archivo web.xml de la siguiente manera:
 
 ```
 <error-page>

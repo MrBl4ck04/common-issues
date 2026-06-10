@@ -98,8 +98,8 @@ generation:
       ].join("\n"),
     ].join("\n");
 ---
-### Insufficient Transport Layer Protection
-The service{s below provide|| below provides} insufficient transport layer protection. As a result, an attacker can potentially intercept and decrypt data. Crosses in the table below denote each security weakness, split by insecure protocol, cipher suite, and service configuration:
+### Protección Insuficiente en la Capa de Transporte
+El servicio{s indicados a continuación proporcionan|| indicado a continuación proporciona} protección insuficiente en la capa de transporte. Como resultado, un atacante puede potencialmente interceptar y descifrar datos. Las cruces en la tabla siguiente indican cada debilidad de seguridad, divididas por protocolo inseguro, conjunto de cifrado y configuración del servicio:
 
 {==PLACEHOLDER==}
 
@@ -125,30 +125,30 @@ GZIP          = HTTPS and GZIP
 Deflate       = HTTPS and deflate
 Fallback SCSV = TLS_FALLBACK_SCSV_NOT_SUPPORTED {==OPTION: DO NOT REPORT FOR IIS or ONLY WHEN TLSv1.2 IS SUPPORTED==}
 
-{==OPTION==} Please note that enforcing strong ciphers on some SMTP servers might result in using plaintext communication because the servers do not support the security features required, as indicated in the following RFC:
+{==OPTION==} Tenga en cuenta que aplicar cifrados fuertes en algunos servidores SMTP podría resultar en el uso de comunicación en texto plano porque los servidores no admiten las características de seguridad requeridas, como se indica en el siguiente RFC:
 
 [https://datatracker.ietf.org/doc/html/rfc7672#section-8.2]()
 
-{==OPTION==} Please note that major browsers, including Chrome, Firefox, Edge, and Safari, have deprecated TLS 1.0 and TLS 1.1. Please refer to the article below for more information:
+{==OPTION==} Tenga en cuenta que los principales navegadores, incluyendo Chrome, Firefox, Edge y Safari, han dejado de dar soporte a TLS 1.0 y TLS 1.1. Consulte el siguiente artículo para obtener más información:
 
 [https://hacks.mozilla.org/2020/02/its-the-boot-for-tls-1-0-and-tls-1-1]()
-#### Impact: Medium
-It may be possible to decrypt sensitive traffic that is either sent to or received from {these services||this service}. {==OPTION==} PCI DSS 4.0 does not permit the use of SSL, TLS 1.0, or TLS 1.1 unless additional controls are in place to mitigate the associated vulnerabilities.
-#### Likelihood: Low
-{These configurations||This configuration} would be very difficult to exploit. An attacker must be on the same network as the victim and perform a man-in-the-middle attack.
-#### Recommendation
-Review the affected service{s and align their|| and align its} configuration with industry best practices, as outlined in the following article:
+#### Impacto: Medio
+Podría ser posible descifrar tráfico sensible enviado hacia o recibido desde {estos servicios||este servicio}. {==OPTION==} PCI DSS 4.0 no permite el uso de SSL, TLS 1.0 o TLS 1.1 a menos que se implementen controles adicionales para mitigar las vulnerabilidades asociadas.
+#### Probabilidad: Bajo
+{Estas configuraciones||Esta configuración} serían muy difíciles de explotar. Un atacante debe estar en la misma red que la víctima y realizar un ataque de man-in-the-middle.
+#### Recomendación
+Se recomienda revisar el servicio afectado{s y alinear su|| y alinear su} configuración con las mejores prácticas de la industria, como se describe en el siguiente artículo:
 
 [https://github.com/ssllabs/research/wiki/SSL-and-TLS-Deployment-Best-Practices]()
 
-{==OPTIONIIS==} The following URL can be used to generate recommended TLS configuration for IIS servers:
+{==OPTIONIIS==} La siguiente URL puede utilizarse para generar la configuración TLS recomendada para servidores IIS:
 
 [https://learn.microsoft.com/en-us/dotnet/framework/network-programming/tls]()
 
-{==OPTIONOtherServer==} The following URL can be used to generate recommended TLS configuration for various web servers:
+{==OPTIONOtherServer==} La siguiente URL puede utilizarse para generar la configuración TLS recomendada para diversos servidores web:
 
 [https://ssl-config.mozilla.org]()
 
-{==OPTIONAzure==} Utilise the Azure encryption options to configure only TLS 1.2  and above. See the following URL for further details:
+{==OPTIONAzure==} Utilice las opciones de cifrado de Azure para configurar únicamente TLS 1.2 en adelante. Consulte la siguiente URL para más detalles:
 
 [https://azure.github.io/AppService/2018/06/13/TLS-Configuration-now-fixed-to-block-1.0.html]()

@@ -2,13 +2,13 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.8"
 ---
-### Single MX Record
-The DNS record{s||} for the {domains below|| domain DOMAIN} only contains a single mail exchange (MX) record - {||MXRECORD (MXIP)}. If this IP address were to become inaccessible for some reason, any email traffic for this domain would most likely be bounced back to the sender.
+### Registro MX Único
+El registro{s||} DNS para el{los dominios a continuación||dominio DOMAIN} solo contiene un único registro de intercambio de correo (MX) - {||MXRECORD (MXIP)}. Si esta dirección IP se volviera inaccesible por algún motivo, es muy probable que el tráfico de correo electrónico para este dominio sea devuelto al remitente.
 
 {==DOMAINS==}
-#### Impact: Medium
-Most mail servers have a retry period extending to several hours. However, if there were to be an extended outage of either the mail server or the internet connection that it is situated on, mail could be bounced back to the sender. This could lead to loss of information and reputational damage.
-#### Likelihood: Low
-Internet connections are generally reliable and both the Internet connection and mail server infrastructure may have resiliency built in. Additionally, many mail servers will attempt to re-send email periodically if the server does not respond.
-#### Recommendation
-Consider adding a secondary MX record for them to reduce the risk to email availability. Most Internet Service Providers offer fall back mail relay services.
+#### Impacto: Medio
+La mayoría de los servidores de correo tienen un período de reintento de varias horas. Sin embargo, si ocurriera una interrupción prolongada del servidor de correo o de la conexión a Internet en la que se encuentra, el correo podría ser devuelto al remitente. Esto podría resultar en pérdida de información y daño a la reputación de la organización.
+#### Probabilidad: Bajo
+Las conexiones a Internet son generalmente confiables, y tanto la conexión a Internet como la infraestructura del servidor de correo pueden contar con mecanismos de resiliencia incorporados. Además, muchos servidores de correo intentarán reenviar el correo periódicamente si el servidor no responde.
+#### Recomendación
+Se recomienda agregar un registro MX secundario para reducir el riesgo sobre la disponibilidad del correo electrónico. La mayoría de los proveedores de servicios de Internet ofrecen servicios de retransmisión de correo de respaldo.

@@ -2,8 +2,8 @@
 category: "PWD"
 cvss: "8.4"
 ---
-### Unattended Installation XML File Contains Credentials
-An unattended installation XML file was found in the {==C:\Windows\Panther==} directory on the affected system{s||}, which contained the password for the local administrator account, as shown below.
+### Archivo XML de Instalación Desatendida Contiene Credenciales
+Se encontró un archivo XML de instalación desatendida en el directorio {==C:\Windows\Panther==} del sistema{s||} afectado{s||}, que contenía la contraseña de la cuenta de administrador local, como se muestra a continuación.
 
 C:\Windows\Panther\unattend.xml
 ```
@@ -15,14 +15,14 @@ C:\Windows\Panther\unattend.xml
 </UserAccounts>
 ```
 
-The "unattend.xml" file is used by Sysprep as part of the unattended installation process.
+El archivo "unattend.xml" es utilizado por Sysprep como parte del proceso de instalación desatendida.
 
-{==OPTION==} Note that this password is also re-used on {==other systems in the domain.==}
-#### Impact: High
-An attacker obtaining this password would gain full control over the system, allowing them to access any data stored on it. {==OPTION==} As this password is re-used on other systems, this would quickly allow them to compromise the entire network, as discussed in section {==XREFLocalAdminPasswordReuse==}.
-#### Likelihood: High
-Unattended XML files are common source of passwords, and the file could be read by any authenticated user.
-#### Recommendation
-If the local Administrator account is not required then consider disabling it. Alternatively, consider implementing the Windows Local Administrator Password Solution (Windows LAPS), which automatically changes the Administrator password to a strong unique password on each system, changes the password every two weeks and stores the passwords in Active Directory. Please see the following article for further information:
+{==OPTION==} Nótese que esta contraseña también es reutilizada en {==otros sistemas del dominio.==}
+#### Impacto: Alto
+Un atacante que obtenga esta contraseña obtendría el control total sobre el sistema, permitiéndole acceder a cualquier dato almacenado en él. Esto podría resultar en el compromiso completo de la red, ya que la contraseña es reutilizada en otros sistemas, como se discute en la sección {==XREFLocalAdminPasswordReuse==}. {==OPTION==}
+#### Probabilidad: Alto
+Los archivos XML de instalación desatendida son una fuente habitual de contraseñas, y el archivo puede ser leído por cualquier usuario autenticado.
+#### Recomendación
+Se recomienda deshabilitar la cuenta de Administrador local si no es necesaria. Alternativamente, considere implementar la Solución de Contraseña de Administrador Local de Windows (Windows LAPS), que cambia automáticamente la contraseña del Administrador a una contraseña única y robusta en cada sistema, cambia la contraseña cada dos semanas y almacena las contraseñas en Active Directory. Consulte el siguiente artículo para más información:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview]()

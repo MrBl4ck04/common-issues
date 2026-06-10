@@ -48,57 +48,57 @@ generation:
       ].join("\n"),
     ].join("\n");
 ---
-### SSH Service Supports Weak Encryption Algorithms
-The Secure Shell (SSH) service available on TCP port 22 of the affected system{s support|| supports} connections made using weak encryption algorithms.
+### El Servicio SSH Admite Algoritmos de Cifrado Débiles
+El servicio Secure Shell (SSH) disponible en el puerto TCP 22 del sistema afectado{s admite|| admite} conexiones realizadas mediante algoritmos de cifrado débiles.
 
 {==PLACEHOLDER==}
 
 | Service | CBC Ciphers | Weak MAC Algorithms | ArcFour | Weak DHE Keys | SSHv1 |
 | HOSTNAME | | | | | |
 
-{==OPTION==} There are a number of known weaknesses in CBC ciphers that may allow an attacker to recover plaintext data from encrypted communications. The following advisory provides more information about this issue:
+{==OPTION==} Existen varias debilidades conocidas en los cifrados CBC que pueden permitir a un atacante recuperar datos en texto plano de las comunicaciones cifradas. El siguiente aviso proporciona más información sobre este problema:
 
 [https://www.openssh.com/txt/cbc.adv]()
 
-{==OPTION==} MD5-based or 96 bit MAC algorithms are considered to be cryptographically weak.
+{==OPTION==} Los algoritmos MAC basados en MD5 o de 96 bits se consideran criptográficamente débiles.
 
-{==OPTION==} The ArcFour cipher (better known as RC4) has a number of widely publicised cryptographic weaknesses.
+{==OPTION==} El cifrado ArcFour (más conocido como RC4) tiene varias debilidades criptográficas ampliamente publicadas.
 
-{==OPTION==} There are a number of cryptographic weaknesses with SSH version 1, as discussed in the following articles:
+{==OPTION==} Existen varias debilidades criptográficas en SSH versión 1, como se analiza en los siguientes artículos:
 
 [https://www.kb.cert.org/vuls/id/13877]()
 [https://www.kb.cert.org/vuls/id/315308]()
 [https://www.kb.cert.org/vuls/id/684820]()
 
-{==OPTION==} There are a number of documented weaknesses associated with using small Diffie-Hellman moduli. For more information, please see the following URL:
+{==OPTION==} Existen varias debilidades documentadas asociadas al uso de módulos Diffie-Hellman pequeños. Para más información, consulte la siguiente URL:
 
 [https://weakdh.org]()
 
-{==OPTION==} SSH servers supporting ChaCha20-Poly1305 or CBC with Encrypt-then-MAC algorithms may be vulnerable to the "Terrapin" attack (CVE-2023-48795), which could allow an attacker performing a man-in-the-middle attack to bypass integrity checks and downgrade connection security. Further information is available at the following URL:
+{==OPTION==} Los servidores SSH que admiten ChaCha20-Poly1305 o algoritmos CBC con Encrypt-then-MAC pueden ser vulnerables al ataque "Terrapin" (CVE-2023-48795), que podría permitir a un atacante que realice un ataque de man-in-the-middle omitir las verificaciones de integridad y degradar la seguridad de la conexión. Puede encontrarse información adicional en la siguiente URL:
 
 [https://terrapin-attack.com]()
-#### Impact: Medium
-An attacker could decrypt communications, commands and any transmitted authentication details.
-#### Likelihood: Low
-This vulnerability would be very difficult to exploit.
-#### Recommendation
-{==OPTION==} Configure the SSH server to only use secure cipher suites, using modern algorithms and modes such as AES in GCM or CTR mode, in line with the best practices outlined in the following article:
+#### Impacto: Medio
+Un atacante podría descifrar comunicaciones, comandos y cualquier detalle de autenticación transmitido.
+#### Probabilidad: Bajo
+Esta vulnerabilidad sería muy difícil de explotar.
+#### Recomendación
+{==OPTION==} Se recomienda configurar el servidor SSH para que utilice únicamente conjuntos de cifrado seguros, empleando algoritmos y modos modernos como AES en modo GCM o CTR, de acuerdo con las mejores prácticas descritas en el siguiente artículo:
 
 [https://infosec.mozilla.org/guidelines/openssh#modern-openssh-67]()
 
-{==OPTION==} Configure the server to require the use of SSHv2, which is not affected by these weaknesses.
+{==OPTION==} Se recomienda configurar el servidor para requerir el uso de SSHv2, que no se ve afectado por estas debilidades.
 
-{==OPTION Linux==} For most Linux distributions, the default configuration file is "/etc/ssh/sshd_config", for which the following option will configure the service to accept version 2 only:
+{==OPTION Linux==} Para la mayoría de las distribuciones Linux, el archivo de configuración predeterminado es "/etc/ssh/sshd_config", en el que la siguiente opción configurará el servicio para aceptar únicamente la versión 2:
 
 ```
 Protocol 2
 ```
 
-{==OPTION_WEAK_DHE==} Either enforce the use of Elliptic Curve DHE, or generate strong DHE keys, as discussed in the following article:
+{==OPTION_WEAK_DHE==} Se recomienda aplicar el uso de Elliptic Curve DHE o generar claves DHE fuertes, como se describe en el siguiente artículo:
 
 [https://weakdh.org/sysadmin.html#openssh]()
 
-{==OPTION Cisco==} For Cisco devices, the following commands can be used to harden the SSH service:
+{==OPTION Cisco==} Para dispositivos Cisco, los siguientes comandos pueden utilizarse para fortalecer el servicio SSH:
 
 ```
 ssh version 2

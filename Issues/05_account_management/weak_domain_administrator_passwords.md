@@ -2,26 +2,26 @@
 category: "PWD"
 cvss: "9.6"
 ---
-### Weak Domain Administrator Passwords
-The following account{s||}, which {were members||was a member} of {==the==} privileged domain security group{==s==} ({==Administrators, Domain Admins and Enterprise Admins==}), {were||was} seen to have weak password{s||}:
+### Contraseñas Débiles de Administradores de Dominio
+Se observó que la{s||} siguiente{s||} cuenta{s||}, que {era||eran} miembro{s||} de {==los==} grupos de seguridad de dominio privilegiados ({==Administrators, Domain Admins y Enterprise Admins==}), {tenía||tenían} contraseña{s||} débiles:
 
 {==|User|Masked Passwords|==}
 {==|----|----|==}
 {==|Test|Pa******d!|==}
 
-{==OPTION==} Although {these||this} privileged domain account{s have passwords that comply||has a password that complies} with the domain password policy, {they are||it is} considered weak as {they are ||it is} based on {==DESCRIPTION OF PATTERNS==}.
-#### Impact: High
-Compromising {any of these accounts||this account} would grant an attacker full control over the entire {==DOMAINNAME==} Active Directory domain.
-#### Likelihood: High
-In some cases, {these||this} password{s||} would be quickly guessed. There are multiple attacks in an Active Directory environment (e.g. kerberoasting, broadcast protocols, forced SMB connections, etc.) which allow attackers to retrieve domain user password hashes. Offline password cracking techniques can then be utilised to reveal the plaintext passwords.
-#### Recommendation
-Ensure that all accounts, particularly those with high privileges, are secured with a strong passphrase or a unique randomly generated password which also complies with the current password policy. A strong passphrase typically consists of a unique randomly generated string that does not contain the account username, common phrases, organisation details, or well-known alphanumeric sequences. To help users create memorable passphrases, consider combining three or more random dictionary words then applying modifiers to meet complexity requirements.
+{==OPTION==} Aunque {estas||esta} cuenta{s||} privilegiada{s||} de dominio {tienen||tiene} contraseña{s||} que cumplen{e||} con la política de contraseñas del dominio, se consideran débiles ya que están basadas en {==DESCRIPTION OF PATTERNS==}.
+#### Impacto: Alto
+Comprometer {cualquiera de estas cuentas||esta cuenta} le otorgaría a un atacante el control total sobre todo el dominio de Active Directory {==DOMAINNAME==}. Esto podría resultar en el compromiso completo del entorno organizacional.
+#### Probabilidad: Alto
+En algunos casos, {estas||esta} contraseña{s||} serían adivinadas rápidamente. Existen múltiples ataques en un entorno de Active Directory (por ejemplo, kerberoasting, protocolos de difusión, conexiones SMB forzadas, etc.) que permiten a los atacantes recuperar los hashes de contraseñas de usuarios de dominio. Luego se pueden utilizar técnicas de descifrado offline para revelar las contraseñas en texto claro.
+#### Recomendación
+Se recomienda asegurarse de que todas las cuentas, especialmente aquellas con altos privilegios, estén protegidas con una frase de contraseña robusta o una contraseña única generada aleatoriamente que también cumpla con la política de contraseñas vigente. Una frase de contraseña robusta típicamente consiste en una cadena única generada aleatoriamente que no contenga el nombre de usuario de la cuenta, frases comunes, detalles de la organización, ni secuencias alfanuméricas conocidas. Para ayudar a los usuarios a crear frases de contraseña memorables, considere combinar tres o más palabras aleatorias del diccionario y luego aplicar modificadores para cumplir con los requisitos de complejidad.
 
-Additionally, consider implementing a fine-grained policy for privileged accounts. Please refer to the following Microsoft article:
+Adicionalmente, considere implementar una política de contraseñas detallada para las cuentas privilegiadas. Consulte el siguiente artículo de Microsoft:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#fine_grained_pswd_policy_mgmt]()
 
-Finally, consider carrying out regular password auditing. The following links show how to audit Active Directory passwords:
+Finalmente, considere realizar auditorías periódicas de contraseñas. Los siguientes enlaces muestran cómo auditar contraseñas de Active Directory:
 
 [https://www.dionach.com/active-directory-password-auditing-part-1-dumping-the-hashes]()
 [https://www.dionach.com/active-directory-password-auditing-part-2-cracking-the-hashes]()

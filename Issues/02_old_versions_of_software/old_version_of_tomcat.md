@@ -2,27 +2,27 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old Version of Tomcat
-The affected host{s||} {are||is} running an outdated version ({==VERSION==}) of the Tomcat web server. The current stable version is {==VERSION==}.
+### Versión Desactualizada de Tomcat
+El host afectado{s||} {ejecutan||ejecuta} una versión desactualizada ({==VERSION==}) del servidor web Tomcat. La versión estable actual es {==VERSION==}.
 
-The specific version observed during the test may be vulnerable to:
+La versión específica observada durante la prueba puede ser vulnerable a:
 
- * {==Denial of service attacks.==}
- * {==Information leakage.==}
- * {==Authentication Bypass.==}
+ * {==Ataques de denegación de servicio.==}
+ * {==Fuga de información.==}
+ * {==Evasión de autenticación.==}
 
-Further information relating to the potential security vulnerabilities associated with older versions of Tomcat can be found at the following URL:
+Puede encontrarse información adicional sobre las posibles vulnerabilidades de seguridad asociadas a versiones anteriores de Tomcat en la siguiente URL:
 
 [https://tomcat.apache.org/security.html]()
 
-OPTION: Please note that this version number was obtained from an error page {==(see section XREF),==} and as such may be a false positive if security fixes are backported to an older release by an operating system distribution maintainer.
-#### Impact: Medium
-An anonymous attacker could potentially exploit these vulnerabilities to {==gain access to the sensitive data or to perform a denial of service attack==} on the server{s||}.
-#### Likelihood: Medium
-Numerous security vulnerabilities are documented for this version and there are a number of published exploits available; however, they are more likely to cause a denial of service rather than compromise.
-#### Recommendation
-Check the version of the Tomcat web server to ensure that the latest secure version is installed. Further information can be found from the Tomcat project website:
+OPTION: Tenga en cuenta que este número de versión fue obtenido desde una página de error {==(véase la sección XREF),==} por lo que podría ser un falso positivo si el encargado de mantenimiento de la distribución del sistema operativo ha aplicado parches de seguridad retroportados a una versión anterior.
+#### Impacto: Medio
+Un atacante anónimo podría explotar estas vulnerabilidades para {==obtener acceso a datos sensibles o realizar un ataque de denegación de servicio==} en el servidor{||es}.
+#### Probabilidad: Medio
+Existen numerosas vulnerabilidades de seguridad documentadas para esta versión y hay varios exploits publicados disponibles; sin embargo, es más probable que causen una denegación de servicio que un compromiso del sistema.
+#### Recomendación
+Se recomienda verificar la versión del servidor web Tomcat para asegurarse de que está instalada la última versión segura. Puede encontrarse información adicional en el sitio web del proyecto Tomcat:
 
 https://tomcat.apache.org/whichversion.html
 
-In addition, review policies and procedures to ensure tracking software updates is an assigned responsibility so that the website and other systems receive timely security updates.
+Asimismo, se recomienda revisar las políticas y procedimientos para garantizar que el seguimiento de actualizaciones de software sea una responsabilidad asignada, de modo que el sitio web y otros sistemas reciban actualizaciones de seguridad oportunas.

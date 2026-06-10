@@ -2,17 +2,17 @@
 category: "APP-ATH"
 cvss: "3.7"
 ---
-### No Account Verification Mechanism
-The website does not have an account verification mechanism. It is therefore possible for malicious users to register a large number of unverified accounts by using the registration form at the URL below:
+### Sin Mecanismo de Verificación de Cuenta
+El sitio web no cuenta con un mecanismo de verificación de cuentas. Por lo tanto, es posible que usuarios maliciosos registren una gran cantidad de cuentas no verificadas utilizando el formulario de registro en la siguiente URL:
 
 {==URL==}
 
-{==OPTION==} Please note that this form is protected by a CAPTCHA mechanism to prevent automated submissions (see section {==XREF==}), making it difficult to automatically register a large number of accounts.
-#### Impact: Medium
-A malicious user could register a large number of accounts that could fill up the database and make it difficult to manage and administer the application, or cause a denial of service.
-#### Likelihood: Low
-{==OPTION==} This issue is difficult to exploit due the CAPTCHA protection. An attacker would need to be motivated to target {==CLIENTNAME==} in this manner.
-#### Recommendation
-Consider adding an account verification mechanism to validate users' identities before creating an account on the website. When a user registers using their email address on the website, they should be sent a link containing a randomly generated token which is only valid for a fixed period of time, say 4 hours. The users should then be required to follow this link before being able to use their account on the website.
+{==OPTION==} Tenga en cuenta que este formulario está protegido por un mecanismo CAPTCHA para prevenir envíos automatizados (véase la sección {==XREF==}), lo que dificulta el registro automático de un gran número de cuentas.
+#### Impacto: Medio
+Un usuario malicioso podría registrar una gran cantidad de cuentas que podrían llenar la base de datos y dificultar la administración de la aplicación, o causar una denegación de servicio.
+#### Probabilidad: Bajo
+{==OPTION==} Este problema es difícil de explotar debido a la protección CAPTCHA. Un atacante necesitaría estar suficientemente motivado para atacar a {==CLIENTNAME==} de esta manera.
+#### Recomendación
+Se recomienda considerar la incorporación de un mecanismo de verificación de cuentas para validar la identidad de los usuarios antes de crear una cuenta en el sitio web. Cuando un usuario se registre con su dirección de correo electrónico, se le debe enviar un enlace con un token generado aleatoriamente que sea válido únicamente por un período fijo, por ejemplo 4 horas. Los usuarios deben seguir dicho enlace antes de poder utilizar su cuenta en el sitio web.
 
-{==OPTION==} Additionally, consider using an effective CAPTCHA mechanism, as discussed in section {==XREF==}.
+{==OPTION==} Adicionalmente, se recomienda considerar el uso de un mecanismo CAPTCHA efectivo, como se discute en la sección {==XREF==}.

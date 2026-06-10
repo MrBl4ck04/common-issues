@@ -2,13 +2,13 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old Versions of vCenter
-The affected system{s||} {were||was} running {||an }outdated version{s||} of VMware vCenter. The latest version of vCenter is {==VERSION==} (build {==BUILD==}). {==Check [https://kb.vmware.com/s/article/1014508]() and update as appropriate ==}
+### Versiones Desactualizadas de vCenter
+El sistema afectado{s||} {ejecutaban||ejecutaba} {||una} versión{es||} desactualizada{s||} de VMware vCenter. La última versión de vCenter es {==VERSION==} (build {==BUILD==}). {==Consultar [https://kb.vmware.com/s/article/1014508]() y actualizar según corresponda ==}
 
 {==HOSTS==}
-#### Impact: High
-There have been a number of reported security vulnerabilities in the version{s||} of vCenter listed above, which could lead to {==privilege escalation, authentication bypass and code execution, or could be used to cause a denial of service==}. Additionally, old versions of vCenter include bundled installations of outdated versions of third-party software such as Java and Apache Tomcat.
-#### Likelihood: Medium
-The majority of the vulnerabilities reported in the version{s||} above have been privately disclosed and as such no exploit code is publicly available. As the server{s||} above are critical to operations, {they are||it is} more likely to be the target of an internal attack than other less critical systems would be.
-#### Recommendation
-Test and upgrade to the latest version of vCenter. Review patch management processes to ensure that all hosts are patched and updated in a timely manner.
+#### Impacto: Alto
+Se han reportado varias vulnerabilidades de seguridad en la{||s} versión{es||} de vCenter indicada{||s} anteriormente, las cuales podrían conducir a {==escalada de privilegios, evasión de autenticación y ejecución de código, o podrían utilizarse para provocar una denegación de servicio==}. Además, las versiones antiguas de vCenter incluyen instalaciones de versiones desactualizadas de software de terceros, como Java y Apache Tomcat.
+#### Probabilidad: Medio
+La mayoría de las vulnerabilidades reportadas en las versiones anteriores han sido divulgadas de forma privada, por lo que no existe código de exploit disponible públicamente. Dado que el servidor{||es} indicado{||s} es crítico para las operaciones, {es||son} más probable{||} de ser objetivo de un ataque interno que otros sistemas menos críticos.
+#### Recomendación
+Se recomienda probar y actualizar a la última versión de vCenter. Asimismo, se recomienda revisar los procesos de gestión de parches para asegurarse de que todos los hosts sean parcheados y actualizados de manera oportuna.

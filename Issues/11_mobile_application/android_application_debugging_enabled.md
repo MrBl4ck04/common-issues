@@ -2,22 +2,22 @@
 category: "MOB-PLF"
 cvss: "N/A"
 ---
-### Android Application Debugging Enabled
-The Android application permits debugging through an Android Debug Bridge (ADB) connection, as specified in its manifest file:
+### Depuración Habilitada en la Aplicación Android
+La aplicación Android permite la depuración a través de una conexión con Android Debug Bridge (ADB), como se especifica en su archivo de manifiesto:
 
 AndroidManifest.xml
 {==XREF_CodifySnipper==}
 
-This would allow an attacker to inspect and step through the application's code during execution in a controlled manner.
+Esto permitiría a un atacante inspeccionar el código de la aplicación y avanzar paso a paso durante su ejecución de manera controlada.
 
-{==OPTION==}Please note that this is most likely enabled due to the application being under development.
-#### Impact: Low
-While no obviously sensitive information was exposed during testing as a result of this behaviour, debugging of a mobile application can lead to attackers bypassing security restrictions or forcing the application to behave in certain ways that it was not designed to.
-#### Likelihood: Medium
-This setting is straightforward to identify by inspecting the application's manifest file ("AndroidManifest.xml") file or by using freely available Android security assessment tools.
-#### Recommendation
-Disable application debugging as discussed in the following article:
+{==OPTION==} Cabe señalar que esto probablemente esté habilitado debido a que la aplicación se encuentra en desarrollo.
+#### Impacto: Bajo
+Aunque durante las pruebas no se expuso información obviamente sensible como resultado de este comportamiento, la depuración de una aplicación móvil puede llevar a que los atacantes evadan las restricciones de seguridad o fuercen a la aplicación a comportarse de cierta manera para la que no fue diseñada.
+#### Probabilidad: Medio
+Esta configuración es sencilla de identificar inspeccionando el archivo de manifiesto de la aplicación ("AndroidManifest.xml") o utilizando herramientas de evaluación de seguridad de Android disponibles libremente.
+#### Recomendación
+Se recomienda deshabilitar la depuración de la aplicación como se describe en el siguiente artículo:
 
 [https://developer.android.com/studio/publish/preparing]()
 
-Ensure all production applications have any debugging mechanisms disabled before they are released.
+Garantizar que todas las aplicaciones en producción tengan deshabilitados los mecanismos de depuración antes de ser publicadas.

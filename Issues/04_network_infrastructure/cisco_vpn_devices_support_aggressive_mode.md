@@ -2,21 +2,21 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.3"
 ---
-### Cisco VPN Devices Support Aggressive Mode
-The affected Cisco VPN endpoint{s||} support{s||} IKE (Internet Key Exchange) aggressive mode over UDP port 500. Aggressive mode returns the PSK hash to the client as a part of the handshake process, and can allow an attacker to perform an offline brute force attack against the hash to discover the password.
+### Dispositivos VPN Cisco con Soporte de Modo Agresivo
+El endpoint{s||} VPN de Cisco afectado{s||} soporta{n||} el modo agresivo IKE (Internet Key Exchange) sobre el puerto UDP 500. El modo agresivo devuelve el hash de la clave precompartida (PSK) al cliente como parte del proceso de handshake, lo que puede permitir a un atacante realizar un ataque de brute force offline contra el hash para descubrir la contraseña.
 
 [https://www.securityfocus.com/bid/7423]()
-#### Impact: Medium
-An attacker obtaining a valid PSK may then perform a brute force or dictionary attack against the hash to attempt to discover the password. If the password is found, this could be combined with a valid group name to gain them access to the internal network.
-#### Likelihood: Low
-An attacker would need to have knowledge of a valid VPN group name and a relatively weak PSK would be required to successfully exploit this issue.
-#### Recommendation
-Disable aggressive mode support, with the following command. Please note that this will render the VPN unavailable to any VPN clients that require aggressive mode.
+#### Impacto: Medio
+Un atacante que obtenga una PSK válida podría realizar un ataque de brute force o de diccionario contra el hash para intentar descubrir la contraseña. Si se encuentra la contraseña, esto podría combinarse con un nombre de grupo VPN válido para obtener acceso a la red interna.
+#### Probabilidad: Bajo
+Un atacante necesitaría conocer un nombre de grupo VPN válido, y se requeriría una PSK relativamente débil para explotar este problema con éxito.
+#### Recomendación
+Se recomienda deshabilitar el soporte del modo agresivo con el siguiente comando. Tenga en cuenta que esto dejará la VPN inaccesible para cualquier cliente que requiera el modo agresivo.
 
 ```
 crypto isakmp aggressive-mode disable
 ```
 
-More information can be found at the following link:
+Puede encontrarse más información en el siguiente enlace:
 
 [https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/a1/sec-a1-cr-book/sec-cr-c4.html]()

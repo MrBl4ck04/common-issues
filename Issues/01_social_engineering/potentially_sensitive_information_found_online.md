@@ -2,25 +2,25 @@
 category: "PRC"
 cvss: "5.8"
 ---
-### Potentially Sensitive Information Found Online
-There are several newsgroup postings that reveal software and versions in use at {==CLIENTNAME==}, as well as staff email addresses.
+### Información Potencialmente Sensible Disponible en Línea
+Existen diversas publicaciones en grupos de noticias que revelan software y versiones en uso en {==CLIENTNAME==}, así como direcciones de correo electrónico del personal.
 
-Software examples are:
+Ejemplos de software identificado:
 
 {==SOFTWARE==}
 
-Email address examples are:
+Ejemplos de direcciones de correo electrónico:
 
 {==EMAILS==}
 
-Example links include:
+Ejemplos de enlaces:
 
 {==http://example.org==}
 
-{==OPTION==} As {==CLIENTNAME==} is a global organisation, this information may not necessarily relate directly to {==DIVISION==}.
-#### Impact: Low
-Information about {==CLIENTNAME==} is revealed that may be useful to an attacker planning a social engineering attack {==(see section XREF_StaffVulenrabletoPhishing)==}.
-#### Likelihood: Medium
-It is straightforward to find this information and much more by searching for "@{==clientdomain==}" in Google or Google Groups along with a prospective technology.
-#### Recommendation
-Advise IT staff to post anonymously when using newsgroups and to not post identifiable information relating to {==CLIENTNAME==}. Additionally, review {==CLIENTNAME==} policies regarding what information can be posted online.
+{==OPTION==} Al ser {==CLIENTNAME==} una organización global, esta información puede no estar directamente relacionada con {==DIVISION==}.
+#### Impacto: Bajo
+Se revela información sobre {==CLIENTNAME==} que podría ser de utilidad para un atacante que planifique un ataque de ingeniería social {==(ver sección XREF_StaffVulenrabletoPhishing)==}.
+#### Probabilidad: Medio
+Es sencillo encontrar esta información y mucho más buscando "@{==clientdomain==}" en Google o Google Groups junto con una tecnología concreta.
+#### Recomendación
+Se recomienda aconsejar al personal de TI que publique de forma anónima al utilizar grupos de noticias y que no publique información identificable relacionada con {==CLIENTNAME==}. Adicionalmente, se sugiere revisar las políticas de {==CLIENTNAME==} sobre qué información puede publicarse en línea.

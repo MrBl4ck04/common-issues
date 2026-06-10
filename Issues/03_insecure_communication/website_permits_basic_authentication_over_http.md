@@ -2,16 +2,16 @@
 category: "APP-DAT"
 cvss: "6.5"
 ---
-### Website Permits Basic Authentication over HTTP
-The website available at the URL{s||} listed above permits Basic authentication over clear text HTTP for the folders indicated below. Basic authentication utilises a Base64 encoded version of the entered credentials, rather than sending credentials in clear text, however these can be decoded in real-time, allowing an attacker to obtain the credentials from intercepted traffic. Please note that there may be other web folders which also allow Basic authentication over HTTP.
+### El Sitio Web Permite Autenticación Básica Sobre HTTP
+El sitio web disponible en las URL{s||} listadas anteriormente permite la autenticación básica sobre HTTP en texto claro para las carpetas indicadas a continuación. La autenticación básica utiliza una versión codificada en Base64 de las credenciales ingresadas, en lugar de enviarlas en texto claro; sin embargo, estas pueden ser decodificadas en tiempo real, lo que permite a un atacante obtener las credenciales del tráfico interceptado. Tenga en cuenta que puede haber otras carpetas web que también permitan la autenticación básica sobre HTTP.
 
 {==URL==}
 ```
 {==/folder/==}
 ```
-#### Impact: High
-An attacker on a network local to someone accessing these folders can attempt to intercept the communication, decode the credentials, and then logon to the system as that user. This vulnerability also gives scope for obtaining credentials through client-side attacks, such as cross-site scripting, without the user's knowledge or interaction.
-#### Likelihood: Low
-This issue would require an attacker to intercept traffic from an authorised user, or manipulate them into passing credentials to these websites, over a shared network.
-#### Recommendation
-If Basic authentication is required, ensure that it takes place over an encrypted HTTPS connection, secured with a digital certificate which is signed by a trusted Certification Authority. In addition, consider reviewing the firewall configuration for the web server to prevent access to this service from the Internet.
+#### Impacto: Alto
+Un atacante en una red local de alguien que accede a estas carpetas puede intentar interceptar la comunicación, decodificar las credenciales y luego iniciar sesión en el sistema como ese usuario. Esta vulnerabilidad también permite obtener credenciales mediante ataques del lado del cliente, como cross-site scripting, sin el conocimiento ni la interacción del usuario.
+#### Probabilidad: Bajo
+Este problema requeriría que un atacante intercepte el tráfico de un usuario autorizado, o lo manipule para que pase sus credenciales a estos sitios web, sobre una red compartida.
+#### Recomendación
+Si se requiere autenticación básica, se recomienda asegurarse de que se realice sobre una conexión HTTPS cifrada, asegurada con un certificado digital firmado por una Autoridad Certificadora de confianza. Además, se recomienda revisar la configuración del firewall del servidor web para evitar el acceso a este servicio desde Internet.

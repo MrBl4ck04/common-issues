@@ -2,15 +2,15 @@
 category: "APP-ATH"
 cvss: "2.2"
 ---
-### Usernames Stored in Cookies
-The affected website{s||} store{||s} the user's username in a cookie, as shown below:
+### Nombres de Usuario Almacenados en Cookies
+El sitio web afectado almacena el nombre de usuario del usuario en una cookie, como se muestra a continuación:
 
 ```
 {==COOKIENAME=username==}
 ```
-#### Impact: Medium
-An attacker accessing this cookie would be able to harvest valid usernames that could then be used in further attacks against the website. Additionally, if the contents of the cookie is trusted by any application functionality, this could leave the application vulnerable to access control issues.
-#### Likelihood: Low
-An attacker would need to be in the same network as the victim to intercept traffic as it crosses the shared network or have access a user's browser. {==OPTION==} The application appears to only use this cookie to remember the username for the login page, and modifying the cookie value did not affect the user's session or permissions.
-#### Recommendation
-Where possible, do not include the username in cookies, and only store it in the user's session. If username is stored in a cookie, ensure that it is treated as untrusted, and is only used to remember the username on the login page, or similar functionality.
+#### Impacto: Medio
+Un atacante que acceda a esta cookie podría recolectar nombres de usuario válidos que luego podrían ser utilizados en ataques adicionales contra el sitio web. Adicionalmente, si el contenido de la cookie es aceptado como válido por alguna funcionalidad de la aplicación, esto podría dejar la aplicación vulnerable a problemas de control de acceso.
+#### Probabilidad: Bajo
+Un atacante necesitaría estar en la misma red que la víctima para interceptar el tráfico al cruzar la red compartida, o tener acceso al navegador del usuario. {==OPTION==} La aplicación parece utilizar esta cookie únicamente para recordar el nombre de usuario en la página de inicio de sesión, y la modificación del valor de la cookie no afectó la sesión ni los permisos del usuario.
+#### Recomendación
+Se recomienda, en la medida de lo posible, no incluir el nombre de usuario en las cookies y almacenarlo únicamente en la sesión del usuario. Si el nombre de usuario se almacena en una cookie, asegurarse de que sea tratado como no confiable y que solo se utilice para recordar el nombre de usuario en la página de inicio de sesión, o funcionalidad similar.

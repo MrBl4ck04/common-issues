@@ -2,22 +2,22 @@
 category: "TBC"
 cvss: "TBC"
 ---
-### Unsupported Operating Systems
-Review of the "{==FQDN.domain==}" Active Directory domain and {==sampling of==} servers showed that the affected systems{s} {are||is} running {||an} unsupported operating system{||s}, such as {==Windows XP, Windows 7, Windows Server 2008/2008 R2 and Windows 10 1809==}, and were still seen to be active.
+### Sistemas Operativos Sin Soporte
+La revisión del dominio Active Directory "{==FQDN.domain==}" y el {==muestreo de==} servidores mostró que los sistemas afectados{s} {están||está} ejecutando {||un} sistema{s||} operativo{s||} sin soporte, como {==Windows XP, Windows 7, Windows Server 2008/2008 R2 y Windows 10 1809==}, y aún se encontraban activos.
 
 {==HOSTS==}
 
-Extended support for Windows 7 and Windows Server 2008 R2 ended on January 14, 2020 and the product is now classed as obsolete and will no longer receive security updates.
-Similarly, support for Windows 10 1809 ended on November 10, 2020.
-#### Impact: High
-No further updates for th{is||ese} operating system{||s} will be provided, and the software will become increasingly vulnerable to attack as time progresses. {==There are a number of remotely exploitable vulnerabilities in Windows XP for which exploit code is publicly available==}.
-#### Likelihood: High
-This{||ese} operating system{||s} {is||are} likely to be increasingly actively targeted as time progresses. {==OPTION==} Additionally, there are a number of remotely exploitable vulnerabilities in each of these systems for which exploit code is publicly available, some of which can lead to remote code execution and complete compromise of the affected system{||s}.
-#### Recommendation
-Consider upgrading to supported operating systems as soon as possible. Currently supported options include {==Windows Server 2016, Windows Server 2019 and Windows Server 2022 for servers, and Windows 10 and Windows 11 21H2 and upwards for workstations.==}
+El soporte extendido de Windows 7 y Windows Server 2008 R2 finalizó el 14 de enero de 2020 y el producto ahora se clasifica como obsoleto y no recibirá más actualizaciones de seguridad.
+De manera similar, el soporte para Windows 10 1809 finalizó el 10 de noviembre de 2020.
+#### Impacto: Alto
+No se proporcionarán más actualizaciones para este{||os} sistema{||s} operativo{||s}, y el software será cada vez más vulnerable a ataques con el paso del tiempo. {==Existen varias vulnerabilidades explotables de forma remota en Windows XP para las cuales el código de exploit está disponible públicamente==}.
+#### Probabilidad: Alto
+Este{||os} sistema{||s} operativo{||s} {es||son} probable{||} de ser cada vez más atacado{||s} activamente con el paso del tiempo. {==OPTION==} Además, existen varias vulnerabilidades explotables de forma remota en cada uno de estos sistemas para las cuales el código de exploit está disponible públicamente, algunas de las cuales pueden conducir a la ejecución remota de código y al compromiso total del sistema afectado{||s}.
+#### Recomendación
+Se recomienda considerar la actualización a sistemas operativos con soporte a la brevedad posible. Las opciones actualmente compatibles incluyen {==Windows Server 2016, Windows Server 2019 y Windows Server 2022 para servidores, y Windows 10 y Windows 11 21H2 en adelante para estaciones de trabajo.==}
 
-The following link from NCSC provides short-term mitigation guidelines for organisations unable to migrate from obsolete software in time:
+El siguiente enlace del NCSC proporciona directrices de mitigación a corto plazo para organizaciones que no pueden migrar desde software obsoleto a tiempo:
 
 [https://www.ncsc.gov.uk/guidance/obsolete-platforms-security-guidance]()
 
-Please also note that many legacy applications will require specific operating system configuration changes to be made before they can be made to run successfully on the latest supported versions of Windows.
+Tenga en cuenta también que muchas aplicaciones heredadas requerirán cambios específicos en la configuración del sistema operativo antes de poder ejecutarse correctamente en las últimas versiones compatibles de Windows.

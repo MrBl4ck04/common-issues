@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "3.1"
 ---
-### Storage Secure Transfer Not Enabled
-The following storage account{s||} did not have the "Secure transfer required" option enabled. This allows requests to the accounts from insecure connections (e.g. HTTP instead of HTTPS).
+### Transferencia Segura de Almacenamiento No Habilitada
+Las siguientes cuenta{s||} de almacenamiento no tenían habilitada la opción "Se requiere transferencia segura". Esto permite solicitudes a las cuentas desde conexiones inseguras (por ejemplo, HTTP en lugar de HTTPS).
 
 {==ACCOUNT_LIST==}
-#### Impact: Medium
-An attacker could sniff sensitive information transmitted by storage account{s||} off the network.
-#### Likelihood: Low
-To sniff sensitive information from a storage account an attacker on another host would need to use an attack such as ARP poisoning.
-#### Recommendation
-Consider enabling the "Secure transfer required" option on critical Azure assets. Further details on how to enable the "Secure transfer required" option can be found at the following URL:
+#### Impacto: Medio
+Un atacante podría interceptar información sensible transmitida por la{s||} cuenta{s||} de almacenamiento en la red.
+#### Probabilidad: Bajo
+Para interceptar información sensible de una cuenta de almacenamiento, un atacante en otro host necesitaría utilizar un ataque como el envenenamiento ARP.
+#### Recomendación
+Se recomienda considerar habilitar la opción "Se requiere transferencia segura" en los activos críticos de Azure. Más detalles sobre cómo habilitar esta opción pueden encontrarse en la siguiente URL:
 
 [https://docs.microsoft.com/en-us/azure/storage/common/storage-require-secure-transfer]()

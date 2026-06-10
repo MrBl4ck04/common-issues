@@ -2,22 +2,22 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Potentially Insufficient Privilege Management
-{==OPTION==}Inspection of the Azure portal revealed that almost all users were granted subscription admin and resource admin privileges.
+### Gestión de Privilegios Potencialmente Insuficiente
+{==OPTION==}La inspección del portal de Azure reveló que casi todos los usuarios tienen otorgados privilegios de administrador de suscripción y de administrador de recursos.
 
-{==OPTION==}Inspection of the Azure portal revealed that most of the users were assigned either "Owner" or "Contributor" permissions, although this may not be necessarily required. In addition, some of these have "Global Administrator" permissions on Azure Active Directory resources, as shown below:
+{==OPTION==}La inspección del portal de Azure reveló que la mayoría de los usuarios tienen asignados permisos de "Propietario" o "Colaborador", aunque esto puede no ser estrictamente necesario. Además, algunos de ellos tienen permisos de "Administrador Global" en los recursos de Azure Active Directory, como se muestra a continuación:
 
 {==TABLE |Name|Owner|Contributor|Global Administrator|==}
-#### Impact: High
-An attacker compromising resources assigned to these roles could escalate their privileges in order to gain administrative access to the Azure environment. This could allow them to take full control of the environment and customer data.
-#### Likelihood: Low
-An attacker would first need to compromise a resource assigned to these roles using a different vulnerability or gain a low privileged access to the Azure Management Console.
-#### Recommendation
-Ensure that regular auditing of user access rights is undertaken to prevent inappropriate permissions from being granted to user accounts. Privileges should be assigned using a least privileged principle. Please refer to the following articles for further information on Azure role based access control:
+#### Impacto: Alto
+Un atacante que comprometa recursos asignados a estos roles podría escalar sus privilegios para obtener acceso administrativo al entorno de Azure. Esto podría permitirle tomar el control total del entorno y los datos de los clientes.
+#### Probabilidad: Bajo
+Un atacante primero necesitaría comprometer un recurso asignado a estos roles mediante una vulnerabilidad diferente u obtener acceso con bajos privilegios a la Consola de Administración de Azure.
+#### Recomendación
+Se recomienda realizar auditorías periódicas de los derechos de acceso de los usuarios para evitar que se otorguen permisos inapropiados a las cuentas. Los privilegios deben asignarse siguiendo el principio de privilegio mínimo. Para más información sobre el control de acceso basado en roles de Azure, consulte los siguientes artículos:
 
 [https://docs.microsoft.com/en-us/azure/role-based-access-control/overview]()
 [https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal]()
 
-For Azure AD resources consider creating a periodic access control review task in the Azure portal. More information can be found at the following URL:
+Para los recursos de Azure AD, considere crear una tarea periódica de revisión de control de acceso en el portal de Azure. Más información puede encontrarse en la siguiente URL:
 
 [https://docs.microsoft.com/en-us/azure/active-directory/governance/access-reviews-overview]()

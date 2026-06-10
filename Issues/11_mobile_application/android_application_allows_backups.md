@@ -2,19 +2,19 @@
 category: "MOB-PLF"
 cvss: "2.9"
 ---
-### Android Application Allows Backups
-A user with physical access to the device where the Android application is installed can create a backup of the application's private data directory, which includes application files{==, such as databases and shared preferences==}.
+### Aplicación Android Permite Copias de Seguridad
+Un usuario con acceso físico al dispositivo donde está instalada la aplicación Android puede crear una copia de seguridad del directorio de datos privados de la aplicación, lo que incluye los archivos de la aplicación{==, tales como bases de datos y preferencias compartidas==}.
 
-This can be done by utilising Android Debug Bridge's (ADB) backup feature. The database can then be downloaded for offline processing, as shown below:
+Esto puede realizarse utilizando la función de copia de seguridad de Android Debug Bridge (ADB). La base de datos puede descargarse posteriormente para su procesamiento sin conexión, como se muestra a continuación:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-An attacker gaining access to the application's {==sensitive files, such as XREF==} would be able to read sensitive data, such as {==credentials and personal user details==}.
-#### Likelihood: Low
-An attacker would need to have physical access to the device, to be able to unlock it and connect to it with ADB. This could also depend on other factors, such as the device having the Android USB debugging enabled.
-#### Recommendation
-Consider disallowing backups through ADB. This can be done by setting the "android:allowBackup" attribute to "false" in the application's manifest file ("AndroidManifest.xml").
+#### Impacto: Medio
+Un atacante que obtenga acceso a los {==archivos sensibles de la aplicación, como XREF==} podría leer datos sensibles, como {==credenciales y datos personales del usuario==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría tener acceso físico al dispositivo, poder desbloquearlo y conectarse a él mediante ADB. Esto también podría depender de otros factores, como que el dispositivo tenga habilitada la depuración USB de Android.
+#### Recomendación
+Se recomienda deshabilitar las copias de seguridad a través de ADB. Esto puede hacerse configurando el atributo "android:allowBackup" en "false" en el archivo de manifiesto de la aplicación ("AndroidManifest.xml").
 
-Note that this attribute is set to "true" by default and has to be explicitly set to "false" to prevent backups.
+Cabe señalar que este atributo está configurado como "true" por defecto y debe establecerse explícitamente en "false" para evitar las copias de seguridad.
 
-Please also note that a sufficiently motivated attacker with physical access to the victim device would be able to root the device and obtain access to every application's private data directory.
+También se debe tener en cuenta que un atacante suficientemente motivado con acceso físico al dispositivo víctima podría rootear el dispositivo y obtener acceso al directorio de datos privados de cualquier aplicación.

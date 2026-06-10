@@ -2,14 +2,14 @@
 category: "NET"
 cvss: "4"
 ---
-### Network Access Control Not Enforced
-It was possible to connect any network device to the internal network and begin accessing network services, provided that an active and patched network port was available. This indicates that no centralised access control is enforced on the network itself, although access control to specific resources is enforced by use of local or Active Directory domain authentication and authorisation.
-#### Impact: Medium
-An internal user could connect their own laptop or network device to the internal network in order to gather information, bypass restriction policies, or attempt to compromise the internal network.
-#### Likelihood: Low
-The layout of the office and the working pattern of {==CLIENTNAME==} makes it likely that an attempt to attach local network devices would be unnoticed. Exploiting this issue to access internal resources would require the use of valid credentials, or would require an attacker to exploit other vulnerabilities in the network, which may deter internal users.
-#### Recommendation
-Consider implementing network access control. There are a number of potential mechanisms for achieving this, including anti-virus quarantining, remote access filtering and patch scanning. The following articles give examples of potential solutions:
+### Control de Acceso de Red No Implementado
+Fue posible conectar cualquier dispositivo de red a la red interna y comenzar a acceder a los servicios de red, siempre que hubiera disponible un puerto de red activo y con parches aplicados. Esto indica que no se aplica ningún control de acceso centralizado en la red en sí misma, aunque el control de acceso a recursos específicos se aplica mediante el uso de autenticación y autorización local o del dominio de Active Directory.
+#### Impacto: Medio
+Un usuario interno podría conectar su propio portátil o dispositivo de red a la red interna con el fin de recopilar información, eludir políticas de restricción o intentar comprometer la red interna.
+#### Probabilidad: Bajo
+La distribución de la oficina y el patrón de trabajo de {==CLIENTNAME==} hace probable que un intento de conectar dispositivos de red locales pasara desapercibido. Explotar este problema para acceder a recursos internos requeriría el uso de credenciales válidas, o bien que un atacante explotara otras vulnerabilidades en la red, lo que podría disuadir a los usuarios internos.
+#### Recomendación
+Se recomienda implementar control de acceso de red. Existen varios mecanismos potenciales para lograrlo, incluyendo cuarentena de antivirus, filtrado de acceso remoto y escaneo de parches. Los siguientes artículos muestran ejemplos de posibles soluciones:
 
 Microsoft Network Access Protection
 [https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831683(v=ws.11)]()

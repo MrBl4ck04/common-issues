@@ -2,20 +2,20 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.3"
 ---
-### Domain Registered to Individual
-The domain{s below are|| DOMAIN is} registered to an individual, rather than to an organisational address.
+### Dominio Registrado a Nombre de una Persona
+El dominio{s a continuación están|| DOMAIN está} registrado{s||} a nombre de una persona individual, en lugar de a una dirección organizacional.
 
 {==DOMAINS==}
 
-The registrants information is available in the public WHOIS databases, as shown in the example below:
+La información del registrante está disponible en las bases de datos públicas de WHOIS, como se muestra en el ejemplo a continuación:
 
 $ whois {==DOMAIN==}
 ```
 {==FIXME==}
 ```
-#### Impact: Low
-Unnecessary information, which could be used for in social engineering attacks is disclosed. Additionally, if this individual leaves the organisation, they will retain control of the domain, and will receive any notifications related to it, such as domain expiration warnings.
-#### Likelihood: Medium
-Domain information is publicly available and it is usually gathered by attackers willing to learn more about potential victims.
-#### Recommendation
-Update the domain registration information to a generic address and job title at the organisation, rather than an individual.
+#### Impacto: Bajo
+Se divulga información innecesaria que podría utilizarse en ataques de ingeniería social. Además, si esta persona abandona la organización, retendrá el control del dominio y recibirá cualquier notificación relacionada con él, como avisos de vencimiento.
+#### Probabilidad: Medio
+La información de dominio es de acceso público y generalmente es recopilada por atacantes que desean conocer más sobre posibles víctimas.
+#### Recomendación
+Se recomienda actualizar la información de registro del dominio a una dirección y cargo genérico dentro de la organización, en lugar de a una persona individual.

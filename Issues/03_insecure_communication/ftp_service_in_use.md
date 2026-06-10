@@ -14,17 +14,17 @@ generation:
       .map((x) => `* ${x}`)
       .join("\n");
 ---
-### FTP Service in Use
-The affected system{s||} {are||is} running a File Transfer Protocol (FTP) service. FTP is an insecure protocol in the sense that it is not encrypted. Anyone intercepting the data that passes between the FTP client and the FTP server will be able to read the clear text communication, including logins, passwords and downloaded files. {==OPTIONAL==} Note that, although encryption is available through the STARTTLS command {==on some servers==}, this is not enforced.
+### Servicio FTP en Uso
+El sistema afectado{s||} {están||está} ejecutando un servicio de Protocolo de Transferencia de Archivos (FTP). FTP es un protocolo inseguro en el sentido de que no está cifrado. Cualquier persona que intercepte los datos que pasan entre el cliente FTP y el servidor FTP podrá leer la comunicación en texto claro, incluyendo inicios de sesión, contraseñas y archivos descargados. {==OPTIONAL==} Tenga en cuenta que, aunque el cifrado está disponible mediante el comando STARTTLS {==en algunos servidores==}, esto no se aplica de manera obligatoria.
 
 {==PLACEHOLDER==}
-#### Impact: Medium
-If someone was able to intercept the data passing clear text over the network the username and password could be compromised, allowing unauthorised access to the FTP server.
-#### Likelihood: Low
-To intercept the clear text passwords off the network an attacker on another host would need to use an attack such as an ARP poisoning attack.
-#### Recommendation
-Replace the FTP service with a more secure protocol such as SFTP, or tunnel FTP over SSL.
+#### Impacto: Medio
+Si alguien pudiera interceptar los datos que pasan en texto claro por la red, el nombre de usuario y la contraseña podrían verse comprometidos, permitiendo el acceso no autorizado al servidor FTP.
+#### Probabilidad: Bajo
+Para interceptar las contraseñas en texto claro de la red, un atacante en otro host necesitaría utilizar un ataque como el de envenenamiento ARP.
+#### Recomendación
+Se recomienda reemplazar el servicio FTP con un protocolo más seguro como SFTP, o tunelizar FTP sobre SSL.
 
-{==OPTION IF MICROSOFT==} The Microsoft IIS service in use can be configured to require SSL. The following URL gives detailed configuration steps:
+{==OPTION IF MICROSOFT==} El servicio Microsoft IIS en uso puede configurarse para requerir SSL. La siguiente URL proporciona los pasos de configuración detallados:
 
 [https://docs.microsoft.com/en-gb/iis/configuration/system.applicationhost/sites/site/ftpserver/security/ssl]()

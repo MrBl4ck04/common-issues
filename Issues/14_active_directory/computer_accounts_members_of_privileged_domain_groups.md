@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "8.3"
 ---
-### Computer Accounts Members of Privileged Domain Groups
-A review of the {==PRIVILEGEDDOMAINGROUP==} group contained a number of computer accounts:
+### Cuentas de Equipo Miembros de Grupos de Dominio Privilegiados
+Una revisión del grupo {==PRIVILEGEDDOMAINGROUP==} reveló que contiene varias cuentas de equipo:
 
 {==COMPUTERACCOUNTS==}
 
-The {==PRIVILEGEDDOMAINGROUP==} group was found to be part of the local administrators group on a large number of systems, however this group contains computer accounts which can be leveraged by an attacker to authenticate to systems with administrative privileges.
-#### Impact: High
-An attacker exploiting a computer account either by obtaining a password from the Windows LSA secrets registry hive or by relaying account hashes {==XREFNTLMRELAY==} can gain administrative access on a large number of workstations within the {==CLIENTNAME==} environment.
-#### Likelihood: Medium
-A number of computer accounts are part of a privileged domain group with local administrative access to a large number of computers throughout the {==CLIENTNAME==} environment {==XREFLOCALADMINGROUP==}. It may be common practice within {==CLIENTNAME==} and as such, it could be likely that more computer accounts are added to privileged domain groups at time progresses.
-#### Recommendation
-Review current privileged domain groups such as {==EXAMPLEGROUP==} group and remove computer accounts and instead, add service accounts to these groups to reduce the privileges required by the services. If computer accounts are required to be included in these domain groups, then consider enabling the "Account is sensitive and cannot be delegated" for these accounts to ensure that authentication credentials are not relayed to attacker controlled systems. For more information please refer to the following article:
+Se encontró que el grupo {==PRIVILEGEDDOMAINGROUP==} forma parte del grupo de administradores locales en un gran número de sistemas; sin embargo, este grupo contiene cuentas de equipo que pueden ser aprovechadas por un atacante para autenticarse en sistemas con privilegios administrativos.
+#### Impacto: Alto
+Un atacante que explote una cuenta de equipo, ya sea obteniendo una contraseña del registro LSA secrets de Windows o retransmitiendo hashes de cuenta {==XREFNTLMRELAY==}, puede obtener acceso administrativo en un gran número de estaciones de trabajo dentro del entorno de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+Varias cuentas de equipo forman parte de un grupo de dominio privilegiado con acceso de administrador local en un gran número de equipos en todo el entorno de {==CLIENTNAME==} {==XREFLOCALADMINGROUP==}. Esto podría ser una práctica habitual dentro de {==CLIENTNAME==} y, como tal, es probable que se agreguen más cuentas de equipo a grupos de dominio privilegiados con el tiempo.
+#### Recomendación
+Se recomienda revisar los grupos de dominio privilegiados actuales, como el grupo {==EXAMPLEGROUP==}, y eliminar las cuentas de equipo reemplazándolas por cuentas de servicio en dichos grupos para reducir los privilegios requeridos por los servicios. Si es necesario incluir cuentas de equipo en estos grupos de dominio, considerar habilitar la opción "La cuenta es confidencial y no se puede delegar" para estas cuentas, con el fin de garantizar que las credenciales de autenticación no sean retransmitidas a sistemas controlados por atacantes. Para más información, consultar el siguiente artículo:
 
 [https://learn.microsoft.com/en-gb/archive/blogs/poshchap/security-focus-analysing-account-is-sensitive-and-cannot-be-delegated-for-privileged-accounts]()

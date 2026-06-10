@@ -2,11 +2,11 @@
 category: "MOB"
 cvss: "6.8"
 ---
-### Laptops Not Protected by Disk Encryption
-The sample laptop {==LAPTOP==} provided for testing did not utilise disk encryption. This would allow an attacker with physical access to a laptop to gain full control, and read or modify any information on the laptop.
-#### Impact: High
-An attacker gaining physical access to a laptop, whether onsite, or if the machine was stolen or decommissioned, would have unrestricted access to the information stored on it. This may include sensitive information, saved login credentials, or local passwords.
-#### Likelihood: Medium
-An attacker would need to gain unobserved physical access to a laptop. This is most likely to occur if the laptop is stolen, either from the office or while it has been taken offsite.
-#### Recommendation
-Consider implementing full disk encryption on all laptops. There are a number of enterprise level solutions available, such as Microsoft BitLocker. Some vendors of IT systems include their own encryption software as part of a bundle.
+### Equipos Portátiles Sin Protección de Cifrado de Disco
+El equipo portátil de muestra {==LAPTOP==} proporcionado para pruebas no utilizaba cifrado de disco. Esto permitiría a un atacante con acceso físico al equipo obtener control total y leer o modificar cualquier información almacenada en él.
+#### Impacto: Alto
+Un atacante que obtenga acceso físico a un equipo portátil, ya sea en las instalaciones o si el equipo fue robado o dado de baja, tendría acceso sin restricciones a la información almacenada en él. Esto podría incluir información sensible, credenciales de inicio de sesión guardadas o contraseñas locales.
+#### Probabilidad: Medio
+Un atacante necesitaría obtener acceso físico no observado a un equipo portátil. Esto es más probable que ocurra si el equipo es robado, ya sea de la oficina o mientras ha sido llevado fuera de las instalaciones.
+#### Recomendación
+Se recomienda implementar cifrado de disco completo en todos los equipos portátiles. Existen varias soluciones a nivel empresarial disponibles, como Microsoft BitLocker. Algunos proveedores de sistemas de TI incluyen su propio software de cifrado como parte de un paquete.

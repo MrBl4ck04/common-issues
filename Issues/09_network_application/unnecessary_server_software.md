@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Unnecessary Server Software
-Many of the servers throughout the {==CLIENTNAME==} network were seen to have unnecessary software installed. As an example, the server {==SERVERNAME==} was found to have the following potentially unnecessary software installed:
+### Software Innecesario en Servidores
+Se observó que muchos de los servidores de la red de {==CLIENTNAME==} tenían instalado software innecesario. Como ejemplo, el servidor {==SERVERNAME==} fue encontrado con el siguiente software potencialmente innecesario instalado:
 
 {==BULLET_LIST_OF_SOFTWARE==}
 
-{==OPTION)==} In many cases they were also seen to be running old and insecure versions (see section {==XREFOldThirdPartySoftware==}).
-#### Impact: Medium
-Unnecessary software greatly increases the attack surface of the system, especially for externally facing software such as web browser plugins. Additionally, its presence on the servers indicates weaknesses in change management and system hardening processes.
-#### Likelihood: Medium
-Unnecessary software was seen to be present on a large number of systems{==, and in many cases it was outdated.==}
-#### Recommendation
-Review change management and system hardening procedures to ensure that unnecessary software is not installed on production systems, and that where software is installed there is a clear and justified business case for it. Remove any unnecessary software from existing servers, and ensure that any remaining software is kept up to date with the latest security patches.
+{==OPTION)==} En muchos casos, también se observó que ejecutaban versiones antiguas e inseguras (véase la sección {==XREFOldThirdPartySoftware==}).
+#### Impacto: Medio
+El software innecesario incrementa considerablemente la superficie de ataque del sistema, especialmente en el caso de software orientado al exterior, como los plugins de navegadores web. Además, su presencia en los servidores indica debilidades en los procesos de gestión de cambios y de hardening de sistemas.
+#### Probabilidad: Medio
+Se observó la presencia de software innecesario en un gran número de sistemas{==, and in many cases it was outdated.==}
+#### Recomendación
+Se recomienda revisar los procedimientos de gestión de cambios y hardening de sistemas para garantizar que no se instale software innecesario en los sistemas en producción, y que cuando se instale software exista un caso de negocio claro y justificado. Eliminar cualquier software innecesario de los servidores existentes y asegurarse de que el software restante se mantenga actualizado con los últimos parches de seguridad.

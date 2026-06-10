@@ -2,13 +2,13 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### No Azure Portal Alert Rules Configured
-A review of the Azure portal determined that no alerting rules had been configured for the portal, or for any of the storage accounts or service buses, as shown in the screenshot below:
+### No Se Han Configurado Reglas de Alerta en el Portal de Azure
+Una revisión del portal de Azure determinó que no se habían configurado reglas de alerta para el portal, ni para ninguna de las cuentas de almacenamiento o service buses, como se muestra en la siguiente captura de pantalla:
 
 {==XREF_SCREENSHOT==}
-#### Impact: Medium
-While the Azure platform may provide some default alerting, it is unlikely to be appropriate for the {==CLIENTNAME_ENVIRONMENT==} environment. Consequently, any security or availability issues affecting the systems may not be identified in a timely manner, potentially resulting in system outages.
-#### Likelihood: Low
-Other monitoring systems may be used in place of the built-in Azure alerting, including within the hosted environment.
-#### Recommendation
-Consider configuring alerting on key systems, particularly those in the {==production|staging|dev==} environment, so that issues can be quickly identified and resolved by the appropriate staff.
+#### Impacto: Medio
+Aunque la plataforma de Azure puede proporcionar algunas alertas predeterminadas, es probable que no sean adecuadas para el entorno de {==CLIENTNAME_ENVIRONMENT==}. En consecuencia, los problemas de seguridad o disponibilidad que afecten a los sistemas podrían no identificarse de forma oportuna, lo que podría resultar en interrupciones del servicio.
+#### Probabilidad: Bajo
+Es posible que se utilicen otros sistemas de monitoreo en lugar de las alertas integradas de Azure, incluso dentro del entorno alojado.
+#### Recomendación
+Se recomienda considerar la configuración de alertas en los sistemas clave, especialmente los del entorno de {==production|staging|dev==}, para que los problemas puedan ser identificados y resueltos rápidamente por el personal correspondiente.

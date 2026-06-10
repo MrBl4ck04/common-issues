@@ -2,25 +2,25 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Apache UserDir User Enumeration
-An attacker can determine whether operating system user names are valid by seeing if their home directory exists by making specific requests to the Apache web server. The following link shows that "root" exists as a permission error is displayed.
+### Enumeración de Usuarios mediante Apache UserDir
+Un atacante puede determinar si los nombres de usuario del sistema operativo son válidos verificando si su directorio personal existe mediante solicitudes específicas al servidor web Apache. El siguiente enlace muestra que el usuario "root" existe, ya que se muestra un error de permisos.
 
 {==http://website/~root==}
 ```
 You don't have permission to access /~root on this server.
 ```
 
-When an invalid username is used, a different error message is returned:
+Cuando se utiliza un nombre de usuario inválido, se devuelve un mensaje de error diferente:
 {==http://website/~invaliduser==}
 ```
 {==ERROR==}
 ```
-#### Impact: Low
-An attacker can use this to identify valid user accounts on the system. These usernames could then be used as part of a password guessing or social engineering attack.
-#### Likelihood: Medium
-This is a common vulnerability and a number of automated tools exist are publicly available to exploit it. However, an attacker would need to guess valid passwords or exploit another vulnerability in order to take advantage of this issue.
-#### Recommendation
-Consider disabling the default enabled "UserDir" directive in the Apache "httpd.conf" file as follows:
+#### Impacto: Bajo
+Un atacante puede usar esto para identificar cuentas de usuario válidas en el sistema. Estos nombres de usuario podrían luego utilizarse en un ataque de adivinación de contraseñas o de ingeniería social.
+#### Probabilidad: Medio
+Esta es una vulnerabilidad común y existen varias herramientas automatizadas disponibles públicamente para explotarla. Sin embargo, un atacante necesitaría adivinar contraseñas válidas o explotar otra vulnerabilidad para aprovecharse de este problema.
+#### Recomendación
+Considerar deshabilitar la directiva "UserDir" habilitada por defecto en el archivo "httpd.conf" de Apache de la siguiente manera:
 
 ```
 UserDir Disabled

@@ -2,16 +2,16 @@
 category: "CNF"
 cvss: "TBA"
 ---
-### DTP Enabled
-The Dynamic Trunking Protocol (DTP) was found to be enabled on the interface{s||} of the above device{s||}. DTP is used to negotiate Virtual Local Area Network (VLAN) trunking between switches. When enabled, the switch can dynamically negotiate trunking with an attached switch without requiring manual configuration.
+### DTP Habilitado
+Se encontró que el Protocolo de Troncalización Dinámica (DTP) estaba habilitado en la{s||} interfaz{es||} del dispositivo{s||} mencionado anteriormente. DTP se utiliza para negociar la troncalización de Redes de Área Local Virtuales (VLAN) entre switches. Cuando está habilitado, el switch puede negociar dinámicamente la troncalización con un switch conectado sin necesidad de configuración manual.
 
-Once the negotiation is successful, any VLANs configured to trunk will be allowed to pass between the connected device{s||}. If specific VLANs have not been specified, all VLANs will be permitted over the trunk.
-#### Impact: Medium
-An attacker with access to the internal network could attempt to negotiate a trunk link with the device to gain access to all VLANs configured on the trunk. This could allow an attacker to bypass network segregation used to restrict access between VLANs, potentially compromising sensitive devices.
-#### Likelihood: Low
-Public tools can be used by an attacker to negotiate trunk access with the switch. However, the attacker would need to be connected to the internal network to exploit this issue.
-#### Recommendation
-If not required, disable DTP on the device interfaces. Consider configuring the switch ports to access mode. This can be achieved by using the interface command below. If it is required, DTP only poses a low risk, consider an internal risk assessment regarding leaving DTP enabled.
+Una vez que la negociación es exitosa, cualquier VLAN configurada para trunking tendrá permitido el paso entre los dispositivos conectado{s||}. Si no se han especificado VLANs concretas, se permitirá el paso de todas las VLANs por el trunk.
+#### Impacto: Medio
+Un atacante con acceso a la red interna podría intentar negociar un enlace trunk con el dispositivo para obtener acceso a todas las VLANs configuradas en el trunk. Esto podría permitirle eludir la segmentación de red utilizada para restringir el acceso entre VLANs, comprometiendo potencialmente dispositivos sensibles.
+#### Probabilidad: Bajo
+Existen herramientas públicas que un atacante puede usar para negociar acceso trunk con el switch. Sin embargo, el atacante necesitaría estar conectado a la red interna para explotar esta vulnerabilidad.
+#### Recomendación
+Si no es necesario, se recomienda deshabilitar DTP en las interfaces del dispositivo. Considere configurar los puertos del switch en modo de acceso. Esto puede lograrse utilizando el siguiente comando de interfaz. Si DTP es necesario, solo representa un riesgo bajo; considere realizar una evaluación de riesgos interna sobre mantenerlo habilitado.
 
 ```
 switchport mode access

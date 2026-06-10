@@ -2,17 +2,17 @@
 category: "UPD"
 cvss: "TBA"
 ---
-### Old Version of Cisco ASA Software
-The operating system version of the Cisco ASA firewall{s||} listed above {are||is} outdated. The version in use is {==version==}, which was released on {==date==}. {==OPTION==} This version reached its end of life date on {==date==} and as such it will no longer receive bug fixed and security fixes.
+### Versión Desactualizada del Software Cisco ASA
+La versión del sistema operativo del firewall{s||} Cisco ASA listado{s||} anteriormente está desactualizada. La versión en uso es {==version==}, lanzada el {==date==}. {==OPTION==} Esta versión alcanzó su fecha de fin de vida el {==date==} y, por lo tanto, ya no recibirá correcciones de errores ni de seguridad.
 
-The specific version in use may be vulnerable to:
+La versión específica en uso puede ser vulnerable a:
 
 {==vulnerability bullet points + CVEs if possible==}
-#### Impact: High
-There are numerous vulnerabilities in the above versions of Cisco ASA, which may allow an attacker to compromise the device, perform denial of service, or gain unauthorised access to the organisation's network.
-#### Likelihood: Medium
-{==OPTION Increase the likelihood if there are publicly available exploits which could lead to the compromise of the device or network==}The identified security issues are well documented and some of the weaknesses have publicly available exploitation code. {==OPTION However, note that successful exploitation of many of these vulnerabilities requires specific configurations to be in place, or authenticated access to be gained prior to exploitation.==}
-#### Recommendation
-Update the device to the latest secure and stable software version that is compatible with the hardware. Please refer to the Cisco website below for further information on upgrading to the latest compatible version:
+#### Impacto: Alto
+Existen numerosas vulnerabilidades en las versiones indicadas de Cisco ASA que podrían permitir a un atacante comprometer el dispositivo, realizar una denegación de servicio o acceder sin autorización a la red de la organización.
+#### Probabilidad: Medio
+{==OPTION Increase the likelihood if there are publicly available exploits which could lead to the compromise of the device or network==}Los problemas de seguridad identificados están bien documentados y algunos de ellos cuentan con código de explotación disponible públicamente. {==OPTION However, note that successful exploitation of many of these vulnerabilities requires specific configurations to be in place, or authenticated access to be gained prior to exploitation.==}
+#### Recomendación
+Se recomienda actualizar el dispositivo a la versión de software más reciente, segura y estable compatible con el hardware. Consulte el sitio web de Cisco a continuación para obtener más información sobre la actualización a la última versión compatible:
 
 [https://www.cisco.com/c/en/us/td/docs/security/asa/compatibility/asamatrx.html]()

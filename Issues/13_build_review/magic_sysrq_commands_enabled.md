@@ -2,18 +2,18 @@
 category: "CNF"
 cvss: "2.1"
 ---
-### Magic SysRq Commands Enabled
-Linux provides a number of keyboard shortcuts to perform low-level operating system actions, which can be accessed by pressing the Ctrl, Alt and SysRq (or in the case of a laptop, printscreen) keys, in combination with a specific letter. These can be used to perform actions such as remounting the filesystem as read only, killing processes, or causing an immediate reboot or crash of the system.
+### Comandos Magic SysRq Habilitados
+Linux proporciona una serie de atajos de teclado para realizar acciones de bajo nivel en el sistema operativo, a los que se puede acceder presionando las teclas Ctrl, Alt y SysRq (o en el caso de un portátil, Impr Pant) en combinación con una letra específica. Estas pueden utilizarse para realizar acciones como remontar el sistema de archivos como solo lectura, terminar procesos o provocar un reinicio o bloqueo inmediato del sistema.
 
-A full list of functionality can be found in the following article, {==OPTION==} although some of these commands are disabled in Debian by default.
+Una lista completa de funcionalidades puede encontrarse en el siguiente artículo, {==OPTION==} aunque algunos de estos comandos están deshabilitados en Debian por defecto.
 
 [https://www.kernel.org/doc/html/v4.15/admin-guide/sysrq.html#what-are-the-command-keys]()
-#### Impact: Medium
-An attacker can perform unintended actions on the system, such as killing the graphical X11 server. {==OPTION==} However, it did not appear to be possible to use these to gain further access to the system.
-#### Likelihood: Low
-While the magic SysRq keys are well known, there is no obvious path to exploit them.
-#### Recommendation
-Ensure that magic SysRq keys are disabled with the following sysctl options:
+#### Impacto: Medio
+Un atacante puede realizar acciones no deseadas en el sistema, como terminar el servidor gráfico X11. {==OPTION==} Sin embargo, no parecía ser posible utilizar estos comandos para obtener acceso adicional al sistema.
+#### Probabilidad: Bajo
+Aunque las teclas magic SysRq son bien conocidas, no existe una ruta obvia para explotarlas de forma significativa.
+#### Recomendación
+Se recomienda asegurar que las teclas magic SysRq estén deshabilitadas con las siguientes opciones de sysctl:
 
 ```
 kernel.sysrq = 0

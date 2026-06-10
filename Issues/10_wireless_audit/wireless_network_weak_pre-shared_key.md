@@ -2,15 +2,15 @@
 category: "ATH"
 cvss: "2.4"
 ---
-### Wireless Network Weak Pre-Shared Key
-Inspection of the device configuration for the sample {==DEVICETYPE==} "{==DEVICENAME==}" indicated that the pre-shared key (PSK), used to protect the wireless communication between the router and the designated user's laptop, was relatively weak. {==OPTION==} The key was {==REASON_CONSIDERED_WEAK==}, as shown below:
+### Clave Precompartida Débil en la Red Inalámbrica
+La inspección de la configuración del dispositivo de muestra {==DEVICETYPE==} "{==DEVICENAME==}" indicó que la clave precompartida (PSK), utilizada para proteger la comunicación inalámbrica entre el router y el portátil del usuario designado, era relativamente débil. {==OPTION==} La clave era {==REASON_CONSIDERED_WEAK==}, como se muestra a continuación:
 
 {==MASKED_KEY==}
-#### Impact: Medium
-This password could be broken by manual guessing or a targeted brute-force attack.
-#### Likelihood: Low
-Someone would need to be motivated to target the wireless network exposed by this device. {==OPTION==} Due to the nature of {==CLIENTNAME==}s work an attacker would be interested in gaining access. {==OPTION==} As the SSID is directly based on the organisational name, it's more likely that this will be guessed by an attacker.
-#### Recommendation
-{==OPTION==} Consider if a move from a Pre-Shared Key environment to WPA2-Enterprise is possible and if so migrate staff to a WPA2-Enterprise based service which utilises individual accounts for each user.
+#### Impacto: Medio
+Esta contraseña podría ser comprometida mediante adivinación manual o un ataque de fuerza bruta dirigido.
+#### Probabilidad: Bajo
+Un atacante necesitaría estar motivado para atacar la red inalámbrica expuesta por este dispositivo. {==OPTION==} Dada la naturaleza del trabajo de {==CLIENTNAME==}, un atacante estaría interesado en obtener acceso. {==OPTION==} Como el SSID está directamente basado en el nombre de la organización, es más probable que un atacante lo adivine.
+#### Recomendación
+{==OPTION==} Se recomienda evaluar si es posible migrar de un entorno de clave precompartida a WPA2-Enterprise y, de ser así, migrar al personal a un servicio basado en WPA2-Enterprise que utilice cuentas individuales para cada usuario.
 
-Use a complex pre-shared key which complies with {==CLIENTNAME==} security policy and ensure this is changed periodically so that leaving staff do not retain access. {==OPTION==} Discussion with relevant staff indicated that randomly generated complex keys are generally used.
+Se recomienda utilizar una clave precompartida compleja que cumpla con la política de seguridad de {==CLIENTNAME==} y garantizar que se cambie periódicamente para que el personal que abandone la organización no conserve el acceso. {==OPTION==} La discusión con el personal relevante indicó que generalmente se utilizan claves complejas generadas aleatoriamente.

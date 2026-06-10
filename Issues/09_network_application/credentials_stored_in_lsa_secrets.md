@@ -2,25 +2,25 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Credentials Stored in LSA Secrets
-Several hosts were seen to run Windows services under the context of domain accounts. Windows stores encrypted credentials of these accounts in the registry, and they are typically referred to as LSA secrets. However, an attacker with local administrator rights can extract and decrypt them.
+### Credenciales Almacenadas en Secretos LSA
+Se identificaron varios hosts que ejecutan servicios de Windows bajo el contexto de cuentas de dominio. Windows almacena las credenciales cifradas de estas cuentas en el registro, denominadas comúnmente secretos LSA. Sin embargo, un atacante con derechos de administrador local puede extraerlas y descifrarlas.
 
-Further information about LSA secrets can be found at the following article:
+Se puede encontrar más información sobre los secretos LSA en el siguiente artículo:
 
 [https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management#lsa-protection]()
 
-Please note that the following {==domain administrator==} credentials were seen to be stored in the LSA secrets.
+Cabe señalar que las siguientes credenciales de {==domain administrator==} se encontraron almacenadas en los secretos LSA.
 
 {==XREF_TABLE==}
 
-{==OPTION==}For a full list of credentials extracted from LSA secrets, please see {==JOBREF==} - Internal Network Penetration Test Findings spreadsheet.
-#### Impact: High
-An attacker can obtain clear text passwords from the LSA secrets, potentially of highly privileged domain accounts that could result in a complete compromise of the Active Directory domain.
-#### Likelihood: Low
-The technique for obtaining clear text passwords from LSA secrets is well known, and a number of publicly available tools exist to perform this attack. However, an attacker would first need to obtain local administrator privileges on the affected systems.
-#### Recommendation
-Consider using built-in service account instead of highly privileged accounts to run Windows services. Further information can be found at the following article:
+{==OPTION==}Para un listado completo de las credenciales extraídas de los secretos LSA, consulte {==JOBREF==} - Hoja de hallazgos de la prueba de penetración de red interna.
+#### Impacto: Alto
+Un atacante puede obtener contraseñas en texto claro de los secretos LSA, posiblemente de cuentas de dominio con altos privilegios, lo que podría resultar en un compromiso total del dominio de Active Directory.
+#### Probabilidad: Bajo
+La técnica para obtener contraseñas en texto claro de los secretos LSA es ampliamente conocida, y existen diversas herramientas públicas para llevar a cabo este ataque. Sin embargo, un atacante primero necesitaría obtener privilegios de administrador local en los sistemas afectados.
+#### Recomendación
+Se recomienda utilizar cuentas de servicio integradas en lugar de cuentas con altos privilegios para ejecutar servicios de Windows. Se puede encontrar más información en el siguiente artículo:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-service-accounts]()
 
-{==OPTION==}Also, consider changing the password of the accounts that were extracted from LSA secrets.
+{==OPTION==}También se recomienda cambiar la contraseña de las cuentas que fueron extraídas de los secretos LSA.

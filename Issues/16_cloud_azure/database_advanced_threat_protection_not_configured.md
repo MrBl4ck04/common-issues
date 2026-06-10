@@ -2,17 +2,17 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Database Advanced Threat Protection Not Configured
+### Protección Avanzada contra Amenazas de Base de Datos No Configurada
 {== OPTION As with all cloud issues, be careful of recommending vendors paid features. This issue relates to a paid feature. Depending on the customers scenario you may wish to make this an informational issue and change the wording to say that this is available if they want it.==}
 
-The "{==DATABASE NAME==}" database does not use the "Advanced Threat Protection" (ATP) option offered by Microsoft, as shown in the screenshot below. ATP detects anomalous activities indicating unusual and potentially harmful attempts to access or exploit the database.
+La base de datos "{==DATABASE NAME==}" no utiliza la opción "Advanced Threat Protection" (ATP) ofrecida por Microsoft, como se muestra en la captura de pantalla a continuación. ATP detecta actividades anómalas que indican intentos inusuales y potencialmente dañinos de acceder o explotar la base de datos.
 
 {==XREF_SCREENSHOT==}
-#### Impact: Medium
-Attacks on the core database may not be detected in a timely manner, which could result in serious ramifications for {==CLIENTNAME==}.
-#### Likelihood: Low
-An attacker would need to exploit another vulnerability in order to leverage on this issue.
-#### Recommendation
-Consider enabling the "Advanced Threat Protection" option on critical Azure assets. Further details can be found at the following URL:
+#### Impacto: Medio
+Los ataques a la base de datos principal podrían no ser detectados de manera oportuna, lo que podría tener consecuencias graves para {==CLIENTNAME==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría explotar otra vulnerabilidad para aprovechar este problema.
+#### Recomendación
+Se recomienda habilitar la opción "Advanced Threat Protection" en los activos críticos de Azure. Puede encontrar más información en el siguiente enlace:
 
 [https://docs.microsoft.com/en-us/azure-advanced-threat-protection/what-is-atp]()

@@ -2,21 +2,21 @@
 category: "TBC"
 cvss: "TBC"
 ---
-### Network Devices Default Credentials
-The following service{s||} {were||was} seen to be using default credentials{==, including a default lack of authentication,==} on {their||its} {==OPTION web interface{s||}==}. Please note that due to the large number of services, a sampling approach was used and additional services using default passwords might be present which are not reported.
+### Dispositivos de Red con Credenciales por Defecto
+El siguiente servicio{s||} {were||was} observado utilizando credenciales por defecto{==, including a default lack of authentication,==} en {their||its} {==OPTION web interface{s||}==}. Tenga en cuenta que, debido a la gran cantidad de servicios, se utilizó un enfoque de muestreo y podrían existir servicios adicionales con contraseñas por defecto que no fueron reportados.
 
 {==SERVICES==}
 
-This can be seen in the following example, for the {==OPTION switch==} at {==HOST==} which was using default credentials of "{==USER/PASSWORD==}":
+Esto puede observarse en el siguiente ejemplo, para el {==OPTION switch==} en {==HOST==} que utilizaba las credenciales por defecto "{==USER/PASSWORD==}":
 
 {==SCREENSHOT==}
-#### Impact: Low
-{==OPTION Adjust for interesting devices==}An attacker with access to {these||this} system{s||} would be able to access unauthorised information and potentially render the device{s||} unavailable. However, the devices above were seen to be predominantly printers and other devices of limited exploitability.
-#### Likelihood: Medium
-Although this issue will be quickly identified by manual inspection, an attacker would have to be motivated to attack the organisation in this manner. However, any unauthenticated user with network level access would be able to exploit this vulnerability.
-#### Recommendation
-Change the default password{s||} for the system{s||} identified. Please refer to the following guidelines on how to implement secure passwords:
+#### Impacto: Bajo
+{==OPTION Adjust for interesting devices==}Un atacante con acceso a {these||this} sistema{s||} podría acceder a información no autorizada y potencialmente dejar el dispositivo{s||} fuera de servicio. Sin embargo, los dispositivos identificados fueron predominantemente impresoras y otros dispositivos de explotabilidad limitada.
+#### Probabilidad: Medio
+Aunque este problema sería identificado rápidamente mediante inspección manual, un atacante tendría que estar motivado para atacar a la organización de esta manera. Sin embargo, cualquier usuario no autenticado con acceso a nivel de red podría explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda cambiar la contraseña por defecto{s||} de los sistema{s||} identificados. Consulte las siguientes pautas sobre cómo implementar contraseñas seguras:
 
 [https://www.ncsc.gov.uk/collection/passwords/updating-your-approach]()
 
-Review policies and procedures to ensure that software and systems have their default password changed prior to deployment.
+Revisar las políticas y procedimientos para asegurarse de que el software y los sistemas tengan su contraseña por defecto cambiada antes de su despliegue.

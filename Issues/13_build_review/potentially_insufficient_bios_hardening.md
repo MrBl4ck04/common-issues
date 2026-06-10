@@ -2,19 +2,19 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Potentially Insufficient BIOS Hardening
-A number of additional hardening settings were identified in the BIOS that were not configured on the laptop{s||}.
+### Posible Fortalecimiento Insuficiente del BIOS
+Se identificó una serie de configuraciones de fortalecimiento adicionales en el BIOS que no estaban aplicadas en el equipo{s||}.
 
-| Name | Configured Setting | Recommended Setting |
+| Nombre | Configuración Actual | Configuración Recomendada |
 | ---- | ------------------ | ------------------- |
-| {==Secure Boot==} | Disabled | Enabled |
+| {==Secure Boot==} | Deshabilitado | Habilitado |
 
-{==OPTION==} Note that it may not be possible to implement Secure Boot with the current operating system.
-#### Impact: Medium
-A number of hardware devices are enabled in the BIOS that are not required, and could potentially be used to carry out unauthorised activity if the user is able to gain root access to the Linux operating system. Additionally, some security options such as TXT are disabled, which could potentially leave the system more vulnerable to exploitation.
-#### Likelihood: Low
-The BIOS hardening may increase the attack surface of the system, and could also prevent the use of certain operating system security features {==OPTION==} such as Device Guard, as discussed in section {==XREFVirtualisationBasedSecurityDisabled==}. {==OPTION==} Operating system level restrictions are in place that would prevent the use of most of these hardware devices.
-#### Recommendation
-Ensure that the BIOS is appropriately hardened, with unnecessary devices being disabled, and all relevant security features being configured.. Note that if future deployments use different hardware, additional BIOS hardening steps may be required.
+{==OPTION==} Tenga en cuenta que puede no ser posible implementar Secure Boot con el sistema operativo actual.
+#### Impacto: Medio
+Un atacante que obtenga acceso root al sistema operativo Linux podría aprovechar dispositivos de hardware habilitados en el BIOS que no son necesarios para llevar a cabo actividades no autorizadas. Esto podría resultar en una mayor exposición del sistema debido a que algunas opciones de seguridad, como TXT, se encuentran deshabilitadas.
+#### Probabilidad: Bajo
+El fortalecimiento insuficiente del BIOS puede incrementar la superficie de ataque del sistema y podría impedir el uso de ciertas características de seguridad del sistema operativo {==OPTION==} como Device Guard, tal como se analiza en la sección {==XREFVirtualisationBasedSecurityDisabled==}. {==OPTION==} Existen restricciones a nivel del sistema operativo que impedirían el uso de la mayoría de estos dispositivos de hardware.
+#### Recomendación
+Se recomienda asegurarse de que el BIOS esté correctamente fortalecido, con los dispositivos innecesarios deshabilitados y todas las características de seguridad relevantes configuradas. Tenga en cuenta que si en futuras implementaciones se utiliza hardware diferente, pueden requerirse pasos adicionales de fortalecimiento del BIOS.
 
-Consider creating a documented hardening process for each system used, with a formal specification of how the BIOS should be configured.
+Considerar crear un proceso de fortalecimiento documentado para cada sistema utilizado, con una especificación formal de cómo debe configurarse el BIOS.

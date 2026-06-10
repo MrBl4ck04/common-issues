@@ -2,15 +2,15 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Default Local Administrator Account Enabled
-The default local Administrator account (RID 500) was found to be enabled on the affected system{s||} listed above.
+### Cuenta de Administrador Local Predeterminada Habilitada
+La cuenta de Administrador local predeterminada (RID 500) fue encontrada habilitada en el sistema{s||} afectado{s||} listado{s||} anteriormente.
 
-{==OPTION==} Additionally, this account was seen to have the same password on a number of systems (see issue {==XREFLocalAdministatorPasswordReuse==}), including the test workstation provided.
-#### Impact: High
-Anyone obtaining the local Administrator password, or its hash, can fully compromise the system. As the local Administrator account cannot be locked out, it is more susceptible to brute force attacks. Attackers obtaining this accounts' hash would be able to pass-the-hash and authenticate on other servers.
-#### Likelihood: Low
-Although the default local Administrator account (RID 500) is typically abused by malicious users, an attacker would need to obtain the local Administrator password hash in order to perform further attacks. {==OPTION==} Note that as the system{s are|| is} not encrypted, this would be trivial with unrestricted physical access.
-#### Recommendation
-Consider disabling the local Administrator account if it is not required. Alternatively, consider implementing the Windows Local Administrator Password Solution (Windows LAPS), which automatically changes the Administrator password to a strong unique password on each system, changes the password every two weeks and stores the passwords in Active Directory. Please see the following article for further information:
+{==OPTION==} Adicionalmente, se observó que esta cuenta tenía la misma contraseña en varios sistemas (véase el problema {==XREFLocalAdministatorPasswordReuse==}), incluyendo la estación de trabajo de prueba proporcionada.
+#### Impacto: Alto
+Cualquier persona que obtenga la contraseña del Administrador local, o su hash, puede comprometer completamente el sistema. Dado que la cuenta de Administrador local no puede bloquearse, es más susceptible a ataques de fuerza bruta. Esto podría resultar en que un atacante que obtenga el hash de esta cuenta pueda realizar un ataque pass-the-hash y autenticarse en otros servidores.
+#### Probabilidad: Bajo
+Aunque la cuenta de Administrador local predeterminada (RID 500) es habitualmente explotada por usuarios malintencionados, un atacante necesitaría obtener el hash de la contraseña del Administrador local para realizar ataques adicionales. {==OPTION==} Nótese que, dado que el sistema{s no está||s no están} cifrado{s||}, esto sería trivial con acceso físico sin restricciones.
+#### Recomendación
+Se recomienda deshabilitar la cuenta de Administrador local si no es necesaria. Alternativamente, considere implementar la Solución de Contraseña de Administrador Local de Windows (Windows LAPS), que cambia automáticamente la contraseña del Administrador a una contraseña única y robusta en cada sistema, cambia la contraseña cada dos semanas y almacena las contraseñas en Active Directory. Consulte el siguiente artículo para más información:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview]()

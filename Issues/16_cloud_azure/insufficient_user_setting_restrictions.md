@@ -2,21 +2,21 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Insufficient User Setting Restrictions
-Current settings allow standard Azure AD users to {==register new applications, to connect their work accounts to LinkedIn and to also access the Azure AD administration portal==}, as shown in the settings below:
+### Restricciones Insuficientes en la Configuración de Usuarios
+La configuración actual permite a los usuarios estándar de Azure AD {==register new applications, to connect their work accounts to LinkedIn and to also access the Azure AD administration portal==}, como se muestra en la configuración a continuación:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-{==IF Azure AD Admin Portal==}Standard users will be able to authenticate and access the Azure AD administration portal. This may lead to further attacks in case a vulnerability exists on the portal that allows users access to unauthorised functionality or data. {==IF register new applications==}Additionally, malicious applications installed by users will potentially be able to access sensitive data from the tenancy or execute malicious actions, which could lead to further attacks. {==IF LinkedIn==}Furthermore, integration with LinkedIn could expose data and functionality that could be used to aid social engineering attacks.
-#### Likelihood: Low
-{==OPTION==}Although standard users can log into Azure administration portal, other privileges would be required to perform actions, such as modifying or deleting AD Azure and Microsoft 365 application data. {==OPTION==}LinkedIn is a commonly used networking and social media site that several {==CLIENTNAME==} employees have profiles on. However, users would have to manually link the accounts and provide consent for data sharing.
-#### Recommendation
-{==OPTION==}Consider restricting access to the Azure administration portal to only privileged users.
+#### Impacto: Medio
+{==IF Azure AD Admin Portal==}Los usuarios estándar podrán autenticarse y acceder al portal de administración de Azure AD. Esto podría derivar en ataques adicionales en caso de existir una vulnerabilidad en el portal que permita a usuarios acceder a funcionalidades o datos no autorizados. {==IF register new applications==}Adicionalmente, las aplicaciones maliciosas instaladas por usuarios podrían potencialmente acceder a datos sensibles del tenant o ejecutar acciones maliciosas, lo que podría derivar en ataques adicionales. {==IF LinkedIn==}Además, la integración con LinkedIn podría exponer datos y funcionalidades que podrían utilizarse para facilitar ataques de ingeniería social.
+#### Probabilidad: Bajo
+{==OPTION==}Aunque los usuarios estándar pueden iniciar sesión en el portal de administración de Azure, se requerirían otros privilegios para realizar acciones como modificar o eliminar datos de Azure AD y aplicaciones de Microsoft 365. {==OPTION==}LinkedIn es un sitio de redes profesionales y redes sociales ampliamente utilizado en el que varios empleados de {==CLIENTNAME==} tienen perfiles. Sin embargo, los usuarios tendrían que vincular manualmente las cuentas y otorgar consentimiento para el intercambio de datos.
+#### Recomendación
+{==OPTION==}Se recomienda considerar restringir el acceso al portal de administración de Azure únicamente a usuarios con privilegios.
 
-{==OPTION==}Registration of new applications by standard users should not be allowed unless there is a very clear business justification, and there are robust security controls in place.
+{==OPTION==}El registro de nuevas aplicaciones por parte de usuarios estándar no debería estar permitido a menos que exista una justificación de negocio muy clara y se dispongan de controles de seguridad robustos.
 
-Please refer to the following URL for more information:
+Para más información, consulte la siguiente URL:
 
 [https://learn.microsoft.com/en-us/azure/active-directory/develop/how-applications-are-added#who-has-permission-to-add-applications-to-my-azure-ad-instance]()
 
-{==OPTION==}Additionally, review the requirement for allowing LinkedIn account connections, and restrict to a selected user group if it is required. If this is required ensure that users receive awareness training and that any data sharing is backed by defined policies.
+{==OPTION==}Además, revisar el requisito de permitir conexiones de cuentas de LinkedIn y restringirlas a un grupo de usuarios seleccionado si es necesario. Si se requiere, asegurarse de que los usuarios reciban capacitación de concientización y que cualquier intercambio de datos esté respaldado por políticas definidas.

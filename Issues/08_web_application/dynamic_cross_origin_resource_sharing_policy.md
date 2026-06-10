@@ -3,8 +3,8 @@ category: "APP-CNF"
 cvss: "N/A"
 report_on_external_network_test: true
 ---
-### Dynamic Cross Origin Resource Sharing Policy
-The affected website{s||} set{||s} a Cross-Origin Resource Sharing (CORS) policy that allows access from any origin. This is because the Access-Control-Allow-Origin header value is generated using the domain from the Origin header, which is set in requests made to the website. This is shown in the website's response when a user visits a Dionach controlled website that makes a request to the URL below:
+### Política Dinámica de Intercambio de Recursos de Origen Cruzado (CORS)
+{Los sitios web afectados establecen||El sitio web afectado establece} una política de Intercambio de Recursos de Origen Cruzado (CORS) que permite el acceso desde cualquier origen. Esto se debe a que el valor del encabezado Access-Control-Allow-Origin se genera utilizando el dominio del encabezado Origin, que se establece en las solicitudes realizadas al sitio web. Esto se muestra en la respuesta del sitio web cuando un usuario visita un sitio web controlado por Dionach que realiza una solicitud a la URL a continuación:
 
 {==URL==}
 ```
@@ -12,16 +12,16 @@ Access-Control-Allow-Origin: https://www.1dn.eu
 Access-Control-Allow-Credentials: true
 ```
 
-The website's Access-Control-Allow-Origin header allows arbitrary domains to read responses from the website and the Access-Control-Allow-Credentials header allows making these requests in the user's authenticated session. Other websites may be able to access resources from the website{s||} by submitting requests to the website{s||} from a user's browser.
+El encabezado Access-Control-Allow-Origin del sitio web permite que dominios arbitrarios lean las respuestas del sitio web, y el encabezado Access-Control-Allow-Credentials permite realizar estas solicitudes en la sesión autenticada del usuario. Otros sitios web pueden ser capaces de acceder a los recursos del sitio web enviando solicitudes al sitio web desde el navegador del usuario.
 
-Further information on CORS is available at the following URL:
+Puede encontrarse más información sobre CORS en la siguiente URL:
 
 [https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS]()
-#### Impact: High
-An attacker could create a phishing site with functionality to make users' browsers communicate with both the attacker's website and the affected website, and capture sensitive information such as {==session refresh tokens, personally identifiable information, and ...==}.
-#### Likelihood: Medium
-This vulnerability would be quickly identified by inspecting HTTP responses from the application. An element of social engineering would be required for a successful phishing attack.
-#### Recommendation
-Remove this header if it is not explicitly required, or restrict the allowed origin to a domain allowlist. For more information, please see the following OWASP article:
+#### Impacto: Alto
+Un atacante podría crear un sitio de phishing con funcionalidad para hacer que los navegadores de los usuarios se comuniquen tanto con el sitio web del atacante como con el sitio web afectado, y capturar información sensible como {==tokens de actualización de sesión, información de identificación personal y ...==}.
+#### Probabilidad: Medio
+Esta vulnerabilidad sería rápidamente identificada mediante la inspección de las respuestas HTTP de la aplicación. Se requeriría un elemento de ingeniería social para un ataque de phishing exitoso.
+#### Recomendación
+Se recomienda eliminar este encabezado si no es explícitamente necesario, o restringir el origen permitido a una lista blanca de dominios. Para más información, consulte el siguiente artículo de OWASP:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#cross-origin-resource-sharing]()

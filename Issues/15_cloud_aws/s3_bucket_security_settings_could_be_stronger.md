@@ -2,23 +2,23 @@
 category: "CNF"
 cvss: "TBC"
 ---
-### S3 Bucket Security Settings Could Be Stronger
-The security settings for the below S3 buckets could be stronger, in that some of them do not {==have access logging enabled, require secure transport (HTTPS) for data in transit, support versioning, enforce MFA delete of objects, enable server-side encryption and enabled public access==}.
+### Configuración de Seguridad de Bucket S3 Podría Ser Más Robusta
+La configuración de seguridad de los buckets S3 indicados a continuación podría ser más robusta, ya que algunos de ellos no {==have access logging enabled, require secure transport (HTTPS) for data in transit, support versioning, enforce MFA delete of objects, enable server-side encryption and enabled public access==}.
 
-| Name |Logging | Secure Transport | Versioning| MFA Delete | Encryption | Public Access |
-| {==NAME==} | Enabled | Disabled | Enabled | Disabled | Enabled | Enabled |
-| {==NAME==} | Enabled | Disabled | Enabled | Disabled | Enabled | Enabled |
+| Nombre | Registro | Transporte Seguro | Versionado | Eliminación con MFA | Cifrado | Acceso Público |
+| {==NAME==} | Habilitado | Deshabilitado | Habilitado | Deshabilitado | Habilitado | Habilitado |
+| {==NAME==} | Habilitado | Deshabilitado | Habilitado | Deshabilitado | Habilitado | Habilitado |
 
-{==OPTION==}Additionally, CloudTrail data logging is not configured for S3, which means that object-level actions, such as downloading a file, performed on S3 buckets are not being logged.
-#### Impact: Medium
-The current security settings may result in data being inappropriately stored or transmitted without encryption, or provide insufficient data restore capabilities and audit logging in the event of a compromise. This could lead to the loss or exposure of data stored in the S3 buckets.
-#### Likelihood: Low
-In order to exploit this issue an attacker would need to exploit another vulnerability, for example having compromised a system used to access buckets without encryption.
-#### Recommendation
-Review the security settings for all S3 buckets and ensure that they are appropriate for the sensitivity of the data stored. Please refer to the following AWS documentation for further information:
+{==OPTION==} Además, el registro de datos de CloudTrail no está configurado para S3, lo que significa que las acciones a nivel de objeto, como la descarga de un archivo, realizadas en los buckets S3 no están siendo registradas.
+#### Impacto: Medio
+La configuración de seguridad actual puede resultar en que los datos sean almacenados o transmitidos de forma inadecuada sin cifrado, o en capacidades insuficientes de restauración de datos y registro de auditoría en caso de un compromiso. Esto podría ocasionar la pérdida o exposición de los datos almacenados en los buckets S3.
+#### Probabilidad: Bajo
+Para explotar este problema, un atacante necesitaría explotar otra vulnerabilidad, por ejemplo habiendo comprometido un sistema utilizado para acceder a buckets sin cifrado.
+#### Recomendación
+Se recomienda revisar la configuración de seguridad de todos los buckets S3 y asegurarse de que sea adecuada para la sensibilidad de los datos almacenados. Consulte la siguiente documentación de AWS para obtener más información:
 
 [https://docs.aws.amazon.com/AmazonS3/latest/dev/security.html]()
 
-{==OPTION==}Consider configuring CloudTrail S3 data logging. Please refer to the following AWS documentation for further information:
+{==OPTION==} Considere configurar el registro de datos de CloudTrail para S3. Consulte la siguiente documentación de AWS para obtener más información:
 
 [https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-and-data-events-with-cloudtrail.html?icmpid=docs_cloudtrail_console#logging-data-events]()

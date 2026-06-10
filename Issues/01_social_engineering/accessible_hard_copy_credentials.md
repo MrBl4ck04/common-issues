@@ -2,17 +2,17 @@
 category: "PRC"
 cvss: "7.3"
 ---
-### Accessible Hard Copy Credentials
-The login credentials for {||one} {==CLIENTNAME==} system{s||} {were||was} found to be written on a piece of paper at {==CLIENTADDRESS==}, as shown below:
+### Credenciales en Formato Físico Accesibles
+Las credenciales de acceso de {||un} sistema de {==CLIENTNAME==}{s||} fueron encontradas escritas en un papel en {==CLIENTADDRESS==}, como se muestra a continuación:
 
 {==PHOTOGRAPH==}
-#### Impact: High
-Anyone with physical access to the office can easily obtain the credentials and potentially gain unauthorised access to restricted information or resources.
-#### Likelihood: Medium
-Anyone who has physical access to {==CLIENTNAME==} {==office==} could identify the credentials including staff, cleaners and visitors.
-#### Recommendation
-Ensure that staff are aware of {==CLIENTNAME==} policies with regards to password management and how to handle confidential and sensitive data. Also, consider advising staff to use a safe and secure mechanism for storing passwords, such as using password management applications. This could be achieved through regular security awareness and training programme. One possible password management solution is KeePass 2 available at the following address:
+#### Impacto: Alto
+Cualquier persona con acceso físico a las oficinas puede obtener fácilmente las credenciales y potencialmente acceder de forma no autorizada a información o recursos restringidos.
+#### Probabilidad: Medio
+Cualquier persona con acceso físico a {las||la} oficina{s||} de {==CLIENTNAME==} podría identificar las credenciales, incluyendo al personal, personal de limpieza y visitantes.
+#### Recomendación
+Se recomienda asegurarse de que el personal esté informado sobre las políticas de {==CLIENTNAME==} en relación con la gestión de contraseñas y el manejo de datos confidenciales y sensibles. Además, se sugiere aconsejar al personal que utilice un mecanismo seguro para almacenar contraseñas, como aplicaciones de gestión de contraseñas. Esto puede lograrse a través de un programa regular de concienciación y formación en seguridad. Una posible solución de gestión de contraseñas es KeePass 2, disponible en la siguiente dirección:
 
 [https://keepass.info/download.html]()
 
-Finally, consider performing regular internal audits to identify instances of non-compliance.
+Finalmente, se recomienda realizar auditorías internas periódicas para identificar casos de incumplimiento.

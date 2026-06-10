@@ -2,13 +2,13 @@
 category: "NET"
 cvss: "N/A"
 ---
-### Proxy Settings Are Not Enforced
-Proxy settings on the sample {==laptop==} are not enforced. This means that any regular user can modify the proxy configuration in order to obtain unrestricted Internet access, as shown in the following image:
+### Configuración de Proxy No Aplicada
+La configuración del proxy en el {==laptop==} de muestra no está siendo aplicada de forma obligatoria. Esto significa que cualquier usuario normal puede modificar la configuración del proxy para obtener acceso irrestricto a Internet, como se muestra en la siguiente imagen:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-This could allow an attacker to download malicious or inappropriate material, which could then be brought inside the internal network. Additionally, it could allow sensitive data to be exfiltrated outside of the network, either intentionally or accidentally, for example through third-party platforms such as web applications, mail solutions, or software such as Dropbox.
-#### Likelihood: Medium
-It is straightforward to amend the system wide proxy settings in Windows from various locations.
-#### Recommendation
-Consider enforcing proxy settings through Group Policy on all {==workstations and laptops==}, and use an externally hosted proxy service for laptops or other systems that are outside of the {==CLIENTNAME==} network. Additionally, consider blocking outbound connections at the firewall level. Alternatively, tunnel traffic for all systems outside of the network through a VPN connection.
+#### Impacto: Medio
+Un atacante podría descargar material malicioso o inapropiado e introducirlo en la red interna, o exfiltrar datos sensibles fuera de la red. Esto podría resultar en la introducción de malware en el entorno o en la fuga de información confidencial, ya sea de forma intencional o accidental, a través de plataformas de terceros como aplicaciones web, soluciones de correo o software como Dropbox.
+#### Probabilidad: Medio
+Es sencillo modificar la configuración del proxy a nivel de sistema en Windows desde múltiples ubicaciones.
+#### Recomendación
+Se recomienda aplicar la configuración del proxy mediante Directiva de Grupo en todos los {==workstations and laptops==}, y utilizar un servicio de proxy hospedado externamente para equipos portátiles u otros sistemas que se encuentren fuera de la red de {==CLIENTNAME==}. Además, considerar bloquear las conexiones salientes a nivel del firewall o, alternativamente, enrutar el tráfico de todos los sistemas fuera de la red a través de una conexión VPN.

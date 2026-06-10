@@ -2,21 +2,21 @@
 category: "ATH"
 cvss: "2.3"
 ---
-### Domain Passwords Stored Using LM Hashing Algorithm
-The Active Directory domain {==DOMAIN==} stores the passwords of the following user accounts using the LM hashing algorithm.
+### Contraseñas de Dominio Almacenadas con Algoritmo de Hash LM
+El dominio de Active Directory {==DOMAIN==} almacena las contraseñas de las siguientes cuentas de usuario utilizando el algoritmo de hash LM.
 
 {==ACCOUNTS==}
 
-There are a number of well-known weaknesses in this hashing algorithm which makes it comparatively easy to obtain users passwords, given a specific hash. Furthermore, approximately 99.99% of the entire LM key space has been mapped which makes Rainbow Table cryptanalysis straightforward.
+Existen varias debilidades conocidas en este algoritmo de hash que facilitan considerablemente la obtención de contraseñas a partir de un hash específico. Además, aproximadamente el 99,99 % del espacio de claves LM completo ha sido mapeado, lo que hace que el criptoanálisis mediante tablas rainbow sea sencillo.
 
-{==OPTION==} Please note that the domain controllers have been configured to not store LM hashes for any new passwords; however existing LM hashes will not be removed until the passwords for those accounts are changed.
-#### Impact: Medium
-A Domain Admin level user or an attacker with access to the LM hashes could quickly obtain the raw passwords. They could then attempt to re-use these passwords on other accounts or systems (see section {==XREFPasswordReuse==}), or use them as a starting point to crack passwords stored in the more secure NTLM format.
-#### Likelihood: Low
-An attacker would first need to have achieved Domain Admin level access or SYSTEM level access on a Domain Controller in order to obtain these hashes, or to have retrieved them from a stolen backup or through physical access to the system.
-#### Recommendation
-Ensure that the security setting "Network security: Do not store LAN Manager hash value on next password change" is enabled in the "Default Domain Policy" group policy object. Ensure that all users change their passwords to ensure that LM hashes are removed from the Active Directory following the enabling of this setting. The article below gives more information.
+{==OPTION==} Cabe señalar que los controladores de dominio han sido configurados para no almacenar hashes LM en las nuevas contraseñas; sin embargo, los hashes LM existentes no se eliminarán hasta que las contraseñas de esas cuentas sean cambiadas.
+#### Impacto: Medio
+Un usuario con nivel de Administrador de Dominio o un atacante con acceso a los hashes LM podría obtener rápidamente las contraseñas en texto claro. Posteriormente, podría intentar reutilizar estas contraseñas en otras cuentas o sistemas (véase la sección {==XREFPasswordReuse==}), o utilizarlas como punto de partida para descifrar contraseñas almacenadas en el formato más seguro NTLM.
+#### Probabilidad: Bajo
+Un atacante primero necesitaría haber obtenido acceso a nivel de Administrador de Dominio o acceso a nivel de SYSTEM en un Controlador de Dominio para obtener estos hashes, o haberlos recuperado de una copia de seguridad robada o mediante acceso físico al sistema.
+#### Recomendación
+Se recomienda asegurarse de que la configuración de seguridad "Seguridad de red: No almacenar el valor de hash de LAN Manager en el próximo cambio de contraseña" esté habilitada en el objeto de directiva de grupo "Directiva de dominio predeterminada". Se debe asegurar que todos los usuarios cambien sus contraseñas para eliminar los hashes LM de Active Directory tras habilitar esta configuración. El artículo a continuación ofrece más información.
 
 [https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/prevent-windows-store-lm-hash-password]()
 
-{==OPTION==} Note that many of the accounts with LM hashes were seen to be used for running services, rather than being regular user accounts.
+{==OPTION==} Cabe señalar que muchas de las cuentas con hashes LM se utilizan para ejecutar servicios, en lugar de ser cuentas de usuario regulares.

@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Multiple Access Keys Assigned to Users
-A review of the AWS IAM service revealed that multiple access keys were assigned to individual users.{==OPTION==} {==NUMBER==} of these users have administrator privileges and {==NUMBER==} access keys were never used (see section XREF_USER_API_ACCESS_KEY_NEVER_USED) which are in grey in the table below:
+### Múltiples Claves de Acceso Asignadas a Usuarios
+La revisión del servicio AWS IAM reveló que se asignaron múltiples claves de acceso a usuarios individuales.{==OPTION==} {==NUMBER==} de estos usuarios tienen privilegios de administrador y {==NUMBER==} claves de acceso nunca fueron utilizadas (véase la sección XREF_USER_API_ACCESS_KEY_NEVER_USED), marcadas en gris en la tabla a continuación:
 
 {==TABLE: User|Access Key ID|Password and Access Key Enabled|Administrator Privileges==}
-#### Impact: Medium
-An attacker compromising an access key would be able to perform malicious actions, although the level of access would depend on the permissions granted to the compromised account.
-#### Likelihood: Medium
-The use of a large number of unnecessary access keys increases management overhead and chances of being compromised. Additionally, overly privileged access keys are more likely to be assigned incorrectly. However, an attacker would still require gaining access to a system or resource where access keys are stored.
-#### Recommendation
-Review current access keys assigned to users to determine whether the keys are required. Ensure that policies and procedures include regular reviews of accounts and access keys associated with them. Finally, perform a risk assessment in order to evaluate the need of having multiple access keys, and the need of having password based and key based authentication for the same account, as indicated by AWS security best practices:
+#### Impacto: Medio
+Un atacante que comprometa una clave de acceso podría realizar acciones maliciosas, aunque el nivel de acceso dependería de los permisos otorgados a la cuenta comprometida.
+#### Probabilidad: Medio
+El uso de un gran número de claves de acceso innecesarias incrementa la sobrecarga de gestión y las posibilidades de ser comprometidas. Además, las claves de acceso con privilegios excesivos tienen mayor probabilidad de ser asignadas incorrectamente. Sin embargo, un atacante aún necesitaría obtener acceso a un sistema o recurso donde estén almacenadas las claves de acceso.
+#### Recomendación
+Se recomienda revisar las claves de acceso actuales asignadas a los usuarios para determinar si son necesarias. Asegúrese de que las políticas y procedimientos incluyan revisiones periódicas de las cuentas y las claves de acceso asociadas. Finalmente, realice una evaluación de riesgos para evaluar la necesidad de tener múltiples claves de acceso y la necesidad de tener autenticación basada en contraseña y en clave para la misma cuenta, de acuerdo con las mejores prácticas de seguridad de AWS:
 
 [https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#remove-credentials]()
 
-{==OPTION==}Additionally, ensure that MFA is enabled (see section XREF_MFA_NOT_ENABLED) and unused key is deleted (see section XREF_USER_API_ACCESS_KEY_NEVER_USED).
+{==OPTION==} Además, asegúrese de que MFA esté habilitado (véase la sección XREF_MFA_NOT_ENABLED) y de que las claves sin uso sean eliminadas (véase la sección XREF_USER_API_ACCESS_KEY_NEVER_USED).

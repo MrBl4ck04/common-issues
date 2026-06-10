@@ -2,22 +2,22 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### Server Time Incorrect
-The server{s listed below were|| at HOSTNAME was} found to have the incorrect time set, {as shown below||and was XX minutes SLOW/FAST}. The server's time was compared against a server synchronised to the "pool.ntp.org" NTP time service. Timestamps were retrieved from {==the HTTP headers sent by the server.==}
+### Hora del Servidor Incorrecta
+Se encontró que el servidor{es listados a continuación tenían|| en HOSTNAME tenía} una hora incorrecta configurada, {como se muestra a continuación||y estaba XX minutos LENTO/RÁPIDO}. La hora del servidor se comparó con un servidor sincronizado con el servicio de hora NTP "pool.ntp.org". Las marcas de tiempo se obtuvieron de {==the HTTP headers sent by the server.==}
 
 ```
 {==PROOF==}
 ```
-#### Impact: Medium
-An incorrect time on a system affects the validity of audit logs. This has an impact on the accountability of actions performed on the server, and it becomes more difficult to correlate activities and log files between multiple systems. This can have an effect on any forensic or legal investigations.
-#### Likelihood: Medium
-A number of high profile forensic investigations have been compromised as a result of inconsistent time-keeping.
-#### Recommendation
-Ensure the server's time is synchronised with three or more trusted time servers using NTP. Ideally the primary time sources should be Stratum 3 or above. See the following URL for further details:
+#### Impacto: Medio
+Una hora incorrecta en un sistema afecta la validez de los registros de auditoría. Esto tiene impacto en la responsabilidad de las acciones realizadas en el servidor y dificulta la correlación de actividades y archivos de registro entre múltiples sistemas. Esto puede tener un efecto en cualquier investigación forense o legal.
+#### Probabilidad: Medio
+Varias investigaciones forenses de alto perfil se han visto comprometidas como resultado de una sincronización de tiempo inconsistente.
+#### Recomendación
+Se recomienda asegurarse de que la hora del servidor esté sincronizada con tres o más servidores de tiempo de confianza mediante NTP. Idealmente, las fuentes de tiempo primarias deben ser de Estrato 3 o superior. Consulte la siguiente URL para más detalles:
 
 [https://www.ntppool.org/en/]()
 
-{==OPTION_YEARS_OUT_LINUX==}Note that some NTP software may refuse to correct a system if the retrieved time is significantly different, such as by a number of years. For this reason it may be necessary to first manually set the system time to the approximate current time. The following command is an example of how to manually set the date and time on a Linux based system from the command line:
+{==OPTION_YEARS_OUT_LINUX==}Tenga en cuenta que algunos programas NTP pueden negarse a corregir un sistema si la hora obtenida difiere significativamente, por ejemplo, en varios años. Por este motivo, puede ser necesario establecer primero manualmente la hora del sistema aproximada. El siguiente comando es un ejemplo de cómo establecer manualmente la fecha y hora en un sistema basado en Linux desde la línea de comandos:
 
 ```
 date -s "29 MAY 2018 13:30:00"

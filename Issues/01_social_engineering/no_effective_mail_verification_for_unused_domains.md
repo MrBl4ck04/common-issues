@@ -2,49 +2,49 @@
 category: "CNF"
 cvss: "4.3"
 ---
-### No Effective Mail Verification for Unused Domains
-Although the {==DOMAIN==} domain{s are|| is} not used by {==CLIENTNAME==} for email, because no mail verification is taking place on {these domains||this domain} it is possible to use the domain{s||} as a phishing source to try and deceive staff at {==CLIENTNAME==}. {==OPTION==} Note that other {==CLIENTNAME==} owned domains also exist, such as {==DOMAINS==}.
-{==OPTION==} Note that an SPF record exists on the main {==DOMAIN==} domain, and that this is configured to use DKIM signing.
+### Sin Verificación de Correo Efectiva en Dominios No Utilizados
+Aunque el dominio {==DOMAIN==} {no es utilizado por|| no es utilizado por} {==CLIENTNAME==} para el correo electrónico, al no existir verificación de correo en {estos dominios||este dominio}, es posible utilizar el dominio{s||} como origen de phishing para intentar engañar al personal de {==CLIENTNAME==}. {==OPTION==} Nótese que también existen otros dominios de {==CLIENTNAME==}, tales como {==DOMAINS==}.
+{==OPTION==} Nótese que existe un registro SPF en el dominio principal {==DOMAIN==}, y que este está configurado para utilizar firma DKIM.
 
-Current best practise is to configure SPF records, DKIM signing, and DMARC, and this should be done for not only the primary domain, but on all subdomains and any other domain owned by the organisation.
+La práctica recomendada actualmente consiste en configurar registros SPF, firma DKIM y DMARC, no solo para el dominio principal, sino también para todos los subdominios y cualquier otro dominio de la organización.
 
-Sender Policy Framework (SPF) is a simple DNS record based email validation system which allows receiving mail exchangers to check that incoming mail is being sent from a domain authorised by that domain's administrators.
+El Sender Policy Framework (SPF) es un sistema de validación de correo electrónico basado en registros DNS que permite a los servidores de correo receptores verificar que el correo entrante provenga de un host autorizado por los administradores de ese dominio.
 
-DomainKeys Identified Mail (DKIM) is a technology that is used by the sending mail server to cryptographically sign the message with a private key. The receiving mail server can then use the published public key to verify the sender is legitimate and the message unaltered.
+DomainKeys Identified Mail (DKIM) es una tecnología utilizada por el servidor de correo emisor para firmar criptográficamente el mensaje con una clave privada. El servidor de correo receptor puede entonces utilizar la clave pública publicada para verificar que el remitente es legítimo y que el mensaje no ha sido alterado.
 
-Domain-based Message Authentication, Reporting & Conformance (DMARC) builds on both SPF and DKIM to define how recipients should handle failing messages and to allow reports back to the legitimate domain when someone attempts to spoof messages from them.
-#### Impact: Medium
-Attackers could spoof emails from the targeted domains, and use this to target {==CLIENTNAME==}'s {==employees or clients==} in a social engineering attack. The reputation of the organisation could also be damaged if an attacker sends malicious or inappropriate emails that appear to be from {==CLIENTNAME==}.
-#### Likelihood: Medium
-It is relatively straightforward to send a spoofed email, and there are a number of public tools that allow users to automate this process.{==OPTION==} Although all {==CLIENTNAME==} mail is sent via {==DOMAIN==}.com, during the test a number of staff believed the emails from {==SPOOFED_DOMAIN==} were legitimate.
-#### Recommendation
-Consider configuring mail authentication technologies on all owned domains, not just the core domain used for legitimate mail.
-For an unused parked domain, the following SPF record would signify that no host is allowed to send mail for the domain:
+Domain-based Message Authentication, Reporting & Conformance (DMARC) se apoya en SPF y DKIM para definir cómo los destinatarios deben gestionar los mensajes que fallan la verificación, y para permitir que se envíen informes al dominio legítimo cuando alguien intenta suplantar mensajes de ese dominio.
+#### Impacto: Medio
+Un atacante podría suplantar correos electrónicos de los dominios afectados y utilizarlos para atacar a {==los empleados o clientes==} de {==CLIENTNAME==} mediante ingeniería social. La reputación de la organización también podría verse dañada si un atacante envía correos maliciosos o inapropiados que aparenten ser de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+Es relativamente sencillo enviar un correo electrónico suplantado, y existen varias herramientas públicas que permiten automatizar este proceso. {==OPTION==} Aunque todo el correo de {==CLIENTNAME==} se envía a través de {==DOMAIN==}.com, durante la prueba varios miembros del personal creyeron que los correos provenientes de {==SPOOFED_DOMAIN==} eran legítimos.
+#### Recomendación
+Se recomienda configurar tecnologías de autenticación de correo en todos los dominios de la organización, no solo en el dominio principal utilizado para el correo legítimo.
+Para un dominio aparcado sin uso, el siguiente registro SPF indicaría que ningún host está autorizado a enviar correo desde dicho dominio:
 
 ```
 {==DOMAIN==} TXT "v=spf1 -all"
 ```
 
-The following wildcard record would indicate that all keys from the unused domain have expired:
+El siguiente registro wildcard indicaría que todas las claves del dominio sin uso han expirado:
 
 ```
 *._domainkey.{==DOMAIN==} TXT "v=DKIM1; p="
 ```
 
-The following is an example of a DMARC record for a domain that is not intended to send mail, providing the policy that any mail from this domain should be rejected:
+El siguiente es un ejemplo de registro DMARC para un dominio que no tiene intención de enviar correo, con la política de rechazar cualquier correo proveniente de dicho dominio:
 
 ```
 _dmarc.{==DOMAIN==} TXT "v=DMARC1; p=reject;
 rua=mailto: dmarc-abuse-reports@{==REPORT_DOMAIN==}; ruf=mailto:dmarc-failure-reports@{==REPORT_DOMAIN==}"
 ```
 
-Note that changing the DMARC record for each unused domain can be time consuming, as such a CNAME can be used within each parked domain to reduce effort:
+Nótese que modificar el registro DMARC de cada dominio sin uso puede ser una tarea laboriosa; por ello, se puede utilizar un CNAME dentro de cada dominio aparcado para reducir el esfuerzo:
 
 ```
 _dmarc.{==PARKED_DOMAIN==} CNAME _dmarc.parked.{==PARKED_DOMAIN==}.
 ```
 
-In the central domain, the record would then look like:
+En el dominio central, el registro tendría el siguiente aspecto:
 
 ```
 _dmarc.parked.{==PARKED_DOMAIN==} TXT "rua=mailto: dmarc-abuse-reports@{==REPORT_DOMAIN==}.com; ruf=mailto:dmarc-failure-reports@{==REPORT_DOMAIN==}.com"
@@ -52,6 +52,6 @@ _dmarc.parked.{==PARKED_DOMAIN==} TXT "rua=mailto: dmarc-abuse-reports@{==REPORT
 *._report._dmarc.{==DOMAIN==} TXT "v=DMARC1"
 ```
 
-For further information, please refer to the following NCSC guidelines:
+Para más información, consulte las siguientes directrices del NCSC:
 
 [https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing]()

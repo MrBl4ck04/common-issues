@@ -2,16 +2,16 @@
 category: "{==APP-DAT/NET==}"
 cvss: "6.5"
 ---
-### Insecure Clear Text Services in Use
-A number of hosts were seen to be running insecure services on standard ports. These services are insecure in the sense that they are not encrypted. Anyone intercepting the data that passes between the client and the server will be able to read the clear text communication, including logins and passwords.
+### Servicios Inseguros en Texto Claro en Uso
+Se observó que varios hosts ejecutaban servicios inseguros en puertos estándar. Estos servicios son inseguros en el sentido de que no están cifrados. Cualquier persona que intercepte los datos que pasan entre el cliente y el servidor podrá leer la comunicación en texto claro, incluyendo inicios de sesión y contraseñas.
 
-These services are listed below:
+Estos servicios se listan a continuación:
 
 {==LIST OF HOSTS WITH TELNET/FTP/HTTP/VNC==}
-#### Impact: Medium
-Sensitive information passing in clear text over the network could be compromised, potentially allowing unauthorised access to the affected services.
-#### Likelihood: Low
-An attacker on another host on the same network would need to perform a man in the middle attack, such as ARP poisoning.
-#### Recommendation
-Replace the insecure services with more secure protocols. {==OPTION Telnet services should be replaced with SSH, FTP should be replaced with SFTP, and HTTP should be replaced with HTTPS and configured with a valid certificate.==}
-If this is not possible, consider wrapping service communication using an encryption protocol, such as TLS.
+#### Impacto: Medio
+La información sensible que circula en texto claro por la red podría verse comprometida, permitiendo potencialmente el acceso no autorizado a los servicios afectados.
+#### Probabilidad: Bajo
+Un atacante en otro host de la misma red necesitaría realizar un ataque de man-in-the-middle, como el envenenamiento ARP.
+#### Recomendación
+Se recomienda reemplazar los servicios inseguros con protocolos más seguros. {==OPTION Los servicios Telnet deberían reemplazarse con SSH, FTP debería reemplazarse con SFTP, y HTTP debería reemplazarse con HTTPS configurado con un certificado válido.==}
+Si esto no es posible, se recomienda considerar envolver la comunicación del servicio utilizando un protocolo de cifrado, como TLS.

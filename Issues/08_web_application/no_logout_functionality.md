@@ -2,13 +2,13 @@
 category: "APP-ATH"
 cvss: "4.4"
 ---
-### No Logout Functionality
-The affected website{s||} {have||has} no logout functionality. As such, users will not be able to end their session, and their session cookies will stay active until they expire.
-#### Impact: Medium
-A missing logout functionality can prevent users from logging out of the application{s||}, which could allow an attacker to compromise the user's active session.
-#### Likelihood: Low
-An attacker would only be able to exploit this issue by gaining physical access to a user's machine, for example if it has been left unattended. {==OPTION short session expiry==} Additionally, there is a limited time in which the session cookies would remain valid. {==OPTION long session expiry==} Note that sessions were seen to remain valid for a long period of time, increasing the likelihood of this attack (see section {==XREF==}).
-#### Recommendation
-Add a logout functionality to the web application{s||} which expires and invalidates users' session cookies. Sessions should be invalidated on the server-side so that they do not remain valid if recreated. The following page from OWASP provides further information:
+### Sin Funcionalidad de Cierre de Sesión
+El sitio web afectado{s||} {have||has} no cuenta con funcionalidad de cierre de sesión. Por lo tanto, los usuarios no podrán terminar su sesión, y sus cookies de sesión permanecerán activas hasta que expiren.
+#### Impacto: Medio
+La ausencia de funcionalidad de cierre de sesión puede impedir a los usuarios cerrar sesión en la{==s==} aplicación{==es==}, lo que podría permitir a un atacante comprometer la sesión activa del usuario.
+#### Probabilidad: Bajo
+Un atacante solo podría explotar este problema obteniendo acceso físico al equipo de un usuario, por ejemplo si fue dejado desatendido. {==OPTION short session expiry==} Adicionalmente, existe un tiempo limitado durante el cual las cookies de sesión permanecerían válidas. {==OPTION long session expiry==} Tenga en cuenta que se observó que las sesiones permanecen válidas durante un largo período de tiempo, lo que incrementa la probabilidad de este ataque (véase la sección {==XREF==}).
+#### Recomendación
+Se recomienda agregar funcionalidad de cierre de sesión a la{==s==} aplicación{==es==} web que expire e invalide las cookies de sesión de los usuarios. Las sesiones deben ser invalidadas en el lado del servidor para que no permanezcan válidas si son recreadas. La siguiente página de OWASP proporciona más información:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#logout-button]()

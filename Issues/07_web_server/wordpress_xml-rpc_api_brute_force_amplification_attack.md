@@ -3,14 +3,14 @@ category: "APP-VUL"
 cvss: "7.5"
 report_on_external_network_test: true
 ---
-### WordPress XML-RPC API Brute Force Amplification Attack
-The WordPress XML-RPC application programming interface (API) is enabled on the affected website{s||} and is available at the following URL{s||}, which {are||is} vulnerable to brute force amplification attacks against user credentials:
+### WordPress XML-RPC API: Ataque de Amplificación de Fuerza Bruta
+La interfaz de programación de aplicaciones (API) XML-RPC de WordPress está habilitada en {los sitios web afectados||el sitio web afectado} y está disponible en {las siguientes URLs||la siguiente URL}, {que son||que es} vulnerable{||s} a ataques de amplificación de fuerza bruta contra credenciales de usuario:
 
 http://SITE/xmlrpc.php
 
-When a specially crafted request with multiple combinations of the same username and different passwords is sent, this interface will display whether the credentials are valid. {==OPTION==}Please note that as it is possible to obtain a list of valid WordPress usernames due to a usernames enumeration attack (see section {==XREF==}), an attacker can use this interface to launch a brute-force attack against users' passwords.
+Cuando se envía una solicitud especialmente diseñada con múltiples combinaciones del mismo nombre de usuario y contraseñas diferentes, esta interfaz mostrará si las credenciales son válidas. {==OPTION==}Cabe señalar que, dado que es posible obtener una lista de nombres de usuario de WordPress válidos debido a un ataque de enumeración de usuarios (véase la sección {==XREF==}), un atacante puede usar esta interfaz para lanzar un ataque de fuerza bruta contra las contraseñas de los usuarios.
 
-The following proof of concept example shows how an attacker can use the default system.multicall method to brute force WordPress logins. In the following example, two incorrect username/password combinations were sent. However, this was tested with up to 10 simultaneous credentials.
+El siguiente ejemplo de prueba de concepto muestra cómo un atacante puede utilizar el método system.multicall predeterminado para realizar fuerza bruta en los inicios de sesión de WordPress. En el siguiente ejemplo, se enviaron dos combinaciones incorrectas de nombre de usuario y contraseña. Sin embargo, esto se probó con hasta 10 credenciales simultáneas.
 
 POST {==URL==}
 ```
@@ -35,20 +35,20 @@ POST {==URL==}
 </data></array></value></param>
 </params></methodCall>
 ```
-The server response indicates that the credentials supplied in the first method were invalid, while the credentials in the second method were valid.
+La respuesta del servidor indica que las credenciales proporcionadas en el primer método eran inválidas, mientras que las credenciales en el segundo método eran válidas.
 
 {==Server response showing success and failure==}
-Attackers can leverage the system.multicall method to attempt to guess a large number of passwords with just one HTTP request against the WordPress application, bypassing security tools that are designed to look for and block brute force attempts.
+Los atacantes pueden aprovechar el método system.multicall para intentar adivinar un gran número de contraseñas con una sola solicitud HTTP contra la aplicación WordPress, eludiendo las herramientas de seguridad diseñadas para detectar y bloquear intentos de fuerza bruta.
 
-Please note that other default WordPress methods can be used to initiate this attack.
-#### Impact: Medium
-An attacker who manages to obtain valid credentials could gain access to user accounts and the personal information tied to them. Furthermore, if the credentials belong to an administrative user, the attacker could take administrative control of the website.
-#### Likelihood: Medium
-An attacker will require knowledge of usernames{==OPTION:, which is possible due to the user enumeration issue (see section XREF)==}. Users would also need to use fairly weak passwords, such as dictionary words or common names.
-#### Recommendation
-If the XML-RPC interface is not used, consider disabling it. This can be done either via WordPress plugins or by using the web server to restrict access to the "xmlrpc.php" file.
+Tenga en cuenta que otros métodos predeterminados de WordPress pueden utilizarse para iniciar este ataque.
+#### Impacto: Medio
+Un atacante que logre obtener credenciales válidas podría obtener acceso a las cuentas de usuario y a la información personal asociada a ellas. Además, si las credenciales pertenecen a un usuario administrativo, el atacante podría tomar el control administrativo del sitio web.
+#### Probabilidad: Medio
+Un atacante requerirá conocimiento de nombres de usuario{==OPTION:, lo cual es posible debido al problema de enumeración de usuarios (véase la sección XREF)==}. Los usuarios también necesitarían usar contraseñas bastante débiles, como palabras de diccionario o nombres comunes.
+#### Recomendación
+Si la interfaz XML-RPC no está en uso, se recomienda deshabilitarla. Esto puede hacerse a través de plugins de WordPress o utilizando el servidor web para restringir el acceso al archivo "xmlrpc.php".
 
-{==OPTION Apache:==} For Apache, the following configuration will deny access to the "xmlrpc.php" file:
+{==OPTION Apache:==} Para Apache, la siguiente configuración denegará el acceso al archivo "xmlrpc.php":
 
 ```
 <Files xmlrpc.php>
@@ -56,7 +56,7 @@ Deny from all
 </Files>
 ```
 
-{==OPTION Nginx:==} For Nginx, the following configuration will deny access to the "xmlrpc.php" file:
+{==OPTION Nginx:==} Para Nginx, la siguiente configuración denegará el acceso al archivo "xmlrpc.php":
 
 ```
 location = /xmlrpc.php {
@@ -66,6 +66,6 @@ location = /xmlrpc.php {
 }
 ```
 
-Alternatively, plugins such as WordFence allow configuring how many attempts are allowed before blocking such requests.
+Alternativamente, plugins como WordFence permiten configurar cuántos intentos se permiten antes de bloquear dichas solicitudes.
 
-Finally, the use of the system.multicall method can be blocked, for example by using a web application firewall that has this functionality. However, note that this may not stop an attacker from using single method requests to bypass other brute force protections such as CAPTCHA mechanisms.
+Finalmente, el uso del método system.multicall puede bloquearse, por ejemplo mediante el uso de un firewall de aplicaciones web que tenga esta funcionalidad. Sin embargo, tenga en cuenta que esto puede no evitar que un atacante utilice solicitudes de método único para eludir otras protecciones de fuerza bruta, como los mecanismos CAPTCHA.

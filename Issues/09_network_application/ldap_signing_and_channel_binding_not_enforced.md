@@ -2,16 +2,16 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### LDAP Signing and Channel Binding Not Enforced
-LDAP signing and channel binding are not enforced within the {==DOMAINNAME==} Active Directory domain{==s==}. As a result, any systems that do not use these features will not require LDAP or LDAPS communication to be mutually authenticated. This can be seen below on the {==XREF_HOSTNAME==} domain controller:
+### Firma LDAP y Enlace de Canal No Aplicados
+La firma LDAP y el enlace de canal no están aplicados en el{||los} dominio{s||} de Active Directory {==DOMAINNAME==}. Como resultado, los sistemas que no utilizan estas características no requerirán que las comunicaciones LDAP o LDAPS sean mutuamente autenticadas. Esto puede observarse a continuación en el controlador de dominio {==XREF_HOSTNAME==}:
 
 {==Screenshot_DC_Local_Security_Policy / Get-ItemProperty...==}
-#### Impact: Medium
-An attacker that has successfully intercepted an NTLM authentication request would be able to relay it to any machine over LDAP or LDAPS. This would allow an attacker to move laterally or potentially elevate privileges within the domain.
-#### Likelihood: Medium
-This weakness requires the use of another attack such as broadcast protocol spoofing, DNS poisoning, or replying to NTLM authentication requests.
-#### Recommendation
-Consider enforcing LDAP signing and channel binding by setting the following Group Policy values to "Require Signing" and "Always", respectively:
+#### Impacto: Medio
+Un atacante que haya interceptado con éxito una solicitud de autenticación NTLM podría retransmitirla a cualquier máquina a través de LDAP o LDAPS. Esto podría resultar en que el atacante se desplace lateralmente o eleve privilegios dentro del dominio.
+#### Probabilidad: Medio
+Esta debilidad requiere el uso de otro ataque, como la suplantación de protocolos de difusión, el envenenamiento DNS o la respuesta a solicitudes de autenticación NTLM.
+#### Recomendación
+Se recomienda aplicar la firma LDAP y el enlace de canal configurando los siguientes valores de directiva de grupo en "Require Signing" y "Always", respectivamente:
 
 ```
 Computer Configuration -> Windows Settings -> Security Settings -> Security Options -> "Domain controller: LDAP server signing requirements"
@@ -21,8 +21,8 @@ Computer Configuration -> Windows Settings -> Security Settings -> Security Opti
 Computer Configuration -> Windows Settings -> Security Settings -> Security Options -> "Domain controller: LDAP server channel binding token requirements"
 ```
 
-More details about these configurations can be found in the article at the following URL:
+Se puede encontrar más información sobre estas configuraciones en el artículo en la siguiente URL:
 
 [https://support.microsoft.com/en-us/topic/2020-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a]()
 
-Please note, clients that do not support LDAP channel binding will be unable to execute LDAP queries against domain controllers that enforce these settings. As such, ensure appropriate planning and testing is performed before enforcing this policy.
+Tenga en cuenta que los clientes que no admiten el enlace de canal LDAP no podrán ejecutar consultas LDAP contra controladores de dominio que apliquen esta configuración. Por lo tanto, asegúrese de realizar la planificación y las pruebas adecuadas antes de aplicar esta directiva.

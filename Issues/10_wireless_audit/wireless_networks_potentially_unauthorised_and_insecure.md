@@ -2,21 +2,21 @@
 category: "NET"
 cvss: "5.2"
 ---
-### Wireless Networks Potentially Unauthorised and Insecure
-A wireless network was detected which was not an expected SSID and may have been located on {==CLIENTNAME==} property.
+### Redes Inalámbricas Potencialmente No Autorizadas e Inseguras
+Se detectó una red inalámbrica que no corresponde a un SSID esperado y que podría estar ubicada en las instalaciones de {==CLIENTNAME==}.
 
-{==OPTION1==} The wireless networks listed below were detected from the {==CLIENTNAME==} {==EXTERNAL_LOCATION_LIKE_CARPARK==}, which is not immediately adjacent to other businesses and domestic properties which may mean the signal was coming from the {==CLIENTNAME_BULIDING==} property. The networks were being offered by a device whose MAC address suggests it is a {==VENDORNAME==} based wireless access point:
+{==OPTION1==} Las redes inalámbricas listadas a continuación fueron detectadas desde el {==EXTERNAL_LOCATION_LIKE_CARPARK==} de {==CLIENTNAME==}, que no está inmediatamente adyacente a otros negocios o propiedades domésticas, lo que podría significar que la señal provenía del edificio {==CLIENTNAME_BULIDING==}. Las redes estaban siendo ofrecidas por un dispositivo cuya dirección MAC sugiere que es un punto de acceso inalámbrico basado en {==VENDORNAME==}:
 
 {==SSIDLIST==}
 
-{==ALTERNATIVETEXT==} The wireless audit at the {==LOCATION==} site detected a wireless network called "{==SSID==}" using {==ENCRYPTIONTYPE==} encryption operating from a device with the MAC address {==MACADDRESS==}. Note that this SSID was not within the scope of testing and so no further tests on it were performed.
+{==ALTERNATIVETEXT==} La auditoría inalámbrica en el sitio {==LOCATION==} detectó una red inalámbrica llamada "{==SSID==}" que utiliza cifrado {==ENCRYPTIONTYPE==} operando desde un dispositivo con la dirección MAC {==MACADDRESS==}. Cabe señalar que este SSID no estaba dentro del alcance de las pruebas, por lo que no se realizaron pruebas adicionales sobre él.
 
-{==OPTION==} These networks were not within the testing scope, and so an attack was not attempted, however it was noted that these used the outdated WEP encryption method, which is known to be insecure (see section {==XREF==}).
-#### Impact: Medium
-Unauthorised access points may accidentally allow an attacker access to privileged internal systems and resources.
-#### Likelihood: Low
-{==OPTION1==} WEP is widely known to be vulnerable and many automated tools can be used against it to gain access to the WEP protected wireless network. This access point may be independent of {==LOCATION==} networks however, and could be emanating from a third-party property.
+{==OPTION==} Estas redes no estaban dentro del alcance de las pruebas, por lo que no se intentó un ataque; sin embargo, se observó que utilizaban el método de cifrado WEP obsoleto, que es conocido por ser inseguro (ver sección {==XREF==}).
+#### Impacto: Medio
+Los puntos de acceso no autorizados podrían permitir accidentalmente que un atacante acceda a sistemas y recursos internos privilegiados.
+#### Probabilidad: Bajo
+{==OPTION1==} WEP es ampliamente conocido por ser vulnerable y existen muchas herramientas automatizadas que pueden utilizarse contra él para obtener acceso a la red inalámbrica protegida por WEP. Sin embargo, este punto de acceso podría ser independiente de las redes de {==LOCATION==} y podría estar emanando desde una propiedad de terceros.
 
-{==ALTERNATIVETEXT==} This signal may be coming from unrelated properties nearby, from a personal device not connected to {==CLIENTNAME==} equipment or may be used on an isolated {==CLIENTNAME==} system. {==OPTION_IF_WEP==} Attacks on WEP are well known and automated tools mean the level of knowledge or skill required for a successful attack is not significant given enough time for encrypted traffic collection.
-#### Recommendation
-Investigate this SSID to determine if it is coming from {==CLIENTNAME==} property. If it is, determine the function of the network and the location of the wireless access point. If it is to be kept, upgrade the encryption from WEP to a WPA2.
+{==ALTERNATIVETEXT==} Esta señal podría provenir de propiedades cercanas no relacionadas, de un dispositivo personal no conectado al equipo de {==CLIENTNAME==}, o podría estar siendo utilizada en un sistema aislado de {==CLIENTNAME==}. {==OPTION_IF_WEP==} Los ataques contra WEP son bien conocidos y las herramientas automatizadas significan que el nivel de conocimiento o habilidad requerido para un ataque exitoso no es significativo dado suficiente tiempo para la recolección de tráfico cifrado.
+#### Recomendación
+Se recomienda investigar este SSID para determinar si proviene de las instalaciones de {==CLIENTNAME==}. De ser así, determinar la función de la red y la ubicación del punto de acceso inalámbrico. Si se va a mantener, actualizar el cifrado de WEP a WPA2.

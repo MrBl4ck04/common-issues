@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### DNS Service Allows Cache Snooping
-The Domain Name System (DNS) service on the external system{s||} listed above responds to queries for third-party domains that do not have the recursion bit set.
+### Servicio DNS Permite Snooping de Caché
+El servicio del Sistema de Nombres de Dominio (DNS) en el{||los} sistema{s||} externo{s||} listados anteriormente responde a consultas de dominios de terceros que no tienen activado el bit de recursión.
 
-For more information see the following link:
+Para más información, consulte el siguiente enlace:
 
 [https://resources.infosecinstitute.com/topics/hacking/dns-cache-snooping/]()
-#### Impact: Low
-If this DNS service is used by the organisation's network, then an attacker could identify which online services are being used by the organisation.
-#### Likelihood: Medium
-This information can be exposed by using any DNS query tool. The DNS service needs to be in use for DNS requests by internal users.
-#### Recommendation
-Do not allow external access to the DNS service if it is not specifically required and set it to refuse non-recursive queries.
+#### Impacto: Bajo
+Si este servicio DNS es utilizado por la red de la organización, un atacante podría identificar qué servicios en línea está utilizando la organización.
+#### Probabilidad: Medio
+Esta información puede obtenerse utilizando cualquier herramienta de consulta DNS. El servicio DNS debe estar en uso para procesar solicitudes DNS de usuarios internos.
+#### Recomendación
+Se recomienda no permitir el acceso externo al servicio DNS si no es estrictamente necesario, y configurarlo para rechazar consultas no recursivas.

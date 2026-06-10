@@ -2,12 +2,12 @@
 category: "UPD"
 cvss: "TBC"
 ---
-### Old Version of OpenSSH
-The affected system{s appear|| above appears} to be running {outdated versions||an outdated version} of OpenSSH. The latest stable version of OpenSSH is {==VERSION==}.
+### Versión Desactualizada de OpenSSH
+El sistema{s||} afectado{s||} parece{n||} ejecutar {versiones desactualizadas||una versión desactualizada} de OpenSSH. La última versión estable de OpenSSH es {==VERSION==}.
 
 {==HOSTS==}
 
-The version number{s||} can be obtained from the OpenSSH banner{s||}, as shown below:
+El número{s||} de versión puede obtenerse del banner{s||} de OpenSSH, como se muestra a continuación:
 
 ```
 $ nc {==HOST==} 22
@@ -15,23 +15,23 @@ $ nc {==HOST==} 22
 {==VERSION BANNER==}
 ```
 
-The running version{s||} of OpenSSH {are||is} affected by a number of vulnerabilities, including:
+La{s||} versión{es||} en ejecución de OpenSSH {están||está} afectada{s||} por una serie de vulnerabilidades, entre las que se incluyen:
 
- * {==Information leakage==}
- * {==Denial of service attacks==}
+ * {==Filtración de información==}
+ * {==Ataques de denegación de servicio==}
 
-Further information relating to the security vulnerabilities in older versions of OpenSSH can be found at the following link:
+Más información sobre las vulnerabilidades de seguridad presentes en versiones antiguas de OpenSSH puede encontrarse en el siguiente enlace:
 
 [https://www.openssh.com/security.html]()
 
-{==OPTION==} Please note that this version information was obtained from a service banner, and as such this issue may be a false positive if backported security patches have been applied.
-#### Impact: High
-An anonymous attacker could {==potentially exploit these vulnerabilities to gain unauthorised access, extract sensitive information, or perform a denial of service attack on the server==}. Additionally, the use of old versions of software could introduce vulnerabilities that are mitigated in newer versions.
-#### Likelihood: Low
-While a large number of vulnerabilities exist, many of them require authenticated access or specific configurations to be exploitable.
-#### Recommendation
-If the running OpenSSH service is packaged as part of an operating system distribution, verify that the distribution is still being maintained, and use the distribution's package manager to verify that there are no outstanding security updates.
+{==OPTION==} Cabe señalar que esta información de versión fue obtenida del banner del servicio, por lo que este problema podría ser un falso positivo si se han aplicado parches de seguridad retroportados.
+#### Impacto: Alto
+Un atacante anónimo podría {==potencialmente explotar estas vulnerabilidades para obtener acceso no autorizado, extraer información sensible o realizar un ataque de denegación de servicio contra el servidor==}. Adicionalmente, el uso de versiones antiguas de software podría introducir vulnerabilidades que están mitigadas en versiones más recientes.
+#### Probabilidad: Bajo
+Si bien existe un gran número de vulnerabilidades, muchas de ellas requieren acceso autenticado o configuraciones específicas para ser explotables.
+#### Recomendación
+Si el servicio OpenSSH en ejecución está empaquetado como parte de una distribución del sistema operativo, verifique que la distribución siga siendo mantenida y utilice el gestor de paquetes de la distribución para comprobar que no haya actualizaciones de seguridad pendientes.
 
-{==OPTION==} The following command checks for updates on the {==IDENTIFIED_DISTRO==} distribution:
+{==OPTION==} El siguiente comando verifica la disponibilidad de actualizaciones en la distribución {==IDENTIFIED_DISTRO==}:
 
-Otherwise, manually upgrade to the latest version of OpenSSH. Please see [https://www.openssh.com]() for more information.
+De lo contrario, actualice manualmente a la última versión de OpenSSH. Consulte [https://www.openssh.com]() para más información.

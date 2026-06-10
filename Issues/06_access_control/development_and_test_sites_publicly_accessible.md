@@ -2,13 +2,13 @@
 category: "APP-CNF"
 cvss: "TBC"
 ---
-### Development and Test Sites Publicly Accessible
-{A number of development and test websites||A development and test website} for {==CLIENTNAME==} {were||was} found to be publicly accessible via the following URL{s||}:
+### Sitios de Desarrollo y Pruebas Accesibles Públicamente
+{Se encontraron varios sitios web de desarrollo y pruebas de||Se encontró un sitio web de desarrollo y pruebas de} {==CLIENTNAME==} {accesibles||accesible} públicamente a través de {las siguientes URLs||la siguiente URL}:
 
 {==XREF_URLs==}
-#### Impact: Medium
-Exploitable vulnerabilities may be present in code that is under development which could lead to a compromise of the website, and potentially any other websites on the system.{==OPTION==} As the website was seen to be using live data, this could lead to the exposure of potentially sensitive {==commercial==} information.
-#### Likelihood: Low
-In some cases, development servers are sought after by attackers seeking application vulnerabilities as they are typically less thoroughly hardened and less rigorously tested for security vulnerabilities than live environments.
-#### Recommendation
-Consider restricting access to{|| the} development website{s||} to trusted sources, for example by applying IP address restrictions and authentication mechanisms.
+#### Impacto: Medio
+Pueden existir vulnerabilidades explotables en código que se encuentra en desarrollo, lo que podría llevar al compromiso del sitio web y potencialmente de cualquier otro sitio web en el sistema.{==OPTION==} Dado que se observó que el sitio web utilizaba datos reales, esto podría conducir a la exposición de información {==commercial==} potencialmente sensible.
+#### Probabilidad: Bajo
+En algunos casos, los servidores de desarrollo son buscados por atacantes que buscan vulnerabilidades en aplicaciones, ya que generalmente están menos protegidos y son menos rigurosamente evaluados en materia de seguridad que los entornos de producción.
+#### Recomendación
+Se recomienda restringir el acceso {al||a los} sitio{s||} web de desarrollo a fuentes de confianza, por ejemplo, mediante la aplicación de restricciones por dirección IP y mecanismos de autenticación.

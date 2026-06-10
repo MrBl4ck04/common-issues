@@ -2,18 +2,18 @@
 category: "CNF"
 cvss: "2"
 ---
-### No Failover Keys Configured
-The firewall{s below are|| HOSTNAME is} configured in failover pairs, in order to provide resilience in the event of a hardware failure; however failover keys are not configured on either firewall.
+### Claves de Failover Sin Configurar
+El firewall{s a continuación están|| HOSTNAME está} configurado en pares de failover para proporcionar resiliencia ante fallos de hardware; sin embargo, no se han configurado claves de failover en ninguno de los firewalls.
 
-Failover keys are used to authenticate devices in a failover pair, and can also provide encryption of the traffic between them. The following Cisco documentation provides further information on failover keys:
+Las claves de failover se utilizan para autenticar los dispositivos en un par de failover y también pueden proporcionar cifrado del tráfico entre ellos. La siguiente documentación de Cisco ofrece información adicional sobre las claves de failover:
 
 [https://www.cisco.com/c/en/us/td/docs/security/asa/asa-command-reference/A-H/cmdref1/f1.html#failover_ipsec_pre-shared-key]()
-#### Impact: Medium
-An attacker gaining physical access to the devices may be able to obtain a copy of the configuration by impersonating one member of the failover pair. This could include sensitive information such as VPN tunnel PSKs.
-#### Likelihood: Low
-An attacker would need physical access to the devices and would need to break the failover pair in order to perform this attack.
-#### Recommendation
-Configure encrypted and authenticated failover traffic with the following command:
+#### Impacto: Medio
+Un atacante que obtenga acceso físico a los dispositivos podría obtener una copia de la configuración suplantando a uno de los miembros del par de failover. Esto podría incluir información sensible, como las PSK de túneles VPN.
+#### Probabilidad: Bajo
+Un atacante necesitaría acceso físico a los dispositivos y tendría que interrumpir el par de failover para llevar a cabo este ataque.
+#### Recomendación
+Se recomienda configurar el tráfico de failover cifrado y autenticado mediante el siguiente comando:
 
 ```
 failover ipsec pre-shared-key 8 <encrypted password>

@@ -2,32 +2,32 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Insufficient PowerShell Restriction and Monitoring
-During the internal penetration test several offensive PowerShell tools were used to enumerate users and groups, launch processes, or extract information loaded in memory. However, it appeared that {==CLIENTNAME==} IT staff were not notified of these activities. As a result, {==CLIENTNAME==} IT staff would not be able to promptly detect and respond to attacks performed through PowerShell tools.
-#### Impact: Medium
-An attacker can execute PowerShell scripts to perform malicious activities such as injecting code directly into memory, bypassing many antivirus solutions.
-#### Likelihood: Medium
-Several offensive techniques use PowerShell to perform malicious activities. Furthermore, PowerShell is installed by default since Windows 7 and Windows Server 2008 R2. An attacker would have to be authenticated to a {==CLIENTNAME==} system to carry out such attacks.
-#### Recommendation
-Install PowerShell v5 which provides enhanced security and improved logging such as "Script Block Logging" and "System-wide transcripts", and also ensure that PowerShell v2 is uninstalled where possible.
+### Restricción y Monitoreo Insuficiente de PowerShell
+Durante la prueba de penetración de red interna, se utilizaron varias herramientas ofensivas de PowerShell para enumerar usuarios y grupos, lanzar procesos o extraer información cargada en memoria. Sin embargo, el personal de TI de {==CLIENTNAME==} no fue notificado de estas actividades. Como resultado, el personal de TI de {==CLIENTNAME==} no podría detectar y responder oportunamente a los ataques realizados mediante herramientas de PowerShell.
+#### Impacto: Medio
+Un atacante puede ejecutar scripts de PowerShell para realizar actividades maliciosas, como inyectar código directamente en memoria, eludiendo muchas soluciones antivirus.
+#### Probabilidad: Medio
+Varias técnicas ofensivas utilizan PowerShell para realizar actividades maliciosas. Además, PowerShell está instalado por defecto desde Windows 7 y Windows Server 2008 R2. Un atacante tendría que estar autenticado en un sistema de {==CLIENTNAME==} para llevar a cabo dichos ataques.
+#### Recomendación
+Se recomienda instalar PowerShell v5, que proporciona mayor seguridad y registro mejorado, como "Script Block Logging" y "System-wide transcripts", y también asegurarse de que PowerShell v2 esté desinstalado donde sea posible.
 
-Enable "Constrained Language Mode". Constrained Language Mode only allows core PowerShell functionality and prevents execution of the extended language features often used by offensive PowerShell tools such as .Net & Windows API calls and COM access. This can be achieved via Group Policy by setting the "__PSLockdownPolicy" policy to "4" in the following location:
+Habilite el "Modo de Lenguaje Restringido" (Constrained Language Mode). Este modo solo permite la funcionalidad principal de PowerShell y evita la ejecución de las características de lenguaje extendido frecuentemente utilizadas por herramientas ofensivas de PowerShell, como llamadas a .Net y API de Windows, y acceso COM. Esto se puede lograr mediante directiva de grupo configurando la política "__PSLockdownPolicy" en "4" en la siguiente ubicación:
 
 ```
 Computer Configuration\Preferences\Windows Settings\Environment\
 ```
 
-Please note that these settings might prevent legitimate PowerShell scripts from being executed. As a result, further testing should be performed on a staging environment before deploying them into on all live systems.
+Tenga en cuenta que estas configuraciones pueden impedir la ejecución de scripts legítimos de PowerShell. Por lo tanto, se deben realizar pruebas adicionales en un entorno de pruebas antes de implementarlas en todos los sistemas en producción.
 
-Enable PowerShell logging to ensure that any activity performed through PowerShell is logged. This can be achieved by group policy by setting the "Turn on Module Logging" policy to "*" in the following location:
+Habilite el registro de PowerShell para garantizar que toda la actividad realizada a través de PowerShell quede registrada. Esto puede lograrse mediante directiva de grupo configurando la política "Activar el registro de módulos" en "*" en la siguiente ubicación:
 
 ```
 Computer Configuration\Policies\Administrative Template\Windows Components\Windows PowerShell\
 ```
 
-Monitor and forward PowerShell log events (such as event ID 400 and 800) and PowerShell operation events (such as event ID 4100, 4103, 4104) to a central logging solution which checks for key indicators such as "TOKEN_PRIVILEGES", "SE_PRIVILEGE_ENABLED" and "System.Reflection.AssemblyName".
+Monitoree y reenvíe los eventos de registro de PowerShell (como los IDs de evento 400 y 800) y los eventos de operación de PowerShell (como los IDs de evento 4100, 4103, 4104) a una solución de registro centralizado que verifique indicadores clave como "TOKEN_PRIVILEGES", "SE_PRIVILEGE_ENABLED" y "System.Reflection.AssemblyName".
 
-Please refer to the following articles for further information:
+Consulte los siguientes artículos para obtener más información:
 
 [https://learn.microsoft.com/en-gb/archive/blogs/kfalde/pslockdownpolicy-and-powershell-constrained-language-mode]()
 [https://adsecurity.org/?p=2604]()

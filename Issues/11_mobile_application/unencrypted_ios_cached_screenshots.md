@@ -2,16 +2,16 @@
 category: "MOB-CRP"
 cvss: "1.6"
 ---
-### Unencrypted iOS Cached Screenshots
+### Capturas de Pantalla en Caché de iOS Sin Cifrar
 {==NOTE: Depending on the nature of the app and info on the screenshots adjust risk levels from informational to medium==}
-In order to provide the visual transitions in its interface, iOS captures and stores snapshots as images, which are stored in the local file system. This occurs when an application is suspended (rather than terminated), either by pressing the home button, making a phone call or when another event occurs suspending the application. These images often contain user and application data, as shown in the example below, where an attacker can gain access to {==sensitive data such as credit cards, passwords, address==}.
+Para proporcionar las transiciones visuales en su interfaz, iOS captura y almacena instantáneas como imágenes en el sistema de archivos local. Esto ocurre cuando una aplicación se suspende (en lugar de cerrarse), ya sea al presionar el botón de inicio, realizar una llamada telefónica o cuando ocurre otro evento que suspende la aplicación. Estas imágenes frecuentemente contienen datos del usuario y de la aplicación, como se muestra en el siguiente ejemplo, donde un atacante puede obtener acceso a {==sensitive data such as credit cards, passwords, address==}.
 
 {==XREF SCREENSHOT PATH && SCREENSHOT==}
-#### Impact: High
-A malicious user gaining access to these cached images may be able to obtain access to {==sensitive data such as credit cards, passwords, address==}.
-#### Likelihood: Low
-An attacker would need to have root access to local files on a stolen or lost device in order to be able to exploit this issue.
-#### Recommendation
-Overlay an image, for example a blurry screen, as the application enters the background state. The overlaid image will "mask" the current screen, thus covering any sensitive information that may be on screen. This can be done by overriding the "applicationDidEnterBackground" method. Please refer to the following article for more information:
+#### Impacto: Alto
+Un usuario malicioso que acceda a estas imágenes en caché podría obtener acceso a {==sensitive data such as credit cards, passwords, address==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría tener acceso root a los archivos locales de un dispositivo robado o perdido para poder explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda superponer una imagen, por ejemplo una pantalla difuminada, cuando la aplicación pase al estado de segundo plano. La imagen superpuesta "enmascarará" la pantalla actual, cubriendo así cualquier información sensible que pudiera estar visible. Esto puede lograrse sobreescribiendo el método "applicationDidEnterBackground". Consulte el siguiente artículo para más información:
 
 [https://developer.apple.com/library/archive/qa/qa1838/_index.html]()

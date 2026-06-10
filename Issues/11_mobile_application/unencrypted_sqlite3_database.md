@@ -2,17 +2,17 @@
 category: "MOB-CRP"
 cvss: "3.8"
 ---
-### Unencrypted SQLite3 Database
-The {==iOS/Android==} mobile application was found to store information in the local device file system in {a||multiple} SQLite3 database{s||},{==DBname==}, which {was||were} found to be unencrypted. This can be seen in the following screenshot, where information is available in clear text.
+### Base de Datos SQLite3 Sin Cifrar
+Se encontró que la aplicación móvil {==iOS/Android==} almacena información en el sistema de archivos local del dispositivo en {a||multiple} base{s||} de datos SQLite3,{==DBname==}, la cual {was||were} encontrada sin cifrar. Esto puede observarse en la siguiente captura de pantalla, donde la información está disponible en texto plano.
 
 {==path\to\the\database==}
 {==Screenshot==}
-#### Impact: High
-An attacker obtaining access to {an unencrypted database||unencrypted databases} could access sensitive information, such as {==user IDs and access tokens==}.
-#### Likelihood: Low
-Although retrieving sensitive information from a SQLite3 database is straightforward, an attacker would first need to obtain access to the database file by gaining physical access to a {==rooted/jailbroken==} device.
-#### Recommendation
-Encrypt this and any other SQLite3 databases that contain sensitive information.
-One available solution is SQLCipher, which provides encryption for database files. More information can be found at the following link:
+#### Impacto: Alto
+Un atacante que obtenga acceso a {an unencrypted database||unencrypted databases} podría acceder a información sensible, como {==user IDs and access tokens==}.
+#### Probabilidad: Bajo
+Aunque recuperar información sensible de una base de datos SQLite3 es sencillo, un atacante primero necesitaría obtener acceso al archivo de base de datos mediante acceso físico a un dispositivo {==rooted/jailbroken==}.
+#### Recomendación
+Se recomienda cifrar esta y cualquier otra base de datos SQLite3 que contenga información sensible.
+Una solución disponible es SQLCipher, que proporciona cifrado para archivos de bases de datos. Puede encontrarse más información en el siguiente enlace:
 
 [https://www.zetetic.net/sqlcipher/open-source]()

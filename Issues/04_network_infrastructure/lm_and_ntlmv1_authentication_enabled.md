@@ -9,27 +9,27 @@ generation:
       a.localeCompare(b)
     );
 ---
-### LM and NTLMv1 Authentication Enabled
-The affected systems allow the use of the LM and NTLMv1 authentication protocols. These protocols are cryptographically weak, and could allow an attacker intercepting the traffic to obtain credentials for accounts on {==DOMAIN==} domain.
+### Autenticación LM y NTLMv1 Habilitada
+Los sistemas afectados permiten el uso de los protocolos de autenticación LM y NTLMv1. Estos protocolos son criptográficamente débiles y podrían permitir a un atacante que intercepte el tráfico obtener credenciales de cuentas en el dominio {==DOMAIN==}.
 
-The following example shows how it was possible to use the {==PetitPotam/Printerbug==} tool to coerce an authentication from the host at {==HOSTNAME==} and capture the NTLMv1 hash of the computer account on the attacker's server with a tool such as Responder:
+El siguiente ejemplo muestra cómo fue posible utilizar la herramienta {==PetitPotam/Printerbug==} para forzar una autenticación desde el host en {==HOSTNAME==} y capturar el hash NTLMv1 de la cuenta del equipo en el servidor del atacante con una herramienta como Responder:
 
 {==PoC==}
 
-{==OPTION==}Please note that since domain controllers are affected by this issue, it would be possible for an attacker to crack this hash and compromise the Active Directory domain{== as discussed in section XREF_to_exploitation_path==}.
-#### Impact: Medium
+{==OPTION==} Tenga en cuenta que, dado que los controladores de dominio están afectados por este problema, sería posible que un atacante descifre este hash y comprometa el dominio de Active Directory{== como se comenta en la sección XREF_to_exploitation_path==}.
+#### Impacto: Medio
 {==NOTE: increase impact to High if DC or highly privileged servers is vulnerable==}
-An attacker successfully intercepting an authentication request could crack the intercepted hashes to obtain credentials that can be used to gain unauthorised access against {==CLIENTNAME==} systems. {==OPTIONAL==}This could allow them to compromise the internal network if a domain controller hash is compromised.
-#### Likelihood: Medium
-{==NOTE: increase likelihod to High if flat network==}It is straightforward for an attacker with valid domain credentials to coerce an authentication request. Also, there are a number of tools available to crack the obtained hashes. {==OPTION==}However, the attacker would need to be able to intercept the response from the target system.
-#### Recommendation
-Disable the use of LM and NTLMv1 protocols by setting the following Group Policy value to "Send NTLMv2 response only/refuse LM and NTLM".
+Un atacante que intercepte con éxito una solicitud de autenticación podría descifrar los hashes interceptados para obtener credenciales que se puedan utilizar para obtener acceso no autorizado a los sistemas de {==CLIENTNAME==}. {==OPTIONAL==} Esto podría permitirle comprometer la red interna si se compromete un hash de un controlador de dominio.
+#### Probabilidad: Medio
+{==NOTE: increase likelihod to High if flat network==} Es sencillo para un atacante con credenciales de dominio válidas forzar una solicitud de autenticación. Además, existen varias herramientas disponibles para descifrar los hashes obtenidos. {==OPTION==} Sin embargo, el atacante necesitaría poder interceptar la respuesta del sistema objetivo.
+#### Recomendación
+Se recomienda deshabilitar el uso de los protocolos LM y NTLMv1 configurando el siguiente valor de Group Policy en "Send NTLMv2 response only/refuse LM and NTLM".
 
 ```
 Computer Configuration -> Windows Settings -> Security Settings -> Security Options -> "Network security: LAN Manager authentication level"
 ```
 
-Please note that this may cause compatibility issues with legacy clients. See the following Microsoft articles for more information.
+Tenga en cuenta que esto puede causar problemas de compatibilidad con clientes heredados. Consulte los siguientes artículos de Microsoft para obtener más información.
 
 [https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc512606(v=technet.10)]()
 [https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc738867(v=ws.10)]()

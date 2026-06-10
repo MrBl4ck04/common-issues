@@ -2,16 +2,16 @@
 category: "APP-CNF"
 cvss: "5.3"
 ---
-### Web Servers Show Software Versions in HTTP Headers
-The web server{s||} listed above show{s||} the versions of various software installed in {their||its} HTTP headers.
+### Los Servidores Web Revelan Versiones de Software en las Cabeceras HTTP
+{Los servidores web||El servidor web} listados anteriormente {muestran||muestra} las versiones de varios software instalados en {sus||sus} cabeceras HTTP.
 
 {==HOSTS==}
-#### Impact: Low
-The version information can be useful to an attacker when searching for vulnerabilities. Unnecessary system information is exposed.
-#### Likelihood: Medium
-A simple scan or banner grab would obtain this information from the HTTP headers.
-#### Recommendation
-{==OPTION IF >= IIS 10.0==} In IIS 10 build 1709 and above, it is possible to remove the server header by adding the following lines to the configuration file:
+#### Impacto: Bajo
+La información de versiones puede ser útil para un atacante al buscar vulnerabilidades. Se expone información innecesaria del sistema.
+#### Probabilidad: Medio
+Un simple escaneo o captura de banner obtendría esta información de las cabeceras HTTP.
+#### Recomendación
+{==OPTION IF >= IIS 10.0==} En IIS 10 build 1709 y superior, es posible eliminar la cabecera del servidor agregando las siguientes líneas al archivo de configuración:
 
 ```
 <system.webServer>
@@ -21,53 +21,53 @@ A simple scan or banner grab would obtain this information from the HTTP headers
 <system.webServer/>
 ```
 
-{==OPTION IF <= IIS 10.0 and >= IIS 7.0==} There are a number of mechanisms that can be used to remove unnecessary HTTP headers in IIS. Consider using a Native-Code module, which allows headers to be removed in an easy to deploy and scalable manner. The following article provides further information:
+{==OPTION IF <= IIS 10.0 and >= IIS 7.0==} Existen varios mecanismos para eliminar cabeceras HTTP innecesarias en IIS. Considerar el uso de un módulo de código nativo, que permite eliminar cabeceras de manera fácil de implementar y escalable. El siguiente artículo proporciona más información:
 
 [https://www.dionach.com/easily-remove-unwanted-http-headers-in-iis-7-0-to-8-5/]()
 
-{==OPTION IF <= IIS 6.0==} Set the "enableVersionHeader" runtime setting to false within the "httpRuntime" element in the ASP.NET Settings schema. See the following link for more information:
+{==OPTION IF <= IIS 6.0==} Establecer el parámetro de tiempo de ejecución "enableVersionHeader" en false dentro del elemento "httpRuntime" en el esquema de configuración de ASP.NET. Ver el siguiente enlace para más información:
 
 [https://msdn.microsoft.com/en-gb/library/system.web.configuration.httpruntimesection.enableversionheader.aspx]()
 
-Use URLScan to stop IIS 6.0 from showing its version number in returned HTTP headers. URLScan is a free tool developed by Microsoft, designed to harden IIS and improve its security. More information about URLScan and its features can be found on the following link:
+Usar URLScan para evitar que IIS 6.0 muestre su número de versión en las cabeceras HTTP devueltas. URLScan es una herramienta gratuita desarrollada por Microsoft, diseñada para reforzar IIS y mejorar su seguridad. Más información sobre URLScan y sus características se puede encontrar en el siguiente enlace:
 
 [https://docs.microsoft.com/en-gb/iis/extensions/working-with-urlscan/urlscan-overview]()
 
-{==OPTION ASPNET header on IIS==} It is possible to remove the X-AspNet-Version header by adding the following lines to the configuration file:
+{==OPTION ASPNET header on IIS==} Es posible eliminar la cabecera X-AspNet-Version agregando las siguientes líneas al archivo de configuración:
 
 ```
 <system. Web>
 <httpRuntime enableVersionHeader="false" />
 <system. Web/>
 ```
-{==OPTION X-Powered-By header on IIS==} Please note that other methods can be used to remove these headers, including the X-Powered-By header. More information can be found in the following Microsoft article:
+{==OPTION X-Powered-By header on IIS==} Nótese que se pueden usar otros métodos para eliminar estas cabeceras, incluida la cabecera X-Powered-By. Más información se puede encontrar en el siguiente artículo de Microsoft:
 
 [https://techcommunity.microsoft.com/blog/iis-support-blog/remove-unwanted-http-response-headers/369710]()
 
-{==OPTION Nginx==} In the Nginx configuration, set the following:
+{==OPTION Nginx==} En la configuración de Nginx, establecer lo siguiente:
 
 ```
 server_tokens off
 ```
 
-{==OPTION APACHE==} Amending the following directive setting in the Apache "httpd.conf" configuration file will ensure that only the basic header "Apache" will be returned.
+{==OPTION APACHE==} Modificar el siguiente parámetro de directiva en el archivo de configuración "httpd.conf" de Apache garantizará que solo se devuelva la cabecera básica "Apache".
 
 ```
 ServerTokens Prod
 ServerSignature Off
 ```
 
-"ServerSignature Off" tells Apache not to display the server version on error pages, or other pages it generates. "ServerTokens Prod" tells Apache to only return "Apache" in the Server header.
+"ServerSignature Off" le indica a Apache que no muestre la versión del servidor en páginas de error u otras páginas que genera. "ServerTokens Prod" le indica a Apache que solo devuelva "Apache" en la cabecera Server.
 
-{==OPTION==} To turn off the PHP "X-Powered-By" header, set the "expose_php" variable to "off" in php.ini.
+{==OPTION==} Para desactivar la cabecera "X-Powered-By" de PHP, establecer la variable "expose_php" en "off" en el archivo php.ini.
 
-{==OPTION JETTY==} For the latest versions of Jetty, setting the following option in the configuration file will disable the server version header.
+{==OPTION JETTY==} Para las versiones más recientes de Jetty, establecer la siguiente opción en el archivo de configuración deshabilitará la cabecera de versión del servidor.
 
 ```
 jetty.httpConfig.sendServerVersion=false
 ```
 
-{==OPTION LIGHTTPD==} For lighttpd, setting the following option in the "server-tag.conf" configuration file will disable the server version header.
+{==OPTION LIGHTTPD==} Para lighttpd, establecer la siguiente opción en el archivo de configuración "server-tag.conf" deshabilitará la cabecera de versión del servidor.
 
 ```
 server.tag = ""

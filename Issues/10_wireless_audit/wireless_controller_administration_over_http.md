@@ -2,13 +2,13 @@
 category: "ATH"
 cvss: "5.3"
 ---
-### Wireless Controller Administration over HTTP
-The web based administration portals for the wireless controllers are accessible over clear text HTTP at the URLs listed below. This means that all usernames, passwords, user sessions, and potentially any sensitive configuration information will be transmitted over the network in clear text.
+### Administración del Controlador Inalámbrico sobre HTTP
+Los portales de administración web de los controladores inalámbricos son accesibles mediante HTTP en texto claro en las URLs listadas a continuación. Esto significa que todos los nombres de usuario, contraseñas, sesiones de usuario y potencialmente cualquier información de configuración sensible serán transmitidos a través de la red en texto claro.
 
 {==URLS==}
-#### Impact: High
-An attacker may be able to intercept sensitive information off the local network and gain access to the wireless controllers.
-#### Likelihood: Low
-{==OPTION==} Given that the devices are in a separate physical network to the rest of the infrastructure, and are used infrequently by IT staff, it is relatively unlikely that an attacker is able to intercept sensitive information.
-#### Recommendation
-Enforce encryption over HTTPS with a digital certificate signed by a trusted Certificate Authority. This certificate authority could be part of an internal public key infrastructure.
+#### Impacto: Alto
+Un atacante podría interceptar información sensible de la red local y obtener acceso a los controladores inalámbricos.
+#### Probabilidad: Bajo
+{==OPTION==} Dado que los dispositivos se encuentran en una red física separada del resto de la infraestructura y son utilizados con poca frecuencia por el personal de TI, es relativamente improbable que un atacante pueda interceptar información sensible.
+#### Recomendación
+Se recomienda forzar el cifrado mediante HTTPS con un certificado digital firmado por una Autoridad Certificadora de confianza. Esta autoridad certificadora podría formar parte de una infraestructura de clave pública interna.

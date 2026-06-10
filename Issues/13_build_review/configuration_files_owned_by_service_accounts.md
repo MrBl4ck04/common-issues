@@ -2,16 +2,16 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Configuration Files Owned By Service Accounts
-The configuration file{s for the services below are| for the SERVICENAME service is} owned by the respective service account{s||}, as shown in the example{s||} below:
+### Archivos de Configuración Propiedad de Cuentas de Servicio
+El archivo{s de configuración de los servicios a continuación son| de configuración del servicio SERVICENAME es} propiedad de la{s||} cuenta{s||} de servicio respectiva{s||}, como se muestra en el ejemplo{s||} a continuación:
 
 ```
 $ ls -l /etc/{==CONFIGFILE==}
 {==OUTPUT==}
 ```
-#### Impact: Medium
-If an attacker is able exploit a vulnerability in {one of these services|this service}, they would be able to modify the configuration file{s||}. This could allow them to re-configure the service to disable other security features, or to allow exploitation of other systems.
-#### Likelihood: Low
-An attacker would need to identify and exploit a vulnerability in {one of these services||this service} in order to take advantage of this issue.
-#### Recommendation
-Ensure that service configuration files are owned by root, and that the service user account does not have permissions to write to the files.
+#### Impacto: Medio
+Si un atacante logra explotar una vulnerabilidad en {uno de estos servicios|este servicio}, podría modificar el archivo{s||} de configuración. Esto podría permitirle reconfigurar el servicio para deshabilitar otras funciones de seguridad o para facilitar la explotación de otros sistemas.
+#### Probabilidad: Bajo
+Un atacante necesitaría identificar y explotar una vulnerabilidad en {uno de estos servicios||este servicio} para aprovechar este problema.
+#### Recomendación
+Se recomienda asegurar que los archivos de configuración de los servicios sean propiedad de root y que la cuenta de usuario del servicio no tenga permisos de escritura sobre dichos archivos.

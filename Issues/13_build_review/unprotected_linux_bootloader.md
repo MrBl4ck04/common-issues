@@ -2,17 +2,17 @@
 category: "ATH"
 cvss: "6.8"
 ---
-### Unprotected Linux Bootloader
-The Grub bootloader on the {==laptop==} does not implement password protection, allowing a user to modify the boot options for the operating systems. This would allow an attacker to boot the system into single user mode by pressing "e" on the main Grub menu, and then appending the following line to the kernel options:
+### Cargador de Arranque Linux Sin Protección
+El cargador de arranque Grub en el {==laptop==} no implementa protección por contraseña, lo que permite a un usuario modificar las opciones de arranque del sistema operativo. Esto permitiría a un atacante arrancar el sistema en modo de usuario único presionando "e" en el menú principal de Grub y luego añadiendo la siguiente línea a las opciones del kernel:
 
 ```
 init=/bin/bash
 ```
 
-The system would then boot into single user mode, providing them with a root shell. From this point they would have full administrative control of the system, and could remove any of the Linux security hardening or configuration options.
-#### Impact: High
-An attacker can gain full administrative control of the device, allowing them to bypass the majority of the implemented security restrictions.
-#### Likelihood: Medium
-Single user mode is a well-known technique to gain administrative access to a Linux system. However an attacker would require physical access to the system in order to exploit this vulnerability.
-#### Recommendation
-Ensure that the Grub bootloader is securely configured on all systems, with a strong and unique password, in order to prevent users from being able to modify the boot options. Additionally, consider hiding the Grub menu by setting the timeout to zero, and removing any other menu options that are not required. Note that kernel updates will often add new entries to the Grub menu, so these would need to be removed after an updated image was produced.
+El sistema entonces arrancaría en modo de usuario único, proporcionando al atacante un shell con privilegios de root. A partir de este punto, tendría control administrativo completo del sistema y podría eliminar cualquier opción de fortalecimiento de seguridad o configuración de Linux.
+#### Impacto: Alto
+Un atacante podría obtener control administrativo completo del dispositivo, lo que le permitiría eludir la mayoría de las restricciones de seguridad implementadas. Esto podría resultar en el acceso irrestricto a todos los datos y configuraciones del sistema.
+#### Probabilidad: Medio
+El modo de usuario único es una técnica ampliamente conocida para obtener acceso administrativo a un sistema Linux. Sin embargo, un atacante requeriría acceso físico al sistema para explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda asegurarse de que el cargador de arranque Grub esté configurado de forma segura en todos los sistemas, con una contraseña fuerte y única, para evitar que los usuarios puedan modificar las opciones de arranque. Además, considerar ocultar el menú de Grub estableciendo el tiempo de espera en cero y eliminando cualquier otra opción del menú que no sea necesaria. Tenga en cuenta que las actualizaciones del kernel suelen añadir nuevas entradas al menú de Grub, por lo que estas deberán eliminarse tras producir una imagen actualizada.

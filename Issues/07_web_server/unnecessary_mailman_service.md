@@ -3,14 +3,14 @@ category: "{==APP-CNF/NET==}"
 cvss: "N/A"
 report_on_external_network_test: true
 ---
-### Unnecessary Mailman Service
-The default mailman server is accessible at the following link:
+### Servicio Mailman Innecesario
+El servidor mailman predeterminado es accesible en el siguiente enlace:
 
 {==http://LINK/mailman/listinfo==}
-#### Impact: Low
-Mailman appears to not be configured, as administration actions result in an error.
-#### Likelihood: Medium
-Mailman would need to be configured with mailboxes, forwarding rules etc. to be subject to abuse, or known account credentials would be needed, perhaps obtained by exploiting other vulnerabilities in the website. It would then be possible to create new mailing lists, which could be used for phishing campaigns or spam generation.
-It is however, a well-known service, and easy to test for.
-#### Recommendation
-If mailman is not required for site functionality, remove it; otherwise ensure that access is restricted.
+#### Impacto: Bajo
+Mailman parece no estar configurado, ya que las acciones de administración resultan en un error.
+#### Probabilidad: Medio
+Mailman necesitaría estar configurado con buzones de correo, reglas de reenvío, etc. para ser susceptible de abuso, o se necesitarían credenciales de cuenta conocidas, quizás obtenidas explotando otras vulnerabilidades en el sitio web. Entonces sería posible crear nuevas listas de correo, que podrían utilizarse para campañas de phishing o generación de spam.
+Sin embargo, es un servicio bien conocido y fácil de detectar.
+#### Recomendación
+Si mailman no es necesario para la funcionalidad del sitio, eliminarlo; de lo contrario, asegurarse de que el acceso esté restringido.

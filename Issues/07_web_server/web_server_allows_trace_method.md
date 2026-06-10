@@ -9,22 +9,22 @@ generation:
       a.localeCompare(b)
     );
 ---
-### Web Server Allows TRACE Method
-The affected web server{s||} allow{s||} the HTTP method TRACE. TRACE is typically used to debug web server connections. When receiving a TRACE command, the web server echoes back what is sent to it. The HTTP header information bounced back can potentially include sensitive information such as credentials or session cookies. Many web servers have the TRACE method allowed by default.
+### El Servidor Web Permite el Método TRACE
+{Los servidores web afectados||El servidor web afectado} {permiten||permite} el método HTTP TRACE. TRACE se utiliza típicamente para depurar conexiones del servidor web. Al recibir un comando TRACE, el servidor web devuelve lo que se le envía. La información de cabeceras HTTP devuelta puede incluir potencialmente información sensible como credenciales o cookies de sesión. Muchos servidores web tienen el método TRACE habilitado por defecto.
 
 {==HOSTS==}
 
-The following OWASP page contains further information about exploiting the TRACE method:
+La siguiente página de OWASP contiene más información sobre la explotación del método TRACE:
 
 [https://owasp.org/www-community/attacks/Cross_Site_Tracing]()
 
-Please note that most modern browsers will now block TRACE requests.
-#### Impact: Medium
-Scripts can be constructed to issue TRACE commands and then forward the returned information to a destination under the control of an attacker.
-#### Likelihood: Low
-This would likely require a knowledgeable attacker, an element of social engineering and often other vulnerabilities to use in conjunction to be exploited successfully. Additionally, the victims would have to use outdated browsers.
-#### Recommendation
-The HTTP TRACE method should be disabled. {==OPTION==} This can be done by removing TRACE from the mapping in Internet Services Manager. URLScan can also be configured to only allow certain HTTP verbs, such as GET, HEAD and POST. {==OPTION==} For Apache add the following line to the "httpd.conf" file:
+Nótese que la mayoría de los navegadores modernos bloquearán las solicitudes TRACE.
+#### Impacto: Medio
+Es posible construir scripts para emitir comandos TRACE y luego reenviar la información devuelta a un destino bajo el control de un atacante.
+#### Probabilidad: Bajo
+Esto probablemente requeriría un atacante con conocimientos avanzados, un elemento de ingeniería social y frecuentemente otras vulnerabilidades para ser explotado con éxito. Además, las víctimas tendrían que usar navegadores desactualizados.
+#### Recomendación
+El método HTTP TRACE debe ser deshabilitado. {==OPTION==} Esto puede hacerse eliminando TRACE del mapeo en el Administrador de Servicios de Internet. URLScan también puede configurarse para permitir únicamente ciertos verbos HTTP, como GET, HEAD y POST. {==OPTION==} Para Apache, agregar la siguiente línea al archivo "httpd.conf":
 
 ```
 TraceEnable off

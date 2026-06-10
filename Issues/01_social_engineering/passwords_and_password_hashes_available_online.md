@@ -2,30 +2,30 @@
 category: "PRC"
 cvss: "4.7"
 ---
-### Passwords and Password Hashes Available Online
-Passwords and password hashes of accounts with "{==CLIENTDOMAIN==}" domains in their username were found online, including many indexed by search engines such as Google or Bing. The following information was extracted from publicly accessible documents by utilising the following Google query, as well as browsing subsequent websites:
+### Contraseñas y Hashes de Contraseñas Disponibles en Línea
+Se encontraron en línea contraseñas y password hashes de cuentas con dominios "{==CLIENTDOMAIN==}" en sus nombres de usuario, incluyendo muchos indexados por motores de búsqueda como Google o Bing. La siguiente información fue extraída de documentos de acceso público mediante la siguiente consulta de Google, así como la navegación por los sitios web resultantes:
 
 "{==CLIENTDOMAIN==}" (site:siph0n.net OR site:skidpaste.org OR site:pastebin.com)
 
-Examples of passwords and passwords hashes can be seen below. Note that passwords and password hashes have been masked.
+A continuación se muestran ejemplos de contraseñas y password hashes. Nótese que las contraseñas y password hashes han sido enmascarados.
 
 {==URL==}
 ```
 FILE CONTENT
 ```
 
-Additionally, the email addresses listed below were found to be "compromised", in the sense that they appear in various databases leaked on the Internet, such as those indexed by [https://haveibeenpwned.com](). Leaked databases typically include clear text or hashed passwords, however there is no guarantee the associated password is genuine or still valid. Note that the email addresses below have been used to register on non-organisation owned websites. There is no evidence to suggest the passwords associated with these email addresses are in use for {==CLIENTNAME==} systems.
+Adicionalmente, las direcciones de correo electrónico listadas a continuación fueron identificadas como "comprometidas", en el sentido de que aparecen en diversas bases de datos filtradas en Internet, tales como las indexadas por [https://haveibeenpwned.com](). Las bases de datos filtradas típicamente incluyen contraseñas en texto claro o hasheadas, aunque no existe garantía de que la contraseña asociada sea auténtica o siga siendo válida. Cabe señalar que las direcciones de correo listadas a continuación fueron utilizadas para registrarse en sitios web que no son de la organización. No existe evidencia que sugiera que las contraseñas asociadas a estas direcciones se utilicen en sistemas de {==CLIENTNAME==}.
 
 {==USE HAVEIBEENPWNED API TO RETIREVE LIST OF EMAIL ADDRESSES FOUND IN LEAKS==}
-#### Impact: Medium
-Usernames, email addresses, passwords, and password hashes are revealed. {==OPTION_IF_CREDS_WORKED==} {==INCREASE TO HIGH==} An attacker can authenticate to {==CLIENTNAME==} systems with the leaked credentials. {==OPTION_IF_NOT_TESTED==} Note that Dionach did not attempt to authenticate to {==CLIENTNAME==} systems with the discovered credentials, it is therefore unknown whether these credentials are valid.
-#### Likelihood: High
-This information can easily be gathered by means of a carefully crafted Google query or searching well-known websites containing breached databases. {==OPTION_IF_MFA==} {==REDUCE TO MEDIUM==} Dionach were unable to authenticate to {==CLIENTNAME==} systems due to multi factor authentication being enforced.
-#### Recommendation
-It is nearly impossible to remove this type of information from all sources on the Internet. Instead, ensure that affected users change their passwords immediately. Additionally, monitor password breaches for email addresses which contain organisation specific domains. The "Domain Search" functionality at the following URL provides notifications when matches are found:
+#### Impacto: Medio
+Se exponen nombres de usuario, direcciones de correo electrónico, contraseñas y password hashes. {==OPTION_IF_CREDS_WORKED==} {==INCREASE TO HIGH==} Un atacante puede autenticarse en sistemas de {==CLIENTNAME==} con las credenciales filtradas. {==OPTION_IF_NOT_TESTED==} Nótese que Dionach no intentó autenticarse en sistemas de {==CLIENTNAME==} con las credenciales descubiertas, por lo que se desconoce si estas credenciales son válidas.
+#### Probabilidad: Alto
+Esta información puede recopilarse fácilmente mediante una consulta cuidadosamente elaborada en Google o buscando en sitios web conocidos que contienen bases de datos de credenciales filtradas. {==OPTION_IF_MFA==} {==REDUCE TO MEDIUM==} Dionach no pudo autenticarse en sistemas de {==CLIENTNAME==} debido a que la autenticación multifactor está implementada.
+#### Recomendación
+Es prácticamente imposible eliminar este tipo de información de todas las fuentes de Internet. En su lugar, se recomienda asegurarse de que los usuarios afectados cambien sus contraseñas de inmediato. Adicionalmente, se sugiere monitorear las filtraciones de contraseñas para las direcciones de correo electrónico que contengan dominios específicos de la organización. La funcionalidad "Domain Search" en la siguiente URL proporciona notificaciones cuando se encuentran coincidencias:
 
 [https://haveibeenpwned.com/DomainSearch]()
 
-Consider adding a requirement to a social media or internet usage policy stating {==CLIENTNAME==} usernames and email address shall not be used on third-party websites.
+Se recomienda agregar un requisito en la política de uso de redes sociales o Internet que establezca que los nombres de usuario y direcciones de correo de {==CLIENTNAME==} no deben utilizarse en sitios web de terceros.
 
-Lastly, ensure all externally facing login portals have multi factor authentication enforced.
+Finalmente, se recomienda asegurarse de que todos los portales de inicio de sesión expuestos externamente tengan autenticación multifactor implementada.

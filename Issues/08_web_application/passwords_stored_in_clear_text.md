@@ -2,11 +2,11 @@
 category: "APP-ATH"
 cvss: "6.0"
 ---
-### Passwords Stored in Clear Text
-User passwords are stored in clear text in the {==SQL Server==} database in the table {==TABLENAME==} on the affected system above.
-#### Impact: High
-An attacker getting access to these, for example through SQL injection (see section {==XREF==}), will be able to login as these users. The users may also use these passwords for other systems.
-#### Likelihood: Low
-An attacker will only be able to access these through exploiting another weakness in the system.
-#### Recommendation
-Store salted hashes of passwords in the database using a tried and tested hashing algorithm such as bcrypt, scrypt or PBKDF2. The salt should be unique for each user.
+### Contraseñas Almacenadas en Texto Claro
+Las contraseñas de los usuarios se almacenan en texto claro en la base de datos {==SQL Server==} en la tabla {==TABLENAME==} del sistema afectado.
+#### Impacto: Alto
+Un atacante que obtenga acceso a estos datos, por ejemplo mediante SQL injection (véase la sección {==XREF==}), podrá iniciar sesión como cualquiera de estos usuarios. Los usuarios también podrían estar reutilizando estas contraseñas en otros sistemas.
+#### Probabilidad: Bajo
+Un atacante solo podrá acceder a estos datos explotando otra debilidad presente en el sistema.
+#### Recomendación
+Se recomienda almacenar hashes con sal de las contraseñas en la base de datos utilizando un algoritmo de hashing probado y confiable, como bcrypt, scrypt o PBKDF2. La sal debe ser única para cada usuario.

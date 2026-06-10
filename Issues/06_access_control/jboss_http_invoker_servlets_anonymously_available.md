@@ -2,16 +2,16 @@
 category: "APP-CNF"
 cvss: "10.0"
 ---
-### JBoss HTTP Invoker Servlets Anonymously Available
-The JBoss HTTP Invoker servlets are enabled and anonymously available on the JBoss server{s||} at the following URL{s||}:
+### Servlets HTTP Invoker de JBoss Disponibles Anónimamente
+Los servlets HTTP Invoker de JBoss están habilitados y disponibles de forma anónima en {el||los} servidor{||es} JBoss en {la siguiente URL||las siguientes URLs}:
 
 {==URL/invoker/EJBInvokerServlet==}
 
-The EJBInvoker servlet can be used to deploy arbitrary web applications to a JBoss server by making a specially crafted POST request to the "/invoker/EJBInvokerServlet" page. This could be exploited by an unauthenticated attacker to upload a command shell web application to the affected JBoss servers, allowing arbitrary commands to be executed on the hosting server within the context of the JBoss service user.
+El servlet EJBInvoker puede utilizarse para desplegar aplicaciones web arbitrarias en un servidor JBoss mediante el envío de una solicitud POST especialmente diseñada a la página "/invoker/EJBInvokerServlet". Un atacante no autenticado podría explotar esto para cargar una aplicación web con shell de comandos en los servidores JBoss afectados, permitiendo la ejecución de comandos arbitrarios en el servidor anfitrión dentro del contexto del usuario del servicio JBoss.
 
-{==OPTION==} Please note that, during testing, the sampled JBoss servers were identified as running with SYSTEM level privileges, as discussed in section {==XREFOverPrivilegedServices==}.
+{==OPTION==} Cabe señalar que, durante las pruebas, los servidores JBoss muestreados fueron identificados como ejecutándose con privilegios a nivel SYSTEM, tal como se discute en la sección {==XREFOverPrivilegedServices==}.
 
-{==OPTION==} During testing, this issue was exploited to deploy a command shell web application to the JBoss server at URL. Once deployed, it was possible to execute system commands in order to {==add a local administrator user to the systems in order to further compromise network resources==}, as shown in the examples below:
+{==OPTION==} Durante las pruebas, este problema fue explotado para desplegar una aplicación web con shell de comandos en el servidor JBoss en la URL. Una vez desplegado, fue posible ejecutar comandos del sistema para {==add a local administrator user to the systems in order to further compromise network resources==}, como se muestra en los siguientes ejemplos:
 
 {==URL==}/cmd/cmd.jsp?cmd=whoami
 
@@ -19,22 +19,22 @@ The EJBInvoker servlet can be used to deploy arbitrary web applications to a JBo
 {==nt authority\system==}
 ```
 
-{==OPTION==} Using the created local administrator accounts, it was possible to use privilege escalation attacks to completely compromise the Active Directory domain.
+{==OPTION==} Utilizando las cuentas de administrador local creadas, fue posible emplear ataques de escalada de privilegios para comprometer completamente el dominio de Active Directory.
 
-Further information regarding this vulnerability is available from the following URL:
+Información adicional sobre esta vulnerabilidad está disponible en la siguiente URL:
 
 [https://www.imperva.com/blog/archive/threat-advisory-a-jboss-as-exploit-web-shell-code-injection/]()
-#### Impact: High
-An attacker can deploy arbitrary web applications to the affected servers and execute arbitrary code within the context of the JBoss service user. This could be used to completely compromise the hosting servers and further target network resources.
-#### Likelihood: High
-This issue can be exploited by an unauthenticated attacker. Public exploit code is freely available and this is a widely known and commonly exploited vulnerability.
-#### Recommendation
-If the HTTP invokers are not required, they should be disabled as part of the server hardening procedures. Further information regarding disabling the HTTP invokers, as well as general JBoss hardening guidelines, is available from the following URL:
+#### Impacto: Alto
+Un atacante puede desplegar aplicaciones web arbitrarias en los servidores afectados y ejecutar código arbitrario dentro del contexto del usuario del servicio JBoss. Esto podría resultar en el compromiso total de los servidores anfitriones y en ataques adicionales contra los recursos de red.
+#### Probabilidad: Alto
+Este problema puede ser explotado por un atacante no autenticado. Existe código de explotación público disponible libremente y esta es una vulnerabilidad ampliamente conocida y comúnmente explotada.
+#### Recomendación
+Si los HTTP invokers no son necesarios, deben deshabilitarse como parte de los procedimientos de hardening del servidor. Información adicional sobre cómo deshabilitar los HTTP invokers, así como pautas generales de hardening de JBoss, está disponible en la siguiente URL:
 
 [https://developer.jboss.org/docs/DOC-12188]()
 
-If the HTTP invokers are specifically required, ensure that they are secured by both requiring authentication and only being available from the local host. {==OPTION REDHAT==} Further information regarding securing the HTTP invokers is available from the following URL:
+Si los HTTP invokers son específicamente necesarios, asegurarse de que estén protegidos tanto requiriendo autenticación como estando disponibles únicamente desde el host local. {==OPTION REDHAT==} Información adicional sobre cómo asegurar los HTTP invokers está disponible en la siguiente URL:
 
 {==OPTION RHEL5==} [https://access.redhat.com/documentation/en-us/jboss_enterprise_application_platform_common_criteria_certification/5/html/administration_console_quick_start_guide/ch04s02]()
 
-{==OPTION==} Additionally, consider running the JBoss services under a lower privileged account. Typically applications do not require SYSTEM level permissions and the built-in "Network Service" or another low privileged local or domain account will suffice.
+{==OPTION==} Adicionalmente, considerar ejecutar los servicios JBoss bajo una cuenta con menores privilegios. Generalmente, las aplicaciones no requieren permisos a nivel SYSTEM y el "Network Service" integrado u otra cuenta local o de dominio con bajos privilegios será suficiente.

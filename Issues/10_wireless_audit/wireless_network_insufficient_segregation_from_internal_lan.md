@@ -2,22 +2,22 @@
 category: "NET"
 cvss: "4.4"
 ---
-### Wireless Network Insufficient Segregation From Internal LAN
-Network scanning from the following wireless network SSIDs revealed that there is no network segregation between the wireless networks and the internal {==NAME==} network.
+### Segregación Insuficiente de la Red Inalámbrica respecto a la LAN Interna
+El escaneo de red desde los siguientes SSIDs de redes inalámbricas reveló que no existe segregación de red entre las redes inalámbricas y la red interna {==NAME==}.
 
 ```
 {==LIST_OF_SSID==}
 ```
 
-When a client is connected through any of these wireless networks they are able to reach the domain controller at {==ADDRESS==}, which is in the internal network, as shown in the port scan results in the appendix {==XREF==}. Thus, an attacker compromising a client connected to any of these wireless networks will gain unrestricted access to the {==CLIENTNAME==} network and resources.
-#### Impact: High
-An attacker authenticated to the wireless networks above would be able to access {==NAME==} internal network. This will potentially allow the attacker to perform further attacks and compromise key systems in order to gain access to confidential data.
-#### Likelihood: Medium
-{==OPTION==} [if open network, set likelihood high, if wpa-2 with strong keys, set likelihood low]
-An attacker would need to obtain access to the wireless network in order to perform this attack.
-#### Recommendation
-{==OPTION_IS_GUEST==} This is a guest network, as such disable any access to the internal network.
+Cuando un cliente está conectado a través de cualquiera de estas redes inalámbricas, puede alcanzar el controlador de dominio en {==ADDRESS==}, que se encuentra en la red interna, como se muestra en los resultados del escaneo de puertos en el apéndice {==XREF==}. Por lo tanto, un atacante que comprometa un cliente conectado a cualquiera de estas redes inalámbricas obtendrá acceso sin restricciones a la red y los recursos de {==CLIENTNAME==}.
+#### Impacto: Alto
+Un atacante autenticado en las redes inalámbricas anteriores podría acceder a la red interna de {==NAME==}. Esto potencialmente permitiría al atacante realizar ataques adicionales y comprometer sistemas clave para obtener acceso a datos confidenciales.
+#### Probabilidad: Medio
+{==OPTION==} [si es red abierta, establecer probabilidad alta; si es wpa-2 con claves fuertes, establecer probabilidad baja]
+Un atacante necesitaría obtener acceso a la red inalámbrica para llevar a cabo este ataque.
+#### Recomendación
+{==OPTION_IS_GUEST==} Esta es una red de invitados; por lo tanto, se recomienda deshabilitar cualquier acceso a la red interna.
 
-{==OPTION_IS_STAFF==} Review the configuration of the wireless networks above and conduct a risk assessment to determine whether access to the internal network is needed.
+{==OPTION_IS_STAFF==} Se recomienda revisar la configuración de las redes inalámbricas anteriores y realizar una evaluación de riesgos para determinar si el acceso a la red interna es necesario.
 
-If internal access is required, ensure that security controls are in place to prevent an authorised access to the wireless network. For example, consider migrating the wireless network to WPA2-Enterprise or alternatively require all wireless clients to establish a VPN connection to reach internal network resources. Ensure policies and procedures are in place to disable dismissed accounts and to performing regular wireless assessments.
+Si se requiere acceso interno, garantizar que existan controles de seguridad para prevenir el acceso no autorizado a la red inalámbrica. Por ejemplo, se recomienda migrar la red inalámbrica a WPA2-Enterprise o, alternativamente, requerir que todos los clientes inalámbricos establezcan una conexión VPN para acceder a los recursos de la red interna. Asegurar que existan políticas y procedimientos para deshabilitar las cuentas de empleados desvinculados y para realizar evaluaciones inalámbricas periódicas.

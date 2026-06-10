@@ -2,10 +2,10 @@
 category: "{==APP-CNF/CNF==}"
 cvss: "5.3"
 ---
-### SQL Server UDP Query Remote Version Disclosure
-The Microsoft SQL Server instance{s||} on the affected system{s||} {have||has} the SQL Server Browser service enabled, allowing an attacker to query version information by sending a SQL ping request to the server over UDP port 1434.
+### Divulgación Remota de Versión de SQL Server mediante Consulta UDP
+La{s||} instancia{s||} de Microsoft SQL Server en el sistema{s||} afectado{s||} {tiene||tienen} habilitado el servicio SQL Server Browser, lo que permite a un atacante consultar información de versión enviando una solicitud de ping SQL al servidor a través del puerto UDP 1434.
 
-An example of the information returned by a SQL ping request to the host {==HOST==} is shown below:
+A continuación se muestra un ejemplo de la información devuelta por una solicitud de ping SQL al host {==HOST==}:
 
 {==HOSTNAME==}
 ```
@@ -17,14 +17,14 @@ tcp          : 1433
 np           : \\HOSTNAME\pipe\sql\query
 ```
 
-The version information returned by this query is no longer updated when SQL Server updates are installed and as such may not reflect the true version installed.
+La información de versión devuelta por esta consulta ya no se actualiza cuando se instalan actualizaciones de SQL Server, por lo que puede no reflejar la versión real instalada.
 
-Please note that UDP port 1434 is also used to handle the mapping of multiple SQL Server instances on the same machine.
-#### Impact: Low
-Unnecessary system information is exposed which could aid an attacker in exploiting other vulnerabilities.
-#### Likelihood: Medium
-This information can be quickly obtained with a SQL Server UDP ping request. SQL Server Management Studio and the related command-line utilities include the ability to do this natively.
-#### Recommendation
-For systems that only have a single SQL Server instance, consider disabling the SQL Browser service. If this is not possible then update the local firewall rules to restrict access to UDP port 1434. The following TechNet article contains further information:
+Tenga en cuenta que el puerto UDP 1434 también se utiliza para gestionar el mapeo de múltiples instancias de SQL Server en el mismo equipo.
+#### Impacto: Bajo
+Se expone información innecesaria del sistema que podría ayudar a un atacante a explotar otras vulnerabilidades. Esto podría resultar en la facilitación de ataques adicionales contra el servidor.
+#### Probabilidad: Medio
+Esta información puede obtenerse rápidamente mediante una solicitud de ping UDP a SQL Server. SQL Server Management Studio y las utilidades de línea de comandos relacionadas incluyen la capacidad de realizar esto de forma nativa.
+#### Recomendación
+Se recomienda deshabilitar el servicio SQL Browser en los sistemas que solo cuentan con una única instancia de SQL Server. Si esto no es posible, actualizar las reglas del firewall local para restringir el acceso al puerto UDP 1434. El siguiente artículo de TechNet contiene más información:
 
 [https://docs.microsoft.com/en-gb/sql/tools/configuration-manager/sql-server-browser-service]()

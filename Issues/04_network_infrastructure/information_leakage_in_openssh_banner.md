@@ -2,19 +2,19 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### Information Leakage in OpenSSH Banner
-The banner of the SSH services available on port 22 of the affected system{s||} shows the distribution and major version of the host operating system:
+### Fuga de Información en el Banner de OpenSSH
+El banner del servicio SSH disponible en el puerto 22 del sistema{s||} afectado{s||} muestra la distribución y versión principal del sistema operativo del host:
 
 {==IP==}
 ```
 {==SSH-2.0-OpenSSH_5.9p1 Debian-5ubuntu1==}
 ```
-#### Impact: Low
-Unnecessary system information relating to the distribution on the host is exposed.
-#### Likelihood: Medium
-This information can be easily identified by sending an SSH connection request to the server, and examining the headers of the response.
-#### Recommendation
-Add the following directives to the "sshd_config" configuration file:
+#### Impacto: Bajo
+Se expone información innecesaria del sistema relacionada con la distribución del host.
+#### Probabilidad: Medio
+Esta información puede identificarse fácilmente enviando una solicitud de conexión SSH al servidor y examinando las cabeceras de la respuesta.
+#### Recomendación
+Se recomienda agregar las siguientes directivas al archivo de configuración "sshd_config":
 
 ```
 DebianBanner no

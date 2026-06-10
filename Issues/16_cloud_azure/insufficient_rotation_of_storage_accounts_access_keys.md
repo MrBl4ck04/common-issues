@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Insufficient Rotation of Storage Accounts Access Keys
-Automated scanning of Azure resources indicated that the access keys used for Azure Storage Accounts are not rotated periodically, for example every 90 days.
-#### Impact: Medium
-An attacker compromising an access key would be able to use it to perform malicious activities against the storage indefinitely or until the key is revoked or deleted.
-#### Likelihood: Low
-Access keys that are not periodically rotated are more likely to be compromised, for example as a result of sharing keys. However, an attacker would still need to gain access to the keys, for instance by compromising a system where keys are stored.
-#### Recommendation
-Consider periodically rotating access keys as recommended by Microsoft best practices. If using the Azure Key Vault, it is possible to automatically rotate the access keys periodically, this could be every 90 days. Based on the sensitivity of every storage account, access keys could be rotated less frequently.
+### Rotación Insuficiente de Claves de Acceso de Cuentas de Almacenamiento
+El análisis automatizado de recursos de Azure indicó que las claves de acceso utilizadas para las Cuentas de Almacenamiento de Azure no se rotan periódicamente, por ejemplo, cada 90 días.
+#### Impacto: Medio
+Un atacante que comprometa una clave de acceso podrá utilizarla para realizar actividades maliciosas contra el almacenamiento de forma indefinida o hasta que la clave sea revocada o eliminada.
+#### Probabilidad: Bajo
+Las claves de acceso que no se rotan periódicamente tienen mayor probabilidad de ser comprometidas, por ejemplo, como resultado del intercambio de claves. Sin embargo, un atacante aún necesitaría obtener acceso a las claves, por ejemplo, comprometiendo un sistema donde se almacenen.
+#### Recomendación
+Se recomienda considerar la rotación periódica de las claves de acceso, según las mejores prácticas de Microsoft. Si se utiliza Azure Key Vault, es posible rotar las claves de acceso automáticamente, por ejemplo, cada 90 días. Según la sensibilidad de cada cuenta de almacenamiento, las claves podrían rotarse con menor frecuencia.
 
-If it is not possible to use the Key Vault and to automatically rotate the access keys, it may be possible to achieve this programmatically by leveraging Azure PowerShell. The following page shows an example:
+Si no es posible utilizar Key Vault para rotar automáticamente las claves de acceso, puede lograrse de forma programática mediante Azure PowerShell. La siguiente página muestra un ejemplo:
 
 [https://learn.microsoft.com/en-us/azure/storage/scripts/storage-common-rotate-account-keys-powershell]()

@@ -9,11 +9,11 @@ generation:
       a.localeCompare(b)
     );
 ---
-### Remote Desktop Protocol Encryption Can Be Stronger
-The Remote Desktop Protocol (RDP) is widely used throughout the {==DOMAIN==} network for remote administration of production systems. In most cases the encryption level for RDP communication was set to "2 - Client Compatible". There are two higher levels of encryption supported for RDP communication, "3 - High" and "4 - FIPS Compliant".
-#### Impact: Medium
-An attacker could potentially intercept and decrypt communications using the "2 - Client Compatible" encryption setting in order to harvest credentials or sensitive information.
-#### Likelihood: Low
-The RDP connections in use at {==CLIENTNAME==} use Kerberos Authentication, to provide mutual authentication, and also support encryption of RDP communication. An attacker would need to exploit a weakness in both RDP itself, and in Kerberos to successfully launch a man-in-the-middle attack.
-#### Recommendation
-Consider enabling the strongest encryption level - "4 - FIPS Compliant" where supported, and "3 - High" as the minimum for all RDP communication. Consider also using trusted digital certificates to add an additional level of authentication for RDP communication.
+### El Cifrado del Protocolo de Escritorio Remoto Puede Ser Más Robusto
+El Protocolo de Escritorio Remoto (RDP) es ampliamente utilizado en toda la red {==DOMAIN==} para la administración remota de sistemas en producción. En la mayoría de los casos, el nivel de cifrado para las comunicaciones RDP estaba configurado en "2 - Client Compatible". Existen dos niveles de cifrado superiores compatibles con las comunicaciones RDP: "3 - High" y "4 - FIPS Compliant".
+#### Impacto: Medio
+Un atacante podría interceptar y descifrar comunicaciones que utilizan la configuración de cifrado "2 - Client Compatible" con el fin de obtener credenciales o información sensible. Esto podría resultar en el acceso no autorizado a sistemas o datos confidenciales.
+#### Probabilidad: Bajo
+Las conexiones RDP utilizadas en {==CLIENTNAME==} emplean autenticación Kerberos para proporcionar autenticación mutua y también soportan el cifrado de las comunicaciones RDP. Un atacante necesitaría explotar una debilidad tanto en RDP como en Kerberos para lanzar exitosamente un ataque de intermediario.
+#### Recomendación
+Se recomienda habilitar el nivel de cifrado más alto — "4 - FIPS Compliant" donde sea compatible, y "3 - High" como mínimo para todas las comunicaciones RDP. También se recomienda utilizar certificados digitales de confianza para agregar un nivel adicional de autenticación en las comunicaciones RDP.

@@ -2,16 +2,16 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Android Application Allows Clear Text Traffic
-The Android application allowed the use of clear text traffic, as described in the manifest file:
+### Aplicación Android Permite Tráfico en Texto Claro
+La aplicación Android permite el uso de tráfico en texto claro, como se describe en el archivo de manifiesto:
 
 AndroidManifest.xml
 {==Part of the file where android:usesCleartextTraffic="true" ==}
 
-{==OPTION==} Note that although the application manifest allows the use of clear-text traffic, all communication with {==the API server==} was seen to be performed using HTTPS.
-#### Impact: Medium
-An attacker might be able to intercept and tamper with the application traffic, which might allow an attacker to perform further attacks, such as {==displaying arbitrary text to the victim==}.
-#### Likelihood: Low
-An attacker would need to perform a man-in-the middle attack.
-#### Recommendation
-Consider disabling clear-text traffic. This can be done by setting the "android:usesCleartextTraffic" attribute to "false" in the application's manifest file ("AndroidManifest.xml").
+{==OPTION==} Cabe señalar que, aunque el manifiesto de la aplicación permite el uso de tráfico en texto claro, todas las comunicaciones con {==el servidor API==} se realizaron mediante HTTPS.
+#### Impacto: Medio
+Un atacante podría interceptar y manipular el tráfico de la aplicación, lo que podría permitirle realizar ataques adicionales, como {==mostrar texto arbitrario a la víctima==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría realizar un ataque de man-in-the-middle.
+#### Recomendación
+Se recomienda deshabilitar el tráfico en texto claro. Esto puede hacerse configurando el atributo "android:usesCleartextTraffic" en "false" en el archivo de manifiesto de la aplicación ("AndroidManifest.xml").

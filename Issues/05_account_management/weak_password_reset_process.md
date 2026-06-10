@@ -2,15 +2,15 @@
 category: "{==APP-ATH/PRC==}"
 cvss: "N/A"
 ---
-### Weak Password Reset Process
-During the penetration test, a number of support calls were heard where a user was requesting that their password was reset. Although the calls were primarily being made over the internal phone system, there did not appear to be any process to verify the identify of the user. {==OPTION==} Due to the size of the organisation, it is unlikely that the member of the IT team would recognise the users over the phone.
+### Proceso Débil de Restablecimiento de Contraseñas
+Durante la prueba de penetración, se escucharon varias llamadas de soporte en las que un usuario solicitaba el restablecimiento de su contraseña. Aunque las llamadas se realizaban principalmente a través del sistema telefónico interno, no parecía existir ningún proceso para verificar la identidad del usuario. {==OPTION==} Dado el tamaño de la organización, es poco probable que el miembro del equipo de TI reconozca a los usuarios por teléfono.
 
-{==OPTION==} Additionally, the password given to these users was not randomly generated, and was seen to be very weak ("P******1"). It is not known whether the user accounts were marked to require a password change on login, however the following three user accounts were seen to have this default password:
+{==OPTION==} Adicionalmente, la contraseña proporcionada a estos usuarios no fue generada aleatoriamente y resultó ser muy débil ("P******1"). No se sabe si las cuentas de usuario estaban configuradas para requerir un cambio de contraseña al iniciar sesión; sin embargo, se observó que las siguientes tres cuentas de usuario tenían esta contraseña predeterminada:
 
 {==LIST_OF_ACCOUNTS==}
-#### Impact: Medium
-An external attacker may be able to obtain valid credentials on the network by phoning IT support and requesting a forgotten password. Additionally, internal users may be able to hijack the accounts of other users. {==OPTION==} As the default password given to the users was very weak, it may be guessed or brute-forced by an attacker, potentially allowing them to compromise other users' accounts.
-#### Likelihood: Medium
-Social engineering attacks are increasingly common, and {==CLIENTNAME's multiple physical locations increase the likelihood of a successful telephone-based attack.==}
-#### Recommendation
-Review the procedures around remote users requesting forgotten passwords, and ensure that their identity is appropriately verified before their password is reset. {==OPTION==} When a password is reset, it should be set to a strong and unique password that the user is required to change on first login.
+#### Impacto: Medio
+Un atacante externo podría obtener credenciales válidas en la red llamando al soporte de TI y solicitando una contraseña olvidada. Adicionalmente, los usuarios internos podrían apoderarse de las cuentas de otros usuarios. Esto podría resultar en acceso no autorizado a sistemas y datos sensibles de la organización. {==OPTION==} Dado que la contraseña predeterminada proporcionada a los usuarios era muy débil, podría ser adivinada o atacada por fuerza bruta, permitiendo potencialmente a un atacante comprometer las cuentas de otros usuarios.
+#### Probabilidad: Medio
+Los ataques de ingeniería social son cada vez más frecuentes, y {==las múltiples ubicaciones físicas de CLIENTNAME aumentan la probabilidad de un ataque exitoso por teléfono.==}
+#### Recomendación
+Se recomienda revisar los procedimientos para usuarios remotos que soliciten contraseñas olvidadas, y asegurarse de que su identidad sea verificada adecuadamente antes de restablecer su contraseña. {==OPTION==} Cuando se restablezca una contraseña, debe establecerse como una contraseña robusta y única que el usuario deba cambiar en el primer inicio de sesión.

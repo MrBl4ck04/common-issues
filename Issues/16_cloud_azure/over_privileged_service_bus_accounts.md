@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Over Privileged Service Bus Accounts
-A review of the Azure service bus accounts revealed that the following service buses have no restricted or lower-privileged accounts configured. The following service buses only have a single shared access policy configured ("{==POLICY_NAME==}"), which has full control over them:
+### Cuentas de Service Bus con Privilegios Excesivos
+Una revisión de las cuentas de service bus de Azure reveló que los siguientes service buses no tienen configuradas cuentas restringidas o con privilegios reducidos. Los siguientes service buses solo tienen configurada una única política de acceso compartido ("{==POLICY_NAME==}"), que tiene control total sobre ellos:
 
 {==SERVICE_BUSES==}
 
-{==OPTION==}The following service buses have an additional shared access policy ("admin"), which also has full control:
+{==OPTION==}Los siguientes service buses tienen una política de acceso compartido adicional ("admin"), que también tiene control total:
 
 {==SERVICE_BUSES==}
-#### Impact: Medium
-Any authenticated access to these service buses would be made using an account with full control over them, including the ability to manage or reconfigure them. If a system using these service buses was compromised, an attacker would gain full control over the services buses, allowing them to cause a denial of service, or potentially to send arbitrary messages or intercept messages intended for other systems.
-#### Likelihood: Low
-An attacker would need to compromise a system using one of the service buses in order to gain access to them.
-#### Recommendation
-Where full management rights over the services buses are not required by the application, ensure that the created shared access policies provide only the minimum rights required for the application. Additionally, where possible these should be applied to the individual queues or topics, rather than to the service bus itself.
+#### Impacto: Medio
+Cualquier acceso autenticado a estos service buses se realizaría utilizando una cuenta con control total sobre ellos, incluida la capacidad de gestionarlos o reconfigurarlos. Si un sistema que utiliza estos service buses se viera comprometido, un atacante obtendría control total sobre los service buses, lo que le permitiría causar una denegación de servicio o potencialmente enviar mensajes arbitrarios o interceptar mensajes destinados a otros sistemas.
+#### Probabilidad: Bajo
+Un atacante necesitaría comprometer un sistema que utilice uno de los service buses para obtener acceso a ellos.
+#### Recomendación
+Se recomienda que, donde la aplicación no requiera derechos completos de gestión sobre los service buses, las políticas de acceso compartido creadas proporcionen únicamente los derechos mínimos requeridos por la aplicación. Además, donde sea posible, estas políticas deben aplicarse a las colas o temas individuales, en lugar de al service bus en su conjunto.

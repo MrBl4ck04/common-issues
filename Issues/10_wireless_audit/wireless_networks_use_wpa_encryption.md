@@ -2,15 +2,15 @@
 category: "CRY"
 cvss: "3.7"
 ---
-### Wireless Networks Use WPA Encryption
-The wireless network{||s} listed below permit{||s} clients to connect using Wi-Fi Protected Access (WPA) encryption.
+### Redes Inalámbricas con Cifrado WPA
+La{||s} red{||es} inalámbrica{||s} listada{||s} a continuación permit{||en} que los clientes se conecten utilizando cifrado Wi-Fi Protected Access (WPA).
 
 {==SSID_LIST==}
 
-Note that both WPA (using TKIP) and WPA2 (using AES) exist with WPA2 currently accepted as the strongest wireless protocol. There have been developments recently that suggest a number of vulnerabilities within the WPA protocol. Although largely theoretical, demonstrations using specific configurations of WPA have shown it to be breakable in a relatively short period of time. These types of exploits are currently not widely known or employed, but over time WPA could become as easy to break as WEP currently is. The same issue does not currently affect WPA2 with AES.
-#### Impact: Medium
-The wireless networks' encrypted communications could be decrypted by a sufficiently determined attacker, or someone with pre-existing knowledge of the pre-shared key.
-#### Likelihood: Medium
-Attacks against wireless networks are well-documented and there are a number of tutorials freely available online. In addition, the nature of wireless network communication means that many of the attacks against the network can be performed without being detected, and in some cases without being physically present at the site for more than a few minutes at a time.
-#### Recommendation
-Migrate WPA wireless networks to only WPA2 based services.
+Cabe señalar que tanto WPA (usando TKIP) como WPA2 (usando AES) existen, siendo WPA2 actualmente el protocolo inalámbrico más robusto. Han surgido desarrollos recientes que sugieren la existencia de varias vulnerabilidades dentro del protocolo WPA. Aunque en gran medida teóricas, las demostraciones usando configuraciones específicas de WPA han mostrado que puede ser comprometido en un período de tiempo relativamente corto. Estos tipos de exploits no son actualmente ampliamente conocidos ni empleados, pero con el tiempo WPA podría volverse tan fácil de romper como actualmente lo es WEP. El mismo problema no afecta actualmente a WPA2 con AES.
+#### Impacto: Medio
+Las comunicaciones cifradas de las redes inalámbricas podrían ser descifradas por un atacante suficientemente determinado, o por alguien con conocimiento previo de la clave precompartida.
+#### Probabilidad: Medio
+Los ataques contra redes inalámbricas están bien documentados y existen numerosos tutoriales disponibles libremente en línea. Además, la naturaleza de las comunicaciones en redes inalámbricas significa que muchos de los ataques contra la red pueden realizarse sin ser detectados y, en algunos casos, sin necesidad de estar físicamente en el sitio durante más de unos pocos minutos a la vez.
+#### Recomendación
+Se recomienda migrar las redes inalámbricas WPA a servicios basados únicamente en WPA2.

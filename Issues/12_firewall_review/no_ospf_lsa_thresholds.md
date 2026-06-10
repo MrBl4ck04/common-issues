@@ -2,14 +2,14 @@
 category: "CNF"
 cvss: "TBA"
 ---
-### No OSPF LSA Thresholds
-The OSPF (Open Shortest Path First) configuration on the device{s||} above did not have a link-state advertisement (LSA) message threshold configured. OSPF is a routing protocol that can be configured to dynamically update the routing table with changes to the network topology. OSPF uses LSA to communicate changes to other routers and update the routers own Link State Database (LSDB). Devices can be configured with a LSA message threshold to limit the number of LSA messages being processed by the device.
-#### Impact: Medium
-An attacker may be able to perform an OSPF denial of service (DoS) by flooding the device with LSA messages.
-#### Likelihood: Low
-Existing public tools can be used to perform a DoS by flooding the device with LSA messages.
-#### Recommendation
-Limit the number of OSPF LSA messages accepted by the device by adding the following router command to the affected device configuration:
+### Sin Umbrales de LSA para OSPF
+La configuración de OSPF (Open Shortest Path First) en el dispositivo{s||} indicado no tenía configurado un umbral para los mensajes de anuncio de estado de enlace (LSA). OSPF es un protocolo de enrutamiento que puede configurarse para actualizar dinámicamente la tabla de enrutamiento con cambios en la topología de red. OSPF utiliza LSA para comunicar cambios a otros routers y actualizar la propia base de datos de estado de enlace (LSDB) del router. Los dispositivos pueden configurarse con un umbral de mensajes LSA para limitar el número de mensajes LSA procesados por el dispositivo.
+#### Impacto: Medio
+Un atacante podría realizar un ataque de denegación de servicio (DoS) contra OSPF inundando el dispositivo con mensajes LSA. Esto podría resultar en la interrupción del servicio de enrutamiento.
+#### Probabilidad: Bajo
+Existen herramientas públicas que pueden utilizarse para realizar un DoS inundando el dispositivo con mensajes LSA.
+#### Recomendación
+Se recomienda limitar el número de mensajes OSPF LSA aceptados por el dispositivo añadiendo el siguiente comando de router a la configuración del dispositivo afectado:
 
 ```
 max-lsa threshold

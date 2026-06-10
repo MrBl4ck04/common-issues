@@ -3,16 +3,16 @@ category: "APP-DAT"
 cvss: "5.3"
 report_on_external_network_test: true
 ---
-### Information Leakage in .DS_Store Files
-The affected web server{s||} contain{s||} a number of ".DS_Store" files. These are special files used by the macOS operating system to store custom attributes of its containing folder, such as the position of icons or the choice of a background image. This information reveals a list of files and directories that may exist on the web server which an attacker can then attempt to access, as shown below.
+### Filtración de Información en Archivos .DS_Store
+{Los servidores web afectados||El servidor web afectado} {contienen||contiene} varios archivos ".DS_Store". Estos son archivos especiales utilizados por el sistema operativo macOS para almacenar atributos personalizados de su carpeta contenedora, como la posición de los íconos o la elección de una imagen de fondo. Esta información revela una lista de archivos y directorios que pueden existir en el servidor web, a los cuales un atacante puede intentar acceder, como se muestra a continuación.
 
 {==URL==}
 ```
 CONTENTS
 ```
-#### Impact: Low
-Unnecessary system information is exposed which could reveal sensitive information or aid an attacker in identifying further vulnerabilities.
-#### Likelihood: Medium
-{These Files||This file} would be quickly identified through automated scanning or manual inspection, although in this specific case, no overly sensitive information was revealed.
-#### Recommendation
-Remove the ".DS_Store" file{s||} from the web server. Review change control procedures to ensure that inappropriate files are not deployed to production systems. Additionally, consider configuring the web server to block access to files with this name.
+#### Impacto: Bajo
+Se expone información innecesaria del sistema que podría revelar información sensible o ayudar a un atacante a identificar vulnerabilidades adicionales.
+#### Probabilidad: Medio
+{Estos archivos||Este archivo} serían identificados rápidamente mediante escaneo automatizado o inspección manual, aunque en este caso específico no se reveló información especialmente sensible.
+#### Recomendación
+Eliminar {los archivos||el archivo} ".DS_Store" del servidor web. Revisar los procedimientos de control de cambios para garantizar que no se implementen archivos inadecuados en los sistemas de producción. Además, considerar configurar el servidor web para bloquear el acceso a archivos con este nombre.

@@ -3,19 +3,19 @@ category: "{==APP-XXX==}"
 cvss: "6.5"
 report_on_external_network_test: true
 ---
-### Insecure Development Practices
-Although a full review of the web application source code was not performed during testing, as part of a partial inspection of the source code, a number of potentially insecure development practices were noted, included:
+### Prácticas de Desarrollo Inseguras
+Aunque no se realizó una revisión completa del código fuente de la aplicación web durante las pruebas, como parte de una inspección parcial del código fuente se identificaron una serie de prácticas de desarrollo potencialmente inseguras, entre ellas:
 
 {==BULLETS==}
-#### Impact: Medium
-Insecure development practices can lead to vulnerabilities in the web application that can be difficult to detect from source code alone.
-#### Likelihood: Medium
-A number of insecure developer practices were identified throughout the codebase, which potentially introduce a number vulnerabilities into the application. However, in many cases these may not be directly exploitable. {==OPTIONPHP==} PHP as a language has evolved considerably over time and historically has suffered a number of vulnerabilities, as such, it contains a large number of legacy functions that are known to be weak or have special considerations.
-#### Recommendation
-Review best practices for the languages and frameworks in use and ensure that they are implemented throughout the codebase. The following guidance from NCSC provides further information about implementing secure practices throughout the entire development and deployment process:
+#### Impacto: Medio
+Las prácticas de desarrollo inseguras pueden dar lugar a vulnerabilidades en la aplicación web que pueden ser difíciles de detectar únicamente desde el código fuente.
+#### Probabilidad: Medio
+Se identificaron varias prácticas de desarrollo inseguras en el código base, que potencialmente introducen un número de vulnerabilidades en la aplicación. Sin embargo, en muchos casos estas pueden no ser directamente explotables. {==OPTIONPHP==} PHP como lenguaje ha evolucionado considerablemente con el tiempo y, históricamente, ha sufrido una serie de vulnerabilidades; por ello, contiene un gran número de funciones heredadas que se sabe que son débiles o requieren consideraciones especiales.
+#### Recomendación
+Se recomienda revisar las buenas prácticas para los lenguajes y frameworks en uso y garantizar que se implementen en todo el código base. La siguiente guía del NCSC proporciona información adicional sobre la implementación de prácticas seguras a lo largo de todo el proceso de desarrollo y despliegue:
 
 [https://www.ncsc.gov.uk/guidance/secure-development-and-deployment]()
 
-The use of static analysis tools as part of the development pipeline can be used to aid in identifying potentially insecure code. {==OPTIONPHP==} A list of common PHP analysis tools is available at the following URL:
+El uso de herramientas de análisis estático como parte del pipeline de desarrollo puede ayudar a identificar código potencialmente inseguro. {==OPTIONPHP==} Una lista de herramientas de análisis de PHP habituales está disponible en la siguiente URL:
 
 [https://github.com/ziadoz/awesome-php#code-analysis]()

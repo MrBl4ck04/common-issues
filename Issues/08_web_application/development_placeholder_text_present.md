@@ -3,17 +3,17 @@ category: "APP-CNF"
 cvss: "N/A"
 report_on_external_network_test: true
 ---
-### Development Placeholder Text Present
-The following URL{s||} feature{||s} placeholder text, such as {==generic "Lorem Ipsum"==} text.
+### Texto de Marcador de Posición de Desarrollo Presente
+{La siguiente URL||Las siguientes URLs} {presenta||presentan} texto de marcador de posición, como texto {==genérico "Lorem Ipsum"==}.
 
 {==URL==}
 
-The following screenshot is from the {==PAGETITLE==} page:
+La siguiente captura de pantalla es de la página {==PAGETITLE==}:
 
 {==SCREENSHOT==}
-#### Impact: Medium
+#### Impacto: Medio
 {==IMPACT TEXT DEPENDING ON SCALE & LOCATION OF PLACEHOLDER==}
-#### Likelihood: Low
-{==OPTION STAGING==} It is likely that this text will be replaced prior to production deployment of the website.
-#### Recommendation
-Ensure that all website content is in place and correct prior to production deployment of the website. {==OPTION LIVE==} Review change control procedures to ensure that generic placeholder content is not left on production websites.
+#### Probabilidad: Bajo
+{==OPTION STAGING==} Es probable que este texto sea reemplazado antes del despliegue en producción del sitio web.
+#### Recomendación
+Se recomienda asegurar que todo el contenido del sitio web esté en su lugar y sea correcto antes del despliegue en producción del sitio web. {==OPTION LIVE==} Revisar los procedimientos de control de cambios para asegurarse de que el contenido genérico de marcador de posición no permanezca en los sitios web de producción.

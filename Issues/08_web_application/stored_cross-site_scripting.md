@@ -3,30 +3,30 @@ category: "APP-XSS"
 cvss: "6.1"
 report_on_external_network_test: true
 ---
-### Stored Cross-Site Scripting
-The pages below are vulnerable to stored cross-site scripting. Stored cross-site scripting allows an attacker with access to these pages to enter JavaScript that will later be run in the context of another user's browser. This is an indirect attack that allows the user's session to be hijacked or allows an attacker to take control of a victim's browser. Note that other pages may be vulnerable that are not listed below.
+### Cross-Site Scripting Almacenado (XSS)
+Las páginas a continuación son vulnerables a cross-site scripting almacenado. El cross-site scripting almacenado permite a un atacante con acceso a estas páginas ingresar JavaScript que posteriormente será ejecutado en el contexto del navegador de otro usuario. Se trata de un ataque indirecto que permite secuestrar la sesión del usuario o que un atacante tome control del navegador de la víctima. Nótese que podrían existir otras páginas vulnerables que no están listadas a continuación.
 
-Page
-Fields
+Página
+Campos
 {==RELATIVEURL==}
 {==LISTOFFIELDS==}
 
 {==EXAMPLE WITH SCREENSHOT (document.cookie)==}
 
-Further details on the risks related to cross-site scripting can be found at the following URL:
+Más información sobre los riesgos relacionados con cross-site scripting puede encontrarse en la siguiente URL:
 
 [https://www.dionach.com/blog/the-real-impact-of-cross-site-scripting]()
-#### Impact: High
-{==(Option: Please verify that session cookie is not HTTPOnly and that you can hijack session. Otherwise say that you can take control of victim's browser)==} {==IFLOGIN==} An attacker can leverage this vulnerability to steal session cookies and hijack users' accounts to perform arbitrary actions on their behalf, or {==access their personal details==}. This can also lead to further attacks such as creating fake login portals to harvest users' credentials, or drive-by download attacks for obtaining access to users' systems. {==ETC==}. There is an impact on the organisation's reputation if this flaw is publicised or if a client has personal information exposed as a result of this flaw. Phishers and other attackers may also try to target the organisation's staff with this flaw to get personal information or internal access.
-#### Likelihood: High
-Cross-site scripting is a well-known and widely exploited vulnerability; however this is an indirect attack. {==OPTION==} Only {==ROLE==} users will be able to exploit this vulnerability.
-#### Recommendation
-Encode all fields when displaying them in the web browser. {==EITHER==} Encoding can be done by using the ASP.NET "HttpServerUtility.HtmlEncode()" method. {==OR==} Encoding can be done using the PHP "htmlentities()" function. {==OR (for JSP)==} Encoding can be done using the "<c:out>" JSTL tag. This should be done for all information that is output to a web page. See the following OWASP link for more information:
+#### Impacto: Alto
+{==(Option: Please verify that session cookie is not HTTPOnly and that you can hijack session. Otherwise say that you can take control of victim's browser)==} {==IFLOGIN==} Un atacante puede aprovechar esta vulnerabilidad para robar cookies de sesión y secuestrar las cuentas de los usuarios, realizando acciones arbitrarias en su nombre, o {==acceder a sus datos personales==}. Esto también puede derivar en ataques adicionales como la creación de portales de inicio de sesión falsos para recolectar credenciales de usuarios, o ataques de descarga silenciosa para obtener acceso a los sistemas de los usuarios. {==ETC==}. Existe un impacto en la reputación de la organización si esta vulnerabilidad se hace pública o si un cliente tiene información personal expuesta como resultado. Los atacantes y phishers también pueden intentar atacar al personal de la organización mediante esta vulnerabilidad para obtener información personal o acceso interno.
+#### Probabilidad: Alto
+El cross-site scripting es una vulnerabilidad bien conocida y ampliamente explotada; sin embargo, se trata de un ataque indirecto. {==OPTION==} Solo los usuarios con rol {==ROLE==} podrán explotar esta vulnerabilidad.
+#### Recomendación
+Se recomienda codificar todos los campos al mostrarlos en el navegador web. {==EITHER==} La codificación puede realizarse utilizando el método "HttpServerUtility.HtmlEncode()" de ASP.NET. {==OR==} La codificación puede realizarse utilizando la función "htmlentities()" de PHP. {==OR (for JSP)==} La codificación puede realizarse utilizando la etiqueta JSTL "<c:out>". Esto debe aplicarse a toda la información que se muestre en una página web. Véase el siguiente enlace de OWASP para más información:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html]()
 
-Note that there are many ways to exploit cross-site scripting, as shown by the XSS filter evasion cheat sheet at the following URL:
+Nótese que existen muchas formas de explotar el cross-site scripting, como se muestra en la hoja de referencia de evasión de filtros XSS en la siguiente URL:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.html]()
 
-{==OPTIONBlindXSS==}Note that cross-site scripting payloads may be reflected in other components, applications or sections of the website that were not part of the scope of this engagement, such as internal administrative panels.
+{==OPTIONBlindXSS==}Nótese que los payloads de cross-site scripting pueden reflejarse en otros componentes, aplicaciones o secciones del sitio web que no formaban parte del alcance de este trabajo, como paneles administrativos internos.

@@ -2,16 +2,16 @@
 category: "APP-CNF"
 cvss: "3.3"
 ---
-### Secure Content Caching Permitted
-The affected website{s||} {do||does} not have headers that instruct the browser not to cache secure content on some of {their||its} pages. Most modern client applications will cache secure content by default if no header is presented.
+### Almacenamiento en Caché de Contenido Seguro Permitido
+El sitio web afectado no cuenta con encabezados que instruyan al navegador a no almacenar en caché el contenido seguro en algunas de sus páginas. La mayoría de las aplicaciones cliente modernas almacenan en caché el contenido seguro por defecto si no se presenta ningún encabezado que lo indique.
 
 {==URLs==}
-#### Impact: Medium
-Sensitive information from {these pages||this page} may be cached by a client application, such as a browser, which could potentially allow an attacker to gain access to an offline copy of this information.
-#### Likelihood: Low
-To exploit this vulnerability an attacker would have to gain access to a user's computer.
-#### Recommendation
-Review the content of {these pages||this page}, and if there is any sensitive information contained in them, specifically disable caching by adding the following HTTP headers:
+#### Impacto: Medio
+La información sensible de estas páginas podría ser almacenada en caché por una aplicación cliente, como un navegador, lo que podría permitir a un atacante obtener acceso a una copia sin conexión de dicha información.
+#### Probabilidad: Bajo
+Para explotar esta vulnerabilidad, un atacante necesitaría obtener acceso al equipo del usuario.
+#### Recomendación
+Se recomienda revisar el contenido de estas páginas y, si contienen información sensible, deshabilitar explícitamente el almacenamiento en caché añadiendo los siguientes encabezados HTTP:
 
 ```
 Cache-Control: no-cache, no-store, must-revalidate

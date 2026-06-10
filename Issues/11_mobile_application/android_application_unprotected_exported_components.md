@@ -2,22 +2,22 @@
 category: "MOB-QAL"
 cvss: "TBC"
 ---
-### Android Application Unprotected Exported Components
-{==NOTE: Adapt this issue accordingly, depending on what you can do the risk could be from informational to high! Also note the components will have to be exposed explicitly, otherwise only root can interact with them==}
+### Componentes Exportados Sin Protección en la Aplicación Android
+{==NOTA: Adaptar este problema según corresponda; dependiendo de lo que se pueda hacer, el riesgo puede ir de informativo a alto. También cabe señalar que los componentes deben estar expuestos explícitamente; de lo contrario, solo el root puede interactuar con ellos==}
 
-The {==AppName==} Android app defines a number of components, such as {==OPTION: Activities, Content Providers, Broadcast Receivers, Services==}, which are not protected. This means that an attacker, or a malicious application, can interact with these components. The affected components are listed below{==, and a proof of concept follows==}.
+La aplicación Android {==AppName==} define una serie de componentes, como {==OPTION: Activities, Content Providers, Broadcast Receivers, Services==}, que no están protegidos. Esto significa que un atacante, o una aplicación maliciosa, puede interactuar con estos componentes. Los componentes afectados se enumeran a continuación{==, y a continuación se incluye una prueba de concepto==}.
 
 {==CODIFY components in sections. Give a proof of concept of what an attacker could do==}
-#### Impact: Medium
-An attacker that is able to interact with {==this component || these components==} could {==abuse this to aid in various attacks, such as bypassing application controls, against the application or other users==}.
-#### Likelihood: Medium
-It is straightforward for an attacker to identify unprotected application components by manually inspecting the manifest file ("AndroidManifest.xml"), or by using automated tools.
-#### Recommendation
-Ensure that the app reduces its exported application components down to the essentials, by for instance only exporting the main activity. This exposure level can most of the times be achieved unless the app must offer integration with other mobile apps.
+#### Impacto: Medio
+Un atacante que pueda interactuar con {==este componente || estos componentes==} podría {==abusar de esto para facilitar varios ataques, como eludir los controles de la aplicación, contra la aplicación o contra otros usuarios==}.
+#### Probabilidad: Medio
+Es sencillo para un atacante identificar componentes de aplicación sin protección inspeccionando manualmente el archivo de manifiesto ("AndroidManifest.xml") o utilizando herramientas automatizadas.
+#### Recomendación
+Se recomienda garantizar que la aplicación reduzca sus componentes exportados a lo esencial, exportando, por ejemplo, únicamente la actividad principal. Este nivel de exposición puede lograrse en la mayoría de los casos a menos que la aplicación deba ofrecer integración con otras aplicaciones móviles.
 
-{==OPTION==} If this is not possible, define permission elements by setting the "android:protectionLevel" attribute to "signature" or "signatureOrSystem". Assign these permissions to the defined components by using the "android:permission" attribute. The following articles provide further information:
+{==OPTION==} Si esto no es posible, se recomienda definir elementos de permiso configurando el atributo "android:protectionLevel" en "signature" o "signatureOrSystem". Asignar estos permisos a los componentes definidos utilizando el atributo "android:permission". Los siguientes artículos proporcionan más información:
 
 [https://developer.android.com/guide/topics/manifest/activity-element]()
 {==Find Links related to the components==}
 
-Please note that the root user {==(see section XREF-Root-Detection)==} will still be able to interact with protected application components.
+Cabe señalar que el usuario root {==(ver sección XREF-Root-Detection)==} seguirá siendo capaz de interactuar con los componentes protegidos de la aplicación.

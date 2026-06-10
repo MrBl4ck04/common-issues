@@ -2,13 +2,13 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Potentially Unnecessary Accounts
-A review of Active Directory membership for the {==DOMAIN==} domain identified around {==PERCENTAGE==}% of the active accounts had not been accessed in more than 90 days, and around {==PERCENTAGE==}% had not been accessed for more than 1 year.
+### Cuentas Potencialmente Innecesarias
+Una revisión de la membresía de Active Directory para el dominio {==DOMAIN==} identificó que aproximadamente el {==PERCENTAGE==}% de las cuentas activas no habían sido accedidas en más de 90 días, y aproximadamente el {==PERCENTAGE==}% no habían sido accedidas en más de 1 año.
 
-Please note that this information is based on the user account metadata stored by a domain controller and so may be a false positive as this metadata is not always correctly replicated between domain controllers.
-#### Impact: Medium
-Accounts that have not been used in some time may indicate staff or contractors who have left, but may still know the password, and may in some cases still have the ability to logon remotely. Additionally, unused accounts are less likely to be subject to the same password restrictions as other accounts, and are also more likely to have inappropriate permission settings.
-#### Likelihood: Low
-Accounts would need to use weak passwords for this issue to be exploited. For the account to be accessed by the user who should have had their account disabled, they will likely need remote access.
-#### Recommendation
-Remove or disable any accounts which are not needed. Review current new starters, movers and leavers procedures to ensure that IT is informed about any unnecessary accounts, and that IT regularly reviews the Active Directory for inactive accounts.
+Tenga en cuenta que esta información se basa en los metadatos de cuentas de usuario almacenados por un controlador de dominio, por lo que podría ser un falso positivo, ya que estos metadatos no siempre se replican correctamente entre controladores de dominio.
+#### Impacto: Medio
+Las cuentas que no han sido utilizadas durante algún tiempo pueden indicar personal o contratistas que se han ido, pero que aún pueden conocer la contraseña y, en algunos casos, todavía tener la capacidad de iniciar sesión de forma remota. Adicionalmente, las cuentas sin uso son menos propensas a estar sujetas a las mismas restricciones de contraseña que otras cuentas, y también tienen mayor probabilidad de tener configuraciones de permisos inadecuadas. Esto podría resultar en un acceso no autorizado a sistemas internos.
+#### Probabilidad: Bajo
+Las cuentas necesitarían tener contraseñas débiles para que este problema sea explotado. Para que la cuenta sea accedida por el usuario que debería haberla tenido deshabilitada, probablemente necesitarán acceso remoto.
+#### Recomendación
+Se recomienda eliminar o deshabilitar las cuentas que no sean necesarias. Revise los procedimientos actuales de altas, bajas y modificaciones de personal para asegurarse de que TI sea informado sobre cualquier cuenta innecesaria, y que TI revise regularmente el Active Directory en busca de cuentas inactivas.

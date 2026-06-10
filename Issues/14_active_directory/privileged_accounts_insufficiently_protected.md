@@ -2,28 +2,28 @@
 category: "CNF"
 cvss: "6.5"
 ---
-### Privileged Accounts Insufficiently Protected
-{==OPTION_NOT_PROTECTED==} Sensitive domain accounts, such as domain administrators, were not seen as members of the "Protected Users" security group.
+### Cuentas Privilegiadas con Protección Insuficiente
+{==OPTION_NOT_PROTECTED==} Se observó que las cuentas de dominio sensibles, como los administradores de dominio, no son miembros del grupo de seguridad "Protected Users".
 
-The "Protected Users" group was designed to enhance the security of high-privileged accounts against credential theft attacks. Members of this group benefit from non-configurable protections, which include:
-- Disabling the use of NTLM authentication, digest authentication, or CredSSP for authentication, which prevents plaintext credentials from being cached.
-- Removing the possibility of offline sign-ins.
-- Ensuring that DES or RC4 encryption types are not used during Kerberos pre-authentication.
-- Restricting members from being delegated via Kerberos unconstrained or constrained delegation.
-- Limiting the renewal of Kerberos Ticket Granting Tickets (TGTs) beyond the initial four-hour lifetime.
+El grupo "Protected Users" fue diseñado para mejorar la seguridad de las cuentas con altos privilegios contra ataques de robo de credenciales. Los miembros de este grupo se benefician de protecciones no configurables, que incluyen:
+- Deshabilitar el uso de autenticación NTLM, autenticación Digest o CredSSP, lo que evita que las credenciales en texto claro sean almacenadas en caché.
+- Eliminar la posibilidad de inicio de sesión sin conexión.
+- Garantizar que los tipos de cifrado DES o RC4 no se utilicen durante la preautenticación de Kerberos.
+- Restringir que los miembros sean delegados mediante delegación no restringida o restringida de Kerberos.
+- Limitar la renovación de los Tickets de Concesión de Tickets (TGT) de Kerberos más allá de la duración inicial de cuatro horas.
 
-By restricting the use of NTLM authentication, the "Protected Users" group provides defence against NTLM relay attacks {==(see section XREF_Broadcast_protocol)==}. Furthermore, preventing delegation for members of this group safeguards against Kerberos delegation vulnerabilities {==(see section XREF_delegation_issue)==}.
+Al restringir el uso de la autenticación NTLM, el grupo "Protected Users" proporciona defensa contra ataques de retransmisión NTLM {==(see section XREF_Broadcast_protocol)==}. Además, evitar la delegación para los miembros de este grupo protege contra vulnerabilidades de delegación de Kerberos {==(see section XREF_delegation_issue)==}.
 
-{==OPTION_NOT_DELEGATED==} Additionally, sensitive accounts were seen not to be marked as "Account is sensitive and cannot be delegated". When set, this flag prevents delegation and impersonation of the configured accounts. For more details, please visit the following link.
+{==OPTION_NOT_DELEGATED==} Además, se observó que algunas cuentas sensibles no estaban marcadas como "La cuenta es confidencial y no se puede delegar". Cuando se establece este indicador, se impide la delegación y la suplantación de las cuentas configuradas. Para más detalles, visitar el siguiente enlace.
 
 [https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group#BKMK_HowItWorks]()
-#### Impact: Medium
-This issue can be exploited to perform privilege escalation within an Active Directory environment. Multiple vulnerabilities exist in NTLM authentication and Kerberos delegation, providing attackers with a mean to target domain administrators. Exploiting these vulnerabilities could result in the complete compromise of the domain.
-#### Likelihood: Medium
-Security issues in Kerberos delegation and NTLM authentication are by design and are therefore well known. However, an attacker will need to exploit another vulnerability in Active Directory to take advantage of this issue.
-#### Recommendation
-Review sensitive accounts such as domain administrators and consider adding them to the "Protected Users" group, as well as enabling the "Account is sensitive and cannot be delegated" flag to prevent delegation.
+#### Impacto: Medio
+Un atacante podría explotar este problema para realizar escalada de privilegios dentro de un entorno de Active Directory. Esto podría resultar en el compromiso total del dominio, dado que existen múltiples vulnerabilidades en la autenticación NTLM y la delegación de Kerberos que permiten a los atacantes apuntar a los administradores de dominio.
+#### Probabilidad: Medio
+Los problemas de seguridad en la delegación de Kerberos y la autenticación NTLM son inherentes al diseño y, por tanto, son ampliamente conocidos. Sin embargo, un atacante necesitaría explotar otra vulnerabilidad en Active Directory para aprovecharse de este problema.
+#### Recomendación
+Se recomienda revisar las cuentas sensibles, como los administradores de dominio, y considerar agregarlas al grupo "Protected Users", así como habilitar el indicador "La cuenta es confidencial y no se puede delegar" para prevenir la delegación.
 
-Please note that the default Administrator account can be delegated and impersonated even if member of the Protected Users group. It is suggested to mark said account as "Sensitive and cannot be delegated". For more information, please visit the following link:
+Tenga en cuenta que la cuenta de Administrador predeterminada puede ser delegada e suplantada incluso si es miembro del grupo Protected Users. Se sugiere marcar dicha cuenta como "Confidencial y no se puede delegar". Para obtener más información, visitar el siguiente enlace:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-protected-accounts]()

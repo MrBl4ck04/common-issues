@@ -2,12 +2,12 @@
 category: "APP-DAT"
 cvss: "6.5"
 ---
-### Website Clear Text Passwords and Personal Data
-The affected website{s||} {==(HTTP ONLY) uses | (HTTP/HTTPS) allows ==} plain text HTTP for communication between the web browser and the web server. This means that the {sites||site} {==(HTTP/HTTPS) may ==} {transmit||transmits} all usernames, passwords, sensitive information and user sessions over the network in clear text.
-#### Impact: High
-An attacker can intercept user credentials and other sensitive information off the local network in order to compromise user accounts and perform arbitrary actions on their behalf, or harvest personally identifiable information (PII).
-#### Likelihood: Low
-An attacker will need to be on the same local network as someone using the website{||s} or have control of an intermediate device in order to intercept the sensitive information. This is a straightforward attack on an open or shared wireless network.
-#### Recommendation
-{==OPTION ONLY HTTP==}Enforce encryption over HTTPS with a digital certificate signed by a trusted Certificate Authority and disable any clear text communication over HTTP. Alternatively, redirect all HTTP traffic to HTTPS and use the HSTS header with browser preload to cause browsers to upgrade insecure requests, as detailed in section {==XREF_HSTS==}.
-{==OPTION HTTP/HTTPS==}Disable any clear text communication over HTTP. Alternatively, redirect all HTTP traffic to HTTPS and use the HSTS header with browser preload to cause browsers to upgrade insecure requests, as detailed in section {==XREF_HSTS==}.
+### Contraseñas en Texto Claro y Datos Personales en el Sitio Web
+El sitio web afectado{s||} {==(HTTP ONLY) utiliza | (HTTP/HTTPS) permite ==} HTTP en texto claro para la comunicación entre el navegador web y el servidor web. Esto significa que el sitio{||s} {==(HTTP/HTTPS) puede ==} {transmitir||transmite} todos los nombres de usuario, contraseñas, información sensible y sesiones de usuario a través de la red en texto claro.
+#### Impacto: Alto
+Un atacante puede interceptar credenciales de usuario y otra información sensible de la red local para comprometer cuentas de usuario y realizar acciones arbitrarias en su nombre, o recopilar información de identificación personal (PII).
+#### Probabilidad: Bajo
+Un atacante necesitará estar en la misma red local que alguien que utilice el sitio web{||s} o tener control de un dispositivo intermedio para interceptar la información sensible. Este es un ataque sencillo en una red inalámbrica abierta o compartida.
+#### Recomendación
+{==OPTION ONLY HTTP==}Se recomienda aplicar cifrado mediante HTTPS con un certificado digital firmado por una Autoridad Certificadora de confianza y deshabilitar cualquier comunicación en texto claro sobre HTTP. Alternativamente, redirigir todo el tráfico HTTP a HTTPS y utilizar el encabezado HSTS con precarga en el navegador para que los navegadores actualicen las solicitudes inseguras, como se detalla en la sección {==XREF_HSTS==}.
+{==OPTION HTTP/HTTPS==}Se recomienda deshabilitar cualquier comunicación en texto claro sobre HTTP. Alternativamente, redirigir todo el tráfico HTTP a HTTPS y utilizar el encabezado HSTS con precarga en el navegador para que los navegadores actualicen las solicitudes inseguras, como se detalla en la sección {==XREF_HSTS==}.

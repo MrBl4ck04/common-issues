@@ -2,21 +2,21 @@
 category: "MOB-DST"
 cvss: "2.9"
 ---
-### Insecure Shared Preferences Credentials Storage
-The Android {applications were||application was} found to store sensitive information insecurely in the shared preferences folder on the device. Information such as {==username and password==} is stored in clear-text in the {==FILE PATH==} file, as shown below:
+### Almacenamiento Inseguro de Credenciales en Preferencias Compartidas
+Se encontró que la{||s} aplicación{||es} Android almacena{||n} información sensible de forma insegura en la carpeta de preferencias compartidas del dispositivo. Información como {==nombre de usuario y contraseña==} se almacena en texto claro en el archivo {==FILE PATH==}, como se muestra a continuación:
 
 {==PoC==}
-#### Impact: Medium
-{==OPTION: consider amending impact depending how sensitive the application is==}
-An attacker can extract sensitive information from the device {==and hijack user accounts==}.
-#### Likelihood: Low
-Privileged access is needed on the device in order to access this file {==(see section XREF_no_root)==}. Additionally an attacker would need to be very motivated to target application users with this vulnerability.
-#### Recommendation
-Avoid storing credentials locally. If this is not possible, consider storing them securely in an encrypted SQLite database. One available solution is SQLCipher, which provides encryption for database files. More information can be found at the following links:
+#### Impacto: Medio
+{==OPTION: considerar modificar el impacto dependiendo de la sensibilidad de la aplicación==}
+Un atacante puede extraer información sensible del dispositivo {==y secuestrar cuentas de usuario==}.
+#### Probabilidad: Bajo
+Se necesita acceso privilegiado en el dispositivo para acceder a este archivo {==(ver sección XREF_no_root)==}. Además, un atacante tendría que estar muy motivado para atacar a los usuarios de la aplicación con esta vulnerabilidad.
+#### Recomendación
+Se recomienda evitar almacenar credenciales localmente. Si esto no es posible, considerar almacenarlas de forma segura en una base de datos SQLite cifrada. Una solución disponible es SQLCipher, que proporciona cifrado para archivos de base de datos. Puede encontrarse más información en los siguientes enlaces:
 
 [https://www.zetetic.net/sqlcipher]()
 [https://www.zetetic.net/sqlcipher/open-source]()
 
-Alternatively, if passwords need to be stored in the shared preferences file, consider encrypting them with a key and decrypting them when needed on run time. Please note that if the key would be stored in the source code, an attacker will be able to retrieve that by decompiling the APK. To securely store the keys, consider using the Android Keystore system introduced in Android API level 18:
+Alternativamente, si las contraseñas deben almacenarse en el archivo de preferencias compartidas, se recomienda cifrarlas con una clave y descifrarlas cuando sea necesario en tiempo de ejecución. Cabe señalar que si la clave se almacenara en el código fuente, un atacante podría recuperarla descompilando el APK. Para almacenar las claves de forma segura, se recomienda utilizar el sistema Android Keystore introducido en el nivel de API 18 de Android:
 
 [https://developer.android.com/training/articles/keystore.html]()

@@ -2,15 +2,15 @@
 category: "TBC"
 cvss: "TBC"
 ---
-### API Documentation Externally Available
-{==OPTION1==} The documentation for the {==supporting API==} is externally available at the URL below:
+### Documentación de API Disponible Externamente
+{==OPTION1==} La documentación de {==la API de soporte==} está disponible externamente en la siguiente URL:
 
 {==URL e.g Swagger==}
 
 {==URL==}
-#### Impact: Low
-An attacker may be able to discover the structure of website requests, which could assist in exploiting vulnerabilities in the application.
-#### Likelihood: Medium
-{==OPTION 1==} While searching for API documentation is a common technique for attackers, {==a valid bearer token==} would be required to proceed further.{==OPTION 2 and increase Impact==} Searching for API documentation is a common technique for attackers; additionally a number of API endpoints were seen to be available without authentication.
-#### Recommendation
-Remove the documentation if it is not required to be publicly available. Alternatively, implement an allowlist so that only trusted IP addresses can access it.
+#### Impacto: Bajo
+Un atacante podría descubrir la estructura de las solicitudes del sitio web, lo que podría facilitar la explotación de vulnerabilidades en la aplicación.
+#### Probabilidad: Medio
+{==OPTION 1==} Si bien la búsqueda de documentación de API es una técnica común entre los atacantes, se requeriría {==un token bearer válido==} para avanzar más.{==OPTION 2 and increase Impact==} La búsqueda de documentación de API es una técnica común entre los atacantes; además, se observó que varios endpoints de la API estaban disponibles sin autenticación.
+#### Recomendación
+Eliminar la documentación si no es necesario que esté disponible públicamente. Alternativamente, implementar una lista de permitidos para que solo las direcciones IP de confianza puedan acceder a ella.

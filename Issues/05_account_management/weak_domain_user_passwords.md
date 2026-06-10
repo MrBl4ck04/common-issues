@@ -2,22 +2,22 @@
 category: "PWD"
 cvss: "8.8"
 ---
-### Weak Domain User Passwords
-Domain user accounts were seen to use weak passwords ({==X==} out of {==X==} active user accounts), including several administrative accounts (see section {==XREF==}). While these passwords may comply with the current password policy, they are considered weak as they are based on the following easily guessed patterns:
+### Contraseñas Débiles de Usuarios de Dominio
+Se observó que las cuentas de usuario de dominio utilizaban contraseñas débiles ({==X==} de {==X==} cuentas de usuario activas), incluyendo varias cuentas administrativas (véase la sección {==XREF==}). Si bien estas contraseñas pueden cumplir con la política de contraseñas vigente, se consideran débiles ya que están basadas en los siguientes patrones fácilmente adivinables:
 
- * {==Variations on usernames;==}
- * {==Variations on organisational details (such as the address and organisation name);==}
- * {==Variations on common passwords (such as Password and 123456);==}
- * {==Variations on the date of last password change;==}
- * {==Knowledge of internal procedures;==}
-#### Impact: Medium
-Anyone guessing these passwords or obtaining them through other means could gain access to sensitive or inappropriate systems or data. Actions performed by a compromised account could be incorrectly attributed to the account holder.
-#### Likelihood: High
-Some of the weak passwords identified were found to be trivial and easily guessable. Furthermore, many of these passwords could be obtained through offline password hash cracking.
-#### Recommendation
-Ensure that all accounts are secured with a passphrase that is enforced technically with a password policy. A strong passphrase is typically comprised of at least three random words that is not based on the username, common phrases, organisation details, or well-known alphanumeric sequences.
+ * {==Variaciones del nombre de usuario;==}
+ * {==Variaciones de datos organizacionales (como la dirección y el nombre de la organización);==}
+ * {==Variaciones de contraseñas comunes (como Password y 123456);==}
+ * {==Variaciones de la fecha del último cambio de contraseña;==}
+ * {==Conocimiento de procedimientos internos;==}
+#### Impacto: Medio
+Cualquier persona que adivine estas contraseñas u las obtenga por otros medios podría obtener acceso a sistemas o datos sensibles o inapropiados. Las acciones realizadas por una cuenta comprometida podrían ser atribuidas incorrectamente al titular de la cuenta. Esto podría resultar en violaciones de confidencialidad y daño reputacional para la organización.
+#### Probabilidad: Alto
+Algunas de las contraseñas débiles identificadas resultaron ser triviales y fácilmente adivinables. Además, muchas de estas contraseñas podrían obtenerse mediante el descifrado offline de hashes de contraseñas.
+#### Recomendación
+Se recomienda asegurarse de que todas las cuentas estén protegidas con una frase de contraseña que sea aplicada técnicamente mediante una política de contraseñas. Una frase de contraseña robusta generalmente está compuesta por al menos tres palabras aleatorias que no estén basadas en el nombre de usuario, frases comunes, detalles de la organización, ni secuencias alfanuméricas conocidas.
 
-Consider carrying out regular password auditing. The following links show how to audit Active Directory passwords:
+Considere realizar auditorías periódicas de contraseñas. Los siguientes enlaces muestran cómo auditar contraseñas de Active Directory:
 
 [https://www.dionach.com/active-directory-password-auditing-part-1-dumping-the-hashes]()
 [https://www.dionach.com/active-directory-password-auditing-part-2-cracking-the-hashes]()

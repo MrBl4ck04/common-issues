@@ -42,20 +42,20 @@ generation:
       ),
     ].join("\n");
 ---
-### Missing Windows Update Workarounds
-This is a generated helper issue which attempts to pull missing Window update workarounds from Nessus based on issues with titles containing "KB/d+" or "MS/d+-/d+" and not containing the text "Installed version" or "Remote version" in the plugin output.
+### Soluciones Alternativas de Windows Update Faltantes
+Este es un problema auxiliar generado automáticamente que intenta extraer soluciones alternativas de actualizaciones de Windows faltantes desde Nessus, basado en problemas con títulos que contienen "KB\d+" o "MS\d+-\d+" y que no contienen el texto "Installed version" o "Remote version" en la salida del plugin.
 
-It is recommended to:
+Se recomienda:
 
-- Double check the flagged issues. You may need to remove any that are incorrect or inappropriate as well as add any from Nessus that did not match the above rules.
-- Report the table as appropriate. Depending on the length, this could be in your own missing workaround issue, as an appendix, or as a spreadsheet.
+- Verificar los problemas marcados. Es posible que sea necesario eliminar los que sean incorrectos o inapropiados, así como agregar los de Nessus que no coincidieron con las reglas anteriores.
+- Reportar la tabla según corresponda. Dependiendo de la longitud, esto podría estar en su propio problema de soluciones alternativas faltantes, como un apéndice o como una hoja de cálculo.
 
-Remember Nessus is not very consistent on how it reports issues hence the difficulty in generating a good issue. Be sure to double check your results.
+Recuerde que Nessus no es muy consistente en cómo reporta los problemas, de ahí la dificultad para generar un buen resultado. Asegúrese de verificar sus resultados.
 
 {==PLACEHOLDER==}
-#### Impact: Low
+#### Impacto: Bajo
 N/A
-#### Likelihood: Low
+#### Probabilidad: Bajo
 N/A
-#### Recommendation
+#### Recomendación
 N/A

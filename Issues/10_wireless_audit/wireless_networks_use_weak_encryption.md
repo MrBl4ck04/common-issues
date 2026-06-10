@@ -2,15 +2,15 @@
 category: "CRY"
 cvss: "3.7"
 ---
-### Wireless Networks Use Weak Encryption
-The wireless networks with SSIDs {==SSID==} and {==SSID==} permit clients to connect using {==OPTION_WEP_OR_WPA-TKIP==} encryption.
+### Redes Inalámbricas con Cifrado Débil
+Las redes inalámbricas con SSIDs {==SSID==} y {==SSID==} permiten que los clientes se conecten utilizando cifrado {==OPTION_WEP_OR_WPA-TKIP==}.
 
-{==OPTION==} While WPA-TKIP this is considerably stronger than WEP, it still suffers from some vulnerabilities in the way that encryption keys are generated which could increase the rate at which an attacker could attempt to break the pre-shared key (PSK). In addition, weakness in the TKIP session key-generation could allow someone with pre-existing knowledge of the pre-shared key to target users of the wireless network in order to eavesdrop on their communications.
+{==OPTION==} Aunque WPA-TKIP es considerablemente más robusto que WEP, aún presenta algunas vulnerabilidades en la forma en que se generan las claves de cifrado, lo que podría aumentar la velocidad con la que un atacante intentaría romper la clave precompartida (PSK). Además, las debilidades en la generación de claves de sesión TKIP podrían permitir que alguien con conocimiento previo de la clave precompartida atacara a los usuarios de la red inalámbrica para interceptar sus comunicaciones.
 
-{==OPTION==} While WEP is better than an unencrypted network, it suffers from well-known vulnerabilities in the way that encryption keys are generated which result in an attacker being able to break the pre-shared key.
-#### Impact: Medium
-The wireless networks' encrypted communications could be decrypted by a sufficiently determined attacker, or someone with pre-existing knowledge of the pre-shared key.
-#### Likelihood: Medium
-Attacks against wireless networks are well-documented and there are a number of tutorials freely available online. In addition, the nature of wireless network communication means that many of the attacks against the network can be performed without being detected, and in some cases without being physically present at the site for more than a few minutes at a time.
-#### Recommendation
-{==OPTION==} As no clients connected during the testing period were using WPA-TKIP, consider removing support for this option, enforcing the use of WPA2-AES which is not as vulnerable to the attacks described above.
+{==OPTION==} Aunque WEP es mejor que una red sin cifrado, presenta vulnerabilidades conocidas en la forma en que se generan las claves de cifrado, lo que permite que un atacante pueda romper la clave precompartida.
+#### Impacto: Medio
+Las comunicaciones cifradas de las redes inalámbricas podrían ser descifradas por un atacante suficientemente determinado, o por alguien con conocimiento previo de la clave precompartida.
+#### Probabilidad: Medio
+Los ataques contra redes inalámbricas están bien documentados y existen numerosos tutoriales disponibles libremente en Internet. Además, la naturaleza de las comunicaciones en redes inalámbricas significa que muchos de los ataques contra la red pueden realizarse sin ser detectados y, en algunos casos, sin necesidad de estar físicamente en el sitio durante más de unos pocos minutos a la vez.
+#### Recomendación
+{==OPTION==} Dado que ningún cliente conectado durante el período de prueba utilizaba WPA-TKIP, se recomienda eliminar el soporte para esta opción y forzar el uso de WPA2-AES, que no es tan vulnerable a los ataques descritos anteriormente.

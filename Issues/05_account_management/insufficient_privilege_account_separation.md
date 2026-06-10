@@ -2,15 +2,15 @@
 category: "PRV"
 cvss: "N/A"
 ---
-### Insufficient Privilege Account Separation
-Staff member{s listed below||} {were||was} seen to have domain administrator rights on their primary user account{|| named "username"}, which they use for all day-to-day activities, including receiving email and browsing the internet.
+### Separación Insuficiente de Cuentas por Privilegio
+Se observó que el miembro{s del personal listados a continuación||} del personal {tenía||tenían} derechos de administrador de dominio en su{s||} cuenta{s||} de usuario principal{es||}, que {utilizan||utiliza} para todas las actividades diarias, incluyendo la recepción de correos electrónicos y la navegación por Internet.
 
 {==ACCOUNT_LIST==}
-#### Impact: High
-If {these||this} account{s are|| is} compromised, {they||it} would immediately lead to a complete compromise of the network. Additionally, if the user{s are|| is} infected by malware, particularly ransomware, this will run with full administrative privileges over the domain, and would potentially affect a large number of systems. Additionally, if a computer is ever left unattended while logged in with {these||this} account{s||}, it would lead to a full compromise of the network.
-#### Likelihood: Medium
-{These||this} user{s||} could be compromised as part of a targeted attack, such as a spear phishing email, or in an untargeted malware campaign, or an attacker would have to get unattended access to the users' system with a logged in session.
-#### Recommendation
-Ensure that users, including IT staff, do not have administrative rights on their primary accounts. Instead, require them to "runas" or login with a secondary account when administrative rights are required. Please refer to the following Microsoft guidelines for the implementation of secure administrative hosts:
+#### Impacto: Alto
+Si {estas||esta} cuenta{s son||es} comprometida{s||}, esto llevaría inmediatamente al compromiso total de la red. Adicionalmente, si el usuario{s se infecta||} con malware, en particular ransomware, este se ejecutará con plenos privilegios administrativos sobre el dominio y podría afectar potencialmente a un gran número de sistemas. Asimismo, si un equipo queda desatendido con {estas||esta} cuenta{s||} con sesión iniciada, esto resultaría en el compromiso total de la red. Esto podría resultar en consecuencias catastróficas para la organización.
+#### Probabilidad: Medio
+{Estos||Este} usuario{s||} podrían ser comprometidos como parte de un ataque dirigido, como un correo electrónico de spear phishing, o en una campaña de malware no dirigida, o un atacante tendría que obtener acceso sin supervisión al sistema del usuario con una sesión iniciada.
+#### Recomendación
+Se recomienda asegurarse de que los usuarios, incluido el personal de TI, no tengan derechos administrativos en sus cuentas principales. En cambio, se les debe exigir que utilicen "runas" o inicien sesión con una cuenta secundaria cuando se requieran derechos administrativos. Consulte las siguientes pautas de Microsoft para la implementación de hosts administrativos seguros:
 
 [https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-secure-administrative-hosts]()

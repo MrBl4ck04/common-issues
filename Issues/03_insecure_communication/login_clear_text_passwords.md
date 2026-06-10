@@ -2,13 +2,13 @@
 category: "APP-DAT"
 cvss: "6.5"
 ---
-### Login Clear Text Passwords
-The affected web portal{s||} listed above, found on the internal network, {use||uses} plain text HTTP for communication between the web browser and the web server. These are listed below. This means that the {sites transmit||site transmits} all usernames, passwords, sensitive information and user sessions over the network in clear text.
+### Contraseñas en Texto Claro en el Inicio de Sesión
+El portal web afectado{s||} listado anteriormente, encontrado en la red interna, {utilizan||utiliza} HTTP en texto claro para la comunicación entre el navegador web y el servidor web. Estos se listan a continuación. Esto significa que el sitio{s transmiten||s transmite} todos los nombres de usuario, contraseñas, información sensible y sesiones de usuario a través de la red en texto claro.
 
 {==URLs==}
-#### Impact: High
-An attacker can sniff sensitive information off the local network in order to compromise user accounts and perform arbitrary actions on their behalf.
-#### Likelihood: Low
-An attacker will need to be on the same local network as someone using the website or have control of an intermediate device in order to sniff the sensitive information. This is a straightforward attack on an open or shared wireless network.
-#### Recommendation
-Enforce encryption over HTTPS with a digital certificate signed by a trusted Certificate Authority and disable any clear text communication over HTTP.
+#### Impacto: Alto
+Un atacante puede interceptar información sensible de la red local para comprometer cuentas de usuario y realizar acciones arbitrarias en su nombre.
+#### Probabilidad: Bajo
+Un atacante necesitará estar en la misma red local que alguien que utilice el sitio web, o tener control de un dispositivo intermedio, para interceptar la información sensible. Este es un ataque sencillo en una red inalámbrica abierta o compartida.
+#### Recomendación
+Se recomienda aplicar cifrado mediante HTTPS con un certificado digital firmado por una Autoridad Certificadora de confianza y deshabilitar cualquier comunicación en texto claro sobre HTTP.

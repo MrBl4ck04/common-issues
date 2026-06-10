@@ -2,13 +2,13 @@
 category: "PRC"
 cvss: "7"
 ---
-### Staff Vulnerable to MFA Fatigue
-Staff have been observed approving Multi-Factor Authentication (MFA) challenges received from unknown or unexpected sources. This could potentially grant unauthorised access to systems or sensitive information.
+### Personal Vulnerable a la Fatiga de MFA
+Se observó que miembros del personal aprobaron solicitudes de autenticación multifactor (MFA) provenientes de fuentes desconocidas o inesperadas. Esto podría permitir el acceso no autorizado a sistemas o información sensible.
 
-{==OPTION==} Simulated MFA challenges were generated and sent to {==NUMBER==} employees that appeared to be from legitimate sources, however, they were controlled by Dionach.
-#### Impact: High
-Approving MFA challenges from unknown sources may result in unauthorised access to systems, compromising the confidentiality, availability and integrity of data stored or processed. This could lead to a data breach or potentially further compromise of the network.
-#### Likelihood: Medium
-Given that MFA is a critical security control, attackers will attempt to gain MFA approvals from staff. Attackers will need valid credentials{==OPTION==}; however, this was accomplished as outlined in (see section {==XREFStaffVulnerableToCredentialHarvesting==}).
-#### Recommendation
-Review and update MFA approval processes and policies to ensure they align with best practices and enhance the overall security posture of the organisation. Conduct regular training sessions for staff regarding secure MFA practices. Emphasise the importance of reporting suspicious MFA challenges that were not triggered by the user. Consider implementing additional controls, such as alerting mechanisms for suspicious MFA requests.
+{==OPTION==} Se generaron y enviaron solicitudes de MFA simuladas a {==NUMBER==} empleados que aparentaban provenir de fuentes legítimas, pero que estaban bajo el control de Dionach.
+#### Impacto: Alto
+Aprobar solicitudes de MFA de fuentes desconocidas puede resultar en acceso no autorizado a sistemas, comprometiendo la confidencialidad, disponibilidad e integridad de los datos almacenados o procesados. Esto podría derivar en una brecha de datos o en un compromiso mayor de la red.
+#### Probabilidad: Medio
+Dado que MFA es un control de seguridad crítico, los atacantes intentarán obtener aprobaciones de MFA del personal. Un atacante necesita credenciales válidas{==OPTION==}; sin embargo, esto fue logrado según se detalla en (ver sección {==XREFStaffVulnerableToCredentialHarvesting==}).
+#### Recomendación
+Se recomienda revisar y actualizar los procesos y políticas de aprobación de MFA para asegurarse de que se alineen con las mejores prácticas y mejoren la postura de seguridad general de la organización. Se sugiere realizar sesiones de formación periódicas para el personal sobre prácticas seguras de MFA, haciendo énfasis en la importancia de reportar solicitudes de MFA sospechosas que no hayan sido iniciadas por el propio usuario. Se recomienda también considerar la implementación de controles adicionales, como mecanismos de alerta ante solicitudes de MFA sospechosas.

@@ -2,36 +2,36 @@
 category: "CNF"
 cvss: "4.3"
 ---
-### Print System Remote Protocol Enabled
-The Print System Remote Protocol (MS-RPRN) was found to be enabled on the hosts mentioned above , {==including critical servers such as domain controllers==}.
+### Protocolo Remoto del Sistema de Impresión Habilitado
+Se encontró que el Protocolo Remoto del Sistema de Impresión (MS-RPRN) estaba habilitado en los hosts mencionados anteriormente, {==including critical servers such as domain controllers==}.
 
-The MS-RPRN protocol is used to provide communication about printing, for example print jobs. An attacker with access to a low privileged domain user account can exploit this by crafting an RPC request to ask the server to provide an update on print jobs and to send the results as a notification to an arbitrary system. The notification would prompt the affected server running the printing protocol to authenticate to the attacker-controlled system using NTLM authentication. An attacker can then relay this authentication onto another system where the computer account of the affected server has administrative privileges.
+El protocolo MS-RPRN se utiliza para gestionar la comunicación relacionada con la impresión, como los trabajos de impresión. Un atacante con acceso a una cuenta de usuario de dominio con bajos privilegios puede explotar esto mediante la creación de una solicitud RPC para pedir al servidor que proporcione una actualización sobre los trabajos de impresión y envíe los resultados como notificación a un sistema arbitrario. La notificación provocaría que el servidor afectado que ejecuta el protocolo de impresión se autentique en el sistema controlado por el atacante utilizando autenticación NTLM. El atacante puede entonces redirigir esta autenticación hacia otro sistema donde la cuenta de equipo del servidor afectado tenga privilegios administrativos.
 
-An attacker can use the following script to leverage the MS-RPRN protocol and force the vulnerable {==XREF_HOST==} server to authenticate to a machine they control at {==XREF_KALI_IP==}
+Un atacante puede utilizar el siguiente script para aprovechar el protocolo MS-RPRN y forzar al servidor vulnerable {==XREF_HOST==} a autenticarse en una máquina bajo su control en {==XREF_KALI_IP==}
 
 {==AddPOC with printerbug.py or PrintSpooler==}
 
-Once the RPC call has triggered the notification, the challenge-response can then be captured on the attacker's system using a tool such as {==Responder/SMBserver==} as shown below:
+Una vez que la llamada RPC activa la notificación, el desafío-respuesta puede ser capturado en el sistema del atacante utilizando una herramienta como {==Responder/SMBserver==}, como se muestra a continuación:
 
 {==XREF_captured_hash==}
 
-{==OPTION==}Please note that this can be abused to compromise the Active Directory domain as discussed in section {==XREF_exploitation_path==}.
+{==OPTION==}Tenga en cuenta que esto puede ser aprovechado para comprometer el dominio de Active Directory, como se analiza en la sección {==XREF_exploitation_path==}.
 
 
 {==OPTION PrinterNightmare==}
-Furthermore, a number of critical vulnerabilities in the Print Spooler service have {==recently==} been discovered (CVE-2021-1675, CVE-2021-34527 and CVE-2021-34481). Among them, the well-known PrintNightmare vulnerability (CVE-2021-34527) leverages the fact that the Print Spooler service fails to restrict access to RpcAsyncAddPrinterDriver(), a function for installing printer drivers on a Windows system remotely, to execute arbitrary code with SYSTEM privileges on the affected systems.
+Además, se han descubierto {==recently==} una serie de vulnerabilidades críticas en el servicio Print Spooler (CVE-2021-1675, CVE-2021-34527 y CVE-2021-34481). Entre ellas, la conocida vulnerabilidad PrintNightmare (CVE-2021-34527) aprovecha el hecho de que el servicio Print Spooler no restringe el acceso a RpcAsyncAddPrinterDriver(), una función para instalar controladores de impresora de forma remota en un sistema Windows, para ejecutar código arbitrario con privilegios de SYSTEM en los sistemas afectados.
 
-During testing, the following hosts were seen to be vulnerable to the PrintNightmare vulnerability.{==OPTION NO EXPLOITATION==} Please note that the remote exploits against the Print Spooler may cause the targeted systems to crash in rare circumstances. As such, Dionach did not attempt to exploit this vulnerability.
-#### Impact: Medium
-{==OPTION_PRINTNIGHTMARE== raise impact} An attacker could be to exploit this issue to execute remote commands or to escalate their privileges on the affected targets. An attacker can exploit this issue to coerce an authentication from the affected host to a machine under their control and relay said authentication to other systems in {==CLIENTNAME==} network.
-#### Likelihood: Medium
-In order to exploit this issue an attacker requires a normal low privileged domain credentials and the MS-RPRN protocol to be enabled on {==CLIENTNAME==} systems. Public tools exist to exploit this issue; however an attacker can leverage this vulnerability only in conjunction with other vulnerabilities on other systems in {==CLIENTNAME==} network.
-#### Recommendation
-Disable the print spooler service if it is not required. If the service is required then ensure that computer accounts where the service is running are not part of any privileged group. {==OPTION_PRINTNIGHTMARE==}Moreover, ensure patches are applied to prevent exploitation of the PrintNightmare vulnerability.
+Durante las pruebas, se observó que los siguientes hosts eran vulnerables a la vulnerabilidad PrintNightmare.{==OPTION NO EXPLOITATION==} Tenga en cuenta que los exploits remotos contra el servicio Print Spooler pueden ocasionar en raras circunstancias que los sistemas afectados dejen de responder. Por este motivo, no se intentó explotar esta vulnerabilidad.
+#### Impacto: Medio
+{==OPTION_PRINTNIGHTMARE== raise impact} Un atacante podría explotar este problema para ejecutar comandos de forma remota o escalar sus privilegios en los objetivos afectados. Además, podría aprovechar esta vulnerabilidad para forzar la autenticación desde el host afectado hacia una máquina bajo su control y redirigir dicha autenticación hacia otros sistemas en la red de {==CLIENTNAME==}. Esto podría resultar en el compromiso de sistemas críticos de la organización.
+#### Probabilidad: Medio
+Para explotar este problema, un atacante requiere credenciales de dominio normales con bajos privilegios y que el protocolo MS-RPRN esté habilitado en los sistemas de {==CLIENTNAME==}. Existen herramientas públicas para explotar este problema; sin embargo, un atacante solo puede aprovechar esta vulnerabilidad en conjunto con otras vulnerabilidades en otros sistemas de la red de {==CLIENTNAME==}.
+#### Recomendación
+Se recomienda deshabilitar el servicio de cola de impresión si no es necesario. Si el servicio es requerido, asegurarse de que las cuentas de equipo donde se ejecuta el servicio no sean miembros de ningún grupo con privilegios. {==OPTION_PRINTNIGHTMARE==}Además, asegurarse de que se apliquen los parches necesarios para prevenir la explotación de la vulnerabilidad PrintNightmare.
 
-Please note that additional considerations should be made before disabling this service on domain controllers. On a domain controller a thread is added to the service that is responsible for removing stale print queue objects from the Active Directory. For print pruning to take place automatically the print spooler service must be running on at least one domain controller at each site. If the service is disabled on all domain controllers then it is recommended that an alternative means of handling stale print queue objects be put in place.
+Tenga en cuenta que deben considerarse aspectos adicionales antes de deshabilitar este servicio en los controladores de dominio. En un controlador de dominio, se añade un hilo al servicio responsable de eliminar objetos de cola de impresión obsoletos de Active Directory. Para que la depuración de impresión se realice automáticamente, el servicio de cola de impresión debe estar en ejecución en al menos un controlador de dominio en cada sitio. Si el servicio se deshabilita en todos los controladores de dominio, se recomienda implementar un medio alternativo para gestionar los objetos de cola de impresión obsoletos.
 
-For further information please see the following URLs:
+Para obtener más información, consultar las siguientes URLs:
 
 [https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server#print-spooler]()
 [https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-print-spooler]()

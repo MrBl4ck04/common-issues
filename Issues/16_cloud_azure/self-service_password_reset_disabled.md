@@ -2,17 +2,17 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Self-Service Password Reset Disabled
-Current settings relating to password reset functionality identified that the self-service password reset feature was disabled:
+### Restablecimiento de Contraseña de Autoservicio Deshabilitado
+La revisión de la configuración actual relacionada con la funcionalidad de restablecimiento de contraseñas identificó que la función de restablecimiento de contraseña de autoservicio estaba deshabilitada:
 
 {==SCREENSHOT==}
 
-If enabled, users will be able to self-service password reset in Azure AD and no longer need to engage administrators and the service desk for password resets.
-#### Impact: Medium
-Password reset policies in use by service desk support staff may introduce common weak passwords. These passwords may not be updated by users and could result in accounts being compromised. Additionally, users who have had their passwords compromised will be unable to change their passwords in timely manner.
-#### Likelihood: Low
-An attacker would need to abuse the current password reset procedure, and a component of social engineering is required.
-#### Recommendation
-Consider enabling the self-service password reset functionality. For more information, please refer to the following URL:
+Si se habilita, los usuarios podrán restablecer su contraseña de forma autónoma en Azure AD y ya no necesitarán contactar a los administradores ni al servicio de asistencia técnica para los restablecimientos de contraseña.
+#### Impacto: Medio
+Las políticas de restablecimiento de contraseñas utilizadas por el personal de asistencia técnica pueden introducir contraseñas débiles comunes. Estas contraseñas pueden no ser actualizadas por los usuarios y podrían resultar en el compromiso de cuentas. Además, los usuarios cuyas contraseñas hayan sido comprometidas no podrán cambiarlas de forma oportuna.
+#### Probabilidad: Bajo
+Un atacante necesitaría abusar del procedimiento actual de restablecimiento de contraseñas, lo que requiere un componente de ingeniería social.
+#### Recomendación
+Se recomienda considerar habilitar la funcionalidad de restablecimiento de contraseña de autoservicio. Para más información, consulte la siguiente URL:
 
 [https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-sspr-howitworks]()

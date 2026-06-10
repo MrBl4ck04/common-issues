@@ -2,11 +2,11 @@
 category: "MAL"
 cvss: "3.2"
 ---
-### Use of Removable Media Permitted
-{==OPTION==} Although some restrictions were seen to be in place to prevent the use of USB sticks, it was possible to use an alternative device such as a mobile phone to transfer data from the system{s||}. {==OR==} {==OPTION==} There are no restrictions currently in place on the inspected system{s||} to prevent the use of removable media, such as {==USB sticks or mobile phones==}.
-#### Impact: Medium
-Removable media is a common vector for stealing sensitive data or introducing malware into an internal network.
-#### Likelihood: Medium
-A number of recent high profile network and data compromises have occurred as a result of uncontrolled use of removable media.
-#### Recommendation
-Consider restricting access to removable media. This can be done in a number of ways, depending upon the extent to which access must be restricted, including physically disabling removable media ports, or applying software controls. Some system BIOS configurations permit USB ports to be disabled with a BIOS setting. Note that many modern phones present themselves to Windows as a Media Transfer Protocol (MTP) or Picture Transfer Protocol (PTP) device, rather than a mass storage device, and as such may not be blocked by some methods.
+### Uso de Medios Extraíbles Permitido
+{==OPTION==} Aunque se observaron algunas restricciones para evitar el uso de memorias USB, fue posible utilizar un dispositivo alternativo, como un teléfono móvil, para transferir datos del sistema{s||}. {==OR==} {==OPTION==} No existen restricciones en el sistema{s||} inspeccionado para evitar el uso de medios extraíbles, como {==USB sticks or mobile phones==}.
+#### Impacto: Medio
+Un atacante podría utilizar medios extraíbles para robar datos sensibles o introducir malware en la red interna. Esto podría resultar en una brecha de seguridad significativa, ya sea mediante la exfiltración de información confidencial o la infección del entorno con software malicioso.
+#### Probabilidad: Medio
+Varios incidentes de alto perfil recientes de compromiso de redes y datos se han producido como resultado del uso no controlado de medios extraíbles.
+#### Recomendación
+Se recomienda considerar restringir el acceso a medios extraíbles. Esto puede realizarse de varias formas según el grado de restricción requerido, incluyendo la deshabilitación física de los puertos de medios extraíbles o la aplicación de controles de software. Algunas configuraciones de BIOS del sistema permiten deshabilitar los puertos USB mediante una opción del BIOS. Tenga en cuenta que muchos teléfonos modernos se presentan a Windows como dispositivos Media Transfer Protocol (MTP) o Picture Transfer Protocol (PTP), en lugar de dispositivos de almacenamiento masivo, por lo que es posible que algunos métodos no los bloqueen.

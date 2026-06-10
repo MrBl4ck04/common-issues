@@ -2,8 +2,8 @@
 category: "PRV"
 cvss: "8.2"
 ---
-### SQL Server Login Unnecessary Privileges
-The SQL Server logins shown below are members of the privileged "{==sysadmin==}" role on the SQL Server instance. As a result, these logins can be used to access any data in any database on the SQL Server instance, and can also run operating system commands in the context of the SQL Server service account. {==OPTION==} Please note that these logins are used by several {==internal==} web applications.
+### Privilegios Innecesarios en Inicio de Sesión de SQL Server
+Los inicios de sesión de SQL Server que se muestran a continuación son miembros del rol privilegiado "{==sysadmin==}" en la instancia de SQL Server. Como resultado, estos inicios de sesión pueden utilizarse para acceder a cualquier dato en cualquier base de datos de la instancia de SQL Server, y también pueden ejecutar comandos del sistema operativo en el contexto de la cuenta del servicio de SQL Server. {==OPTION==} Tenga en cuenta que estos inicios de sesión son utilizados por varias aplicaciones web {==internas==}.
 
 HOST
 IP
@@ -12,14 +12,14 @@ SYSADMIN
 {==IP==}
 {==USERS==}
 
-Please note that the credentials for these accounts were stored in clear text in a number of configuration files ({==see section XREFConfigPasswords==}) and the service was running in the context of an account with full Administrator level privileges over the entire {==DOMAINNAME==} Active Directory domain.
+Tenga en cuenta que las credenciales de estas cuentas fueron almacenadas en texto claro en varios archivos de configuración ({==véase la sección XREFConfigPasswords==}) y que el servicio se ejecutaba en el contexto de una cuenta con privilegios de nivel "Administrator" completos sobre todo el dominio de Active Directory {==DOMAINNAME==}.
 
-{==OPTION==} Please also note that the execution of operating system commands was enabled on the database instance, suggesting either that this functionality is frequently in use, or that the SQL Server instance has not been hardened.
+{==OPTION==} Nótese también que la ejecución de comandos del sistema operativo estaba habilitada en la instancia de base de datos, lo que sugiere que esta funcionalidad es utilizada con frecuencia, o que la instancia de SQL Server no ha sido configurada de forma segura.
 
-{==OPTION==} The SQL server instances below are also configured with the BUILTIN\Users group, permitting domain users login rights in addition to running extended stored procedures such as "xp_dirtree" or "xp_cmdshell" which can be leveraged to exploit SQL service accounts (see section {==XREFSQLServerServiceUnnecessaryPrivileges==}).
-#### Impact: High
-An attacker successfully authenticating to this SQL Server instance would be able to run operating system commands, access or modify potentially sensitive data, or cause a denial of service by deleting or shutting down databases. {==OPTION==} Additionally an attacker may also be able to execute SQL stored procedures such as "xp_dirtree" or "xp_cmdshell" in order to force the SQL Server instances to authenticate to attacker controlled systems.
-#### Likelihood: Medium
-An attacker would need to obtain the credentials for these accounts. This can be achieved by using passwords found in one of the shared folders ({==see section XREFShareAccessControl==}), or exploiting a vulnerability in the hosting server, such as a weak SQL Server login password or local administrator account password ({==see section XREFLocalAdminPassword==}).
-#### Recommendation
-Avoid the use of privileged accounts, such as members of the "{==sysadmins==}" role, instead using low privileged accounts which only have access to the data they require. {==OPTION==}Additionally, consider disabling support for execution of operating system commands on the SQL Server instance. Please note that an attacker with sufficient access can often easily re-enable this. {==OPTION==} Remove the "BUILTIN\Users" group from the SQL Server instance, or restrict access to extended stored procedures such as "xp_dirtree" or "xp_cmdshell".
+{==OPTION==} Las instancias de SQL Server listadas a continuación también están configuradas con el grupo BUILTIN\Users, lo que permite a los usuarios de dominio derechos de inicio de sesión, además de ejecutar procedimientos almacenados extendidos como "xp_dirtree" o "xp_cmdshell", que pueden aprovecharse para explotar las cuentas de servicio de SQL (véase la sección {==XREFSQLServerServiceUnnecessaryPrivileges==}).
+#### Impacto: Alto
+Un atacante que se autentique exitosamente en esta instancia de SQL Server podría ejecutar comandos del sistema operativo, acceder o modificar datos potencialmente sensibles, o causar una denegación de servicio eliminando o apagando bases de datos. Esto podría resultar en el compromiso total del servidor y del dominio. {==OPTION==} Adicionalmente, un atacante podría ejecutar procedimientos almacenados de SQL como "xp_dirtree" o "xp_cmdshell" para forzar a las instancias de SQL Server a autenticarse ante sistemas controlados por el atacante.
+#### Probabilidad: Medio
+Un atacante necesitaría obtener las credenciales de estas cuentas. Esto puede lograrse utilizando contraseñas encontradas en una de las carpetas compartidas ({==véase la sección XREFShareAccessControl==}), o explotando una vulnerabilidad en el servidor anfitrión, como una contraseña débil de inicio de sesión de SQL Server o una contraseña débil de la cuenta de Administrador local ({==véase la sección XREFLocalAdminPassword==}).
+#### Recomendación
+Se recomienda evitar el uso de cuentas privilegiadas, como los miembros del rol "{==sysadmins==}", utilizando en su lugar cuentas con bajos privilegios que solo tengan acceso a los datos que requieren. {==OPTION==} Adicionalmente, considere deshabilitar el soporte para la ejecución de comandos del sistema operativo en la instancia de SQL Server. Tenga en cuenta que un atacante con acceso suficiente puede frecuentemente volver a habilitarla. {==OPTION==} Elimine el grupo "BUILTIN\Users" de la instancia de SQL Server, o restrinja el acceso a procedimientos almacenados extendidos como "xp_dirtree" o "xp_cmdshell".

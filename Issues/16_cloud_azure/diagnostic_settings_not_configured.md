@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Diagnostic Settings Not Configured
-A large number of resources were found to not have diagnostic settings enabled, as shown in the example below:
+### Configuración de Diagnóstico No Habilitada
+Se encontró que una gran cantidad de recursos no tienen habilitada la configuración de diagnóstico, como se muestra en el siguiente ejemplo:
 
 {==https://portal.azure.com/#view/Microsoft_Azure_Monitoring/AzureMonitoringBrowseBlade/~/diagnosticsLogs==}
 
 {==SCREENSHOT==}
-#### Impact: Medium
-Should an incident occur, an investigation may be hindered by insufficient availability of logs about Azure resources.
-#### Likelihood: Low
-An incident requiring logs for investigation would need to occur for this issue to have an impact for the organisation.
-#### Recommendation
-Review the above resources and ensure that any diagnostic settings reflect the log retention requirements of organisational policies. Ensure that production resources have diagnostic settings enabled.
+#### Impacto: Medio
+En caso de ocurrir un incidente, una investigación podría verse obstaculizada por la insuficiente disponibilidad de registros sobre los recursos de Azure.
+#### Probabilidad: Bajo
+Para que este problema tenga un impacto en la organización, sería necesario que ocurra un incidente que requiera registros para su investigación.
+#### Recomendación
+Se recomienda revisar los recursos mencionados y asegurarse de que la configuración de diagnóstico refleje los requisitos de retención de registros de las políticas organizacionales. Garantizar que los recursos en producción tengan habilitada la configuración de diagnóstico.

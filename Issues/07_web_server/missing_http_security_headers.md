@@ -2,43 +2,43 @@
 category: "APP-CNF"
 cvss: "TBC"
 ---
-### Missing HTTP Security Headers
-The affected website{s||} {are||is} missing a number of useful HTTP security headers that could help to enhance the security of the website{s||} significantly. These headers are as follows:
+### Cabeceras de Seguridad HTTP Faltantes
+{Los sitios web afectados||El sitio web afectado} {carecen||carece} de varias cabeceras de seguridad HTTP útiles que podrían contribuir significativamente a mejorar la seguridad {de los sitios web||del sitio web}. Estas cabeceras son las siguientes:
 
  * {==Content-Security-Policy==}
  * {==X-Content-Type-Options==}
  * {==Strict-Transport-Security==}
 
-{==OPTION==} Note that while these headers were seen to be in place on some pages, they were not applied consistently throughout the website{s||}.
+{==OPTION==} Nótese que, si bien se observó que algunas páginas contaban con estas cabeceras, no se aplicaron de forma consistente en todo {los sitios web||el sitio web}.
 
-{==OPTIONAPI==} Please note that some of these headers are intended to be used with HTML responses, and as such may not provide any additional security benefits to an API that does not return HTML.
+{==OPTIONAPI==} Nótese que algunas de estas cabeceras están destinadas a utilizarse con respuestas HTML, por lo que podrían no proporcionar beneficios de seguridad adicionales a una API que no devuelve HTML.
 
-However, should the function of the headers, or the types of information that the API returns change (or may change in future), then it is recommended to include them as part of a defence-in-depth approach. Please see the URL below for further information:
+Sin embargo, si la función de las cabeceras o los tipos de información que devuelve la API cambiaran (o pudieran cambiar en el futuro), se recomienda incluirlas como parte de un enfoque de defensa en profundidad. Consultar la siguiente URL para más información:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html#security-headers]()
 
-For further information about HTTP security headers and a detailed description, please refer to the following article:
+Para más información sobre las cabeceras de seguridad HTTP y una descripción detallada, consultar el siguiente artículo:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html]()
-#### Impact: Medium
-By not using standardised and well tested security mechanisms, as in this case the HTTP security headers, the website{s remain|| remains} more susceptible to certain type of attacks that could be easily avoided or mitigated.
-#### Likelihood: Low
-An attacker would need to exploit an existing security flaw on the website{s||} to take advantage of the lack of HTTP security headers.
-#### Recommendation
-Consider implementing available HTTP security headers as a way of improving the overall security of the website{s||}. Refer to the article mentioned above for further information.
+#### Impacto: Medio
+Al no utilizar mecanismos de seguridad estandarizados y bien probados, como las cabeceras de seguridad HTTP en este caso, {los sitios web||el sitio web} permanece más susceptible a ciertos tipos de ataques que podrían evitarse o mitigarse fácilmente.
+#### Probabilidad: Bajo
+Un atacante necesitaría explotar una vulnerabilidad de seguridad existente en {los sitios web||el sitio web} para aprovecharse de la falta de cabeceras de seguridad HTTP.
+#### Recomendación
+Considerar implementar las cabeceras de seguridad HTTP disponibles como medio para mejorar la seguridad general {de los sitios web||del sitio web}. Consultar el artículo mencionado anteriormente para más información.
 
-{==OPTION Apache Tomcat==} For Apache Tomcat, modify and uncomment the relevant options in the "Built In Filter Definitions" section of the web.xml file. Refer to the following article for further information:
+{==OPTION Apache Tomcat==} Para Apache Tomcat, modificar y descomentar las opciones relevantes en la sección "Built In Filter Definitions" del archivo web.xml. Consultar el siguiente artículo para más información:
 
 [https://tomcat.apache.org/tomcat-9.0-doc/config/filter.html#HTTP_Header_Security_Filter]()
 
-{==OPTIONWordPress==} The following WordPress plugin can be used to set security headers if access to the web server configuration is not available:
+{==OPTIONWordPress==} El siguiente plugin de WordPress puede utilizarse para configurar cabeceras de seguridad si no se tiene acceso a la configuración del servidor web:
 
 [https://wordpress.org/plugins/headers-security-advanced-hsts-wp]()
 
-{==Drupal==} Publicly developed Drupal modules such as the ones below can be used to set security headers if access to the web server configuration is not available:
+{==Drupal==} Módulos de Drupal desarrollados públicamente, como los que se muestran a continuación, pueden utilizarse para configurar cabeceras de seguridad si no se tiene acceso a la configuración del servidor web:
 
 {==CSP==} [https://www.drupal.org/project/csp]()
 
 {==HSTS==} [https://www.drupal.org/project/hsts]()
 
-As the modules are developed by the general public, they may contain unintended software bugs. As such, please ensure sufficient testing have been done before deployment.
+Dado que los módulos son desarrollados por la comunidad en general, pueden contener errores de software no intencionados. Por lo tanto, asegurarse de realizar pruebas suficientes antes de implementarlos.

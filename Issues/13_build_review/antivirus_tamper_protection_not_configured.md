@@ -2,13 +2,13 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Antivirus Tamper Protection Not Configured
-Inspection of the {==XREF domain controller==} showed that {==Sophos'/ESET's==} access password protection feature {==(TAMPER_PROTECTION_FEATURE_NAME)==} was not enabled. The purpose of this protection is to prevent unauthorised users from disabling antivirus protection or changing configuration settings. This is shown below:
+### Protección contra Manipulación del Antivirus Sin Configurar
+La inspección del {==XREF domain controller==} mostró que la función de protección con contraseña de acceso de {==Sophos'/ESET's==} {==(TAMPER_PROTECTION_FEATURE_NAME)==} no estaba habilitada. El propósito de esta protección es evitar que usuarios no autorizados deshabiliten la protección antivirus o modifiquen la configuración. Esto se muestra a continuación:
 
 {==XREF_SCREENSHOT==}
-#### Impact: Medium
-An attacker could modify or disable antivirus protection in order to attempt to infect systems with viruses, malware or other malicious software which would otherwise be detected. {==OPTION==}This would also enable an attacker to bypass security mechanisms, such as Host-based Intrusion Prevention System (HIPs), in order to perform further malicious activities or attacks.
-#### Likelihood: Low
-An attacker would need to first gain administrative access to an affected {==Windows==} system in order to access the local antivirus management console and attempt to modify or disable the antivirus protection.
-#### Recommendation
-Consider enabling the {==TAMPER_PROTECTION_FEATURE_NAME==} on antivirus installations for all systems in the network. Ensure that the chosen Tamper Protection password is sufficiently complex and that it complies with the organisation's password policy.
+#### Impacto: Medio
+Un atacante podría modificar o deshabilitar la protección antivirus para intentar infectar los sistemas con virus, malware u otro software malicioso que de otro modo sería detectado. {==OPTION==} Esto también permitiría a un atacante eludir mecanismos de seguridad, como el Sistema de Prevención de Intrusiones Basado en Host (HIPs), para realizar actividades o ataques maliciosos adicionales.
+#### Probabilidad: Bajo
+Un atacante necesitaría primero obtener acceso administrativo a un sistema {==Windows==} afectado para acceder a la consola de gestión del antivirus local e intentar modificar o deshabilitar la protección antivirus.
+#### Recomendación
+Se recomienda habilitar {==TAMPER_PROTECTION_FEATURE_NAME==} en las instalaciones de antivirus para todos los sistemas de la red. Asegúrese de que la contraseña de protección contra manipulación elegida sea suficientemente compleja y cumpla con la política de contraseñas de la organización.

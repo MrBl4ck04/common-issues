@@ -2,27 +2,27 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Activity Log Alerts Not Configured
-No custom Activity Log alerts have been configured to monitor and alert to specific privileged or sensitive actions being performed in the tenant.
+### Alertas de Registro de Actividad No Configuradas
+No se han configurado alertas personalizadas del Registro de Actividad para monitorear y alertar sobre acciones privilegiadas o sensibles que se realicen en el tenant.
 
-The CIS Microsoft Azure Foundations Benchmark recommends that alerts be configured for the following events:
+El CIS Microsoft Azure Foundations Benchmark recomienda configurar alertas para los siguientes eventos:
 
-* Create Policy Assignment
-* Delete Policy Assignment
-* Create or Update Network Security Group
-* Delete Network Security Group
-* Create or Update Network Security Group Rule
-* Delete Network Security Group Rule
-* Create or Update Security Solution
-* Delete Security Solution
-* Create or Update or Delete SQL Server Firewall Rule
+* Crear asignación de política
+* Eliminar asignación de política
+* Crear o actualizar grupo de seguridad de red
+* Eliminar grupo de seguridad de red
+* Crear o actualizar regla de grupo de seguridad de red
+* Eliminar regla de grupo de seguridad de red
+* Crear o actualizar solución de seguridad
+* Eliminar solución de seguridad
+* Crear, actualizar o eliminar regla de firewall de SQL Server
 
-Please note that the events for which alerts should be configured varies between organisations and the specific services and resources in use within the tenant.
-#### Impact: Medium
-Privileged or sensitive actions may be performed within the tenant, either by a malicious actor or otherwise outside of normal change control processes and may not be detected due to a lack of alerting. This could also result in a compromise of the tenant going unnoticed.
-#### Likelihood: Low
-An attacker would first need to compromise the tenant in order to exploit this issue.
-#### Recommendation
-Review the available alerts within Activity Monitor and configure appropriate alerts when sensitive or privileged actions are performed. Further information regarding Activity Monitor alerts is available at the following URL:
+Tenga en cuenta que los eventos para los cuales se deben configurar alertas varían entre organizaciones y depende de los servicios y recursos específicos en uso dentro del tenant.
+#### Impacto: Medio
+Acciones privilegiadas o sensibles podrían realizarse dentro del tenant, ya sea por un actor malicioso o fuera de los procesos normales de control de cambios, y podrían no ser detectadas debido a la falta de alertas. Esto también podría resultar en que un compromiso del tenant pase desapercibido.
+#### Probabilidad: Bajo
+Un atacante primero necesitaría comprometer el tenant para explotar este problema.
+#### Recomendación
+Se recomienda revisar las alertas disponibles en Activity Monitor y configurar alertas apropiadas cuando se realicen acciones sensibles o privilegiadas. Puede encontrar más información sobre las alertas de Activity Monitor en el siguiente enlace:
 
 <https://docs.microsoft.com/en-us/azure/azure-monitor/alerts/activity-log-alerts>

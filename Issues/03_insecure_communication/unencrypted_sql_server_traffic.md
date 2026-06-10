@@ -2,15 +2,15 @@
 category: "{==APP-DAT/NET==}"
 cvss: "6.5"
 ---
-### Unencrypted SQL Server Traffic
-The {==FIXME thick client==} connects directly to the SQL server{s||} listed above (as discussed in section {==XREFThickClientSQLAccount==}) using the clear text TDS protocol. Although the login is encrypted with TLS, all other traffic sent between the client and the database{s||} is unencrypted, as shown in the packet capture below:
+### Tráfico SQL Server Sin Cifrar
+El {==FIXME thick client==} se conecta directamente a los servidores SQL{||} listados anteriormente (como se indica en la sección {==XREFThickClientSQLAccount==}) utilizando el protocolo TDS en texto claro. Aunque el inicio de sesión está cifrado con TLS, todo el tráfico restante enviado entre el cliente y la base de datos{||s} no está cifrado, como se muestra en la captura de paquetes a continuación:
 
 {==XREFScreenshot==}
-#### Impact: High
-If an attacker is able to intercept this traffic, they would be able to view and potentially modify any information sent between the client and the database server{s||}. This could include sensitive {==personal or financial==} information.
-#### Likelihood: Low
-An attacker would need to intercept the traffic as part of an active or passive Man in the Middle (MitM) attack. There are a number of techniques that could be used to carry out this attack, such as compromising network infrastructure or ARP poisoning.
-#### Recommendation
-Configure both the client application and the server to use TLS encryption, as discussed in the following Microsoft article:
+#### Impacto: Alto
+Si un atacante pudiera interceptar este tráfico, podría ver y potencialmente modificar cualquier información enviada entre el cliente y el servidor de base de datos{||s}. Esto podría incluir información sensible {==personal o financiera==}.
+#### Probabilidad: Bajo
+Un atacante necesitaría interceptar el tráfico como parte de un ataque de Man in the Middle (MitM) activo o pasivo. Existen varias técnicas que podrían utilizarse para llevar a cabo este ataque, como comprometer la infraestructura de red o el envenenamiento ARP.
+#### Recomendación
+Se recomienda configurar tanto la aplicación cliente como el servidor para utilizar cifrado TLS, como se indica en el siguiente artículo de Microsoft:
 
 [https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/enable-encrypted-connections-to-the-database-engine]()

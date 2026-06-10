@@ -2,17 +2,17 @@
 category: "PRV"
 cvss: "TBA"
 ---
-### Inconsistent and Inappropriate SharePoint Site Level Access Control
-Inspection of the SharePoint sites revealed that site level access control is not applied consistently, and in some cases, sensitive data, such as passwords in clear text, could be read by users who potentially should not have access to the files.
+### Control de Acceso Inconsistente e Inadecuado a Nivel de Sitio en SharePoint
+La inspección de los sitios de SharePoint reveló que el control de acceso a nivel de sitio no se aplica de forma consistente y, en algunos casos, usuarios que potencialmente no deberían tener acceso pueden leer datos sensibles, como contraseñas en texto claro.
 
-The following active sites were found to have potentially overly permissive site level permissions, in the sense that {==everyone except external users==} could access data stored on the following sites:
+Los siguientes sitios activos presentan permisos a nivel de sitio potencialmente excesivos, en el sentido de que {==everyone except external users==} puede acceder a los datos almacenados en ellos:
 
 {== * SITES LIST==}
 
 {==ADD EXAMPLES WITH SCREENSHOTS==}
-#### Impact: High
-An attacker or a malicious user who has gained access to the SharePoint sites could gain access to potentially sensitive information, {==such as passwords and various infrastructure keys.==}
-#### Likelihood: Low
-Inbuilt search functionality makes it straight forward to identify files or folders with misconfigured permissions and containing sensitive information. However, an attacker would have to either exploit a vulnerability in SharePoint or socially engineer a user to gain access to an account.
-#### Recommendation
-Ensure that regular access control reviews are conducted and that any unnecessary privileges or inappropriate content are removed. Access control reviews can be conducted with the "Site Permissions" functionality within the site settings section of SharePoint. Access control can also be reviewed by logging in to the website as a user belonging to the reviewed role and selecting "Site Content" from the settings menu in order to view all accessible content or searching for known restricted page using the search functionality.
+#### Impacto: Alto
+Un atacante o usuario malicioso que haya obtenido acceso a los sitios de SharePoint podría acceder a información potencialmente sensible, {==such as passwords and various infrastructure keys.==}
+#### Probabilidad: Bajo
+La funcionalidad de búsqueda integrada facilita la identificación de archivos o carpetas con permisos mal configurados que contengan información sensible. Sin embargo, un atacante tendría que explotar una vulnerabilidad en SharePoint o realizar ingeniería social sobre un usuario para obtener acceso a una cuenta.
+#### Recomendación
+Se recomienda realizar revisiones periódicas del control de acceso y eliminar cualquier privilegio innecesario o contenido inapropiado. Las revisiones de control de acceso pueden realizarse mediante la funcionalidad "Permisos del sitio" en la sección de configuración del sitio en SharePoint. El control de acceso también puede revisarse iniciando sesión en el sitio web como un usuario del rol revisado y seleccionando "Contenido del sitio" en el menú de configuración para ver todo el contenido accesible, o buscando páginas restringidas conocidas mediante la función de búsqueda.

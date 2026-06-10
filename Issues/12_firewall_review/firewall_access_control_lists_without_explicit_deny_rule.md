@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Firewall Access Control Lists Without Explicit Deny Rule
-The following firewall access control lists did not contain an explicit deny rule at the end of the rule sets. Network devices that are capable of performing network filtering will usually drop all network traffic when it does not match any of the configured network filter rules. However, this network traffic is also usually excluded from logging when a network filter rule does not apply, making it harder to identify malicious or misconfigured traffic.
+### Listas de Control de Acceso del Firewall Sin Regla de Denegación Explícita
+Las siguientes listas de control de acceso del firewall no contenían una regla de denegación explícita al final de los conjuntos de reglas. Los dispositivos de red capaces de realizar filtrado de red generalmente descartan todo el tráfico que no coincide con ninguna de las reglas de filtrado configuradas. Sin embargo, este tráfico tampoco suele registrarse cuando ninguna regla de filtrado aplica, lo que dificulta la identificación de tráfico malicioso o mal configurado.
 
 {==List ACLs per device==}
-#### Impact: Medium
-The lack of logging of traffic that did not match any defined firewall rules could make it difficult to identify network reconnaissance attacks against the network.
-#### Likelihood: Low
-Any network traffic that does not match any network filter rules will not be logged.
-#### Recommendation
-Add a final deny rule to all firewall access rule sets which has logging enabled. For information on doing this through both the GUI and CLI, please see the following link:
+#### Impacto: Medio
+La falta de registro del tráfico que no coincide con ninguna regla de firewall definida podría dificultar la identificación de ataques de reconocimiento de red contra la infraestructura.
+#### Probabilidad: Bajo
+Cualquier tráfico de red que no coincida con ninguna regla de filtrado no será registrado.
+#### Recomendación
+Se recomienda agregar una regla de denegación final a todos los conjuntos de reglas de acceso del firewall con el registro habilitado. Para información sobre cómo hacerlo tanto por interfaz gráfica como por línea de comandos, consulte el siguiente enlace:
 
 {==OPTION if Cisco==}[https://www.dionach.com/blog/cisco-asa-firewall-hardening/#deny_all_rule]()

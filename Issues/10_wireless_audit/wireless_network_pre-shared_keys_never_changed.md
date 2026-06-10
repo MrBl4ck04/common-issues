@@ -2,21 +2,21 @@
 category: "PRC"
 cvss: "3.1"
 ---
-### Wireless Network Pre-Shared Keys Never Changed
-Discussion with relevant {==CLIENTNAME==} staff revealed that WPA and WPA2 Pre-Shared Keys (PSK) have not been changed in over {==PERIOD==}.
+### Claves Precompartidas de la Red Inalámbrica Nunca Cambiadas
+La discusión con el personal relevante de {==CLIENTNAME==} reveló que las claves precompartidas (PSK) de WPA y WPA2 no han sido cambiadas en más de {==PERIOD==}.
 
-As a result, an attacker who is aware of the wireless keys would be able to connect to the wireless network and access sensitive information or to attempt to compromise sensitive servers or workstations. Examples of attackers who may be aware of the key includes previous visitors who were granted access, disgruntled or dismissed employees, or an external attacker who recovered the wireless key from a captured handshake.
+Como resultado, un atacante que conozca las claves inalámbricas podría conectarse a la red inalámbrica y acceder a información sensible, o intentar comprometer servidores o estaciones de trabajo críticas. Entre los ejemplos de atacantes que podrían conocer la clave se incluyen visitantes anteriores que recibieron acceso, empleados descontentos o despedidos, o un atacante externo que recuperó la clave inalámbrica a partir de un handshake capturado.
 
-The following wireless SSIDs were seen to be configured with WPA or WPA2 authentication:
+Los siguientes SSIDs inalámbricos fueron identificados como configurados con autenticación WPA o WPA2:
 
 ```
 {==SSIDLIST==}
 ```
-#### Impact: High
-The lack of a periodic change of wireless keys increases the chance that they become known to a malicious user. As a result, an attacker knowing the wireless keys would then be able to access the internal network (see section {==XREF==}) or target other clients connected to the wireless network, which have access to sensitive or confidential information.
-#### Likelihood: High
-Taking into consideration that wireless keys have not been changed in over {==PERIOD==} and given the size of the organisation it is reasonable to assume that a large number of potential attackers are aware of the wireless keys. Moreover, as some of the wireless networks are reachable from outside of the {==CLIENTNAME==} perimeter (see section {==XREF==}) an attacker could be more motivated to target {==CLIENTNAME==}'s network via these wireless networks as it is less likely that they would be detected.
-#### Recommendation
-Consider migrating the staff wireless authentication mechanisms from WPA or WPA2 to WPA2-Enterprise. If this is not possible, develop a policy that ensures that wireless keys are regularly changed. Although not ideal, this should be done every time an employee leaves. If this is not possible, {==CLIENTNAME==}'s relevant staff should conduct a risk assessment to establish a lapse of time which guarantees a reasonable level of security but is also in line with the organisation's operations.
+#### Impacto: Alto
+La falta de un cambio periódico de las claves inalámbricas aumenta la probabilidad de que lleguen a ser conocidas por un usuario malicioso. Como resultado, un atacante que conozca las claves inalámbricas podría acceder a la red interna (ver sección {==XREF==}) o atacar a otros clientes conectados a la red inalámbrica que tienen acceso a información sensible o confidencial.
+#### Probabilidad: Alto
+Tomando en consideración que las claves inalámbricas no han sido cambiadas en más de {==PERIOD==} y dado el tamaño de la organización, es razonable asumir que un gran número de potenciales atacantes conocen las claves inalámbricas. Además, dado que algunas de las redes inalámbricas son alcanzables desde fuera del perímetro de {==CLIENTNAME==} (ver sección {==XREF==}), un atacante podría estar más motivado para atacar la red de {==CLIENTNAME==} a través de estas redes inalámbricas, ya que es menos probable que sea detectado.
+#### Recomendación
+Se recomienda evaluar la migración de los mecanismos de autenticación inalámbrica del personal de WPA o WPA2 a WPA2-Enterprise. Si esto no es posible, desarrollar una política que garantice que las claves inalámbricas se cambien regularmente. Aunque no es lo ideal, esto debe hacerse cada vez que un empleado abandone la organización. Si esto no es posible, el personal relevante de {==CLIENTNAME==} debe realizar una evaluación de riesgos para establecer un período de tiempo que garantice un nivel razonable de seguridad y que también sea coherente con las operaciones de la organización.
 
-Ensure visitors or guests receive their own separate network access, and that this provision is risk assessed. Ensure the guest network is restricted to internet access only and that strict content filtering controls are in place to prevent misuse. If a pre-shared key is used for visitor access, ensure it is changed regularly. Otherwise consider a captive portal system with individual accounts provided for each visitor.
+Garantizar que los visitantes o invitados reciban su propio acceso a una red separada, y que esta disposición sea evaluada en términos de riesgos. Asegurar que la red de invitados esté restringida únicamente al acceso a Internet y que existan estrictos controles de filtrado de contenido para evitar el mal uso. Si se utiliza una clave precompartida para el acceso de visitantes, garantizar que se cambie regularmente. De lo contrario, considerar un sistema de portal cautivo con cuentas individuales proporcionadas para cada visitante.

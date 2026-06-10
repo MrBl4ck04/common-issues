@@ -2,24 +2,24 @@
 category: "MOB-COM"
 cvss: "3"
 ---
-### Mobile Application Does Not Implement Certificate Pinning
+### Aplicación Móvil Sin Implementación de Certificate Pinning
 {==NOTE: SSL certificate validation is different from certificate pinning, although related. If they do not validate certificates at all and MitM to steal credentials is possible, increase this to medium==}
-{==OPTION Pinning Only:==}The mobile application{s do|| does} not implement certificate pinning in order to ensure that the app{s connect|| connects} to the supporting {== API web server==} with the expected SSL certificate and public key.
+{==OPTION Pinning Only:==}La aplicación móvil{s do|| does} no implementa certificate pinning para garantizar que la app{s connect|| connects} se conecte al servidor {== API web server==} de soporte con el certificado SSL y la clave pública esperados.
 
-{==OPTION SSL Validation & Pinning:==}The mobile application{s neither validate|| neither validates} SSL certificates nor {implement ||implements} certificate pinning in order to ensure that the app{s connect|| connects} to the supporting {== API web server==} with the expected SSL certificate and public key.
+{==OPTION SSL Validation & Pinning:==}La aplicación móvil{s neither validate|| neither validates} no valida certificados SSL ni {implement ||implements} certificate pinning para garantizar que la app{s connect|| connects} se conecte al servidor {== API web server==} de soporte con el certificado SSL y la clave pública esperados.
 
-As a consequence, HTTPS communications could be intercepted by an inline proxy server or could allow an attacker to perform a man-in-the-middle attack{==OPTION Pinning Only:==}, if they present a similar, trusted certificate.
-#### Impact: Medium
-Potentially sensitive information, {==such as personal details==}, could be intercepted as it passes over the network. Additionally, a malicious user could intercept the traffic with a web proxy in order to gain a better understanding of how the application interacts with the supporting API server.
-#### Likelihood: Low
-The attacker must control a proxy server that presents an SSL certificate which has been signed by a trusted certificate authority, or for which a preconfigured exception exists on the user's device.
-#### Recommendation
-Implement SSL pinning for the mobile application{s||}. The following guide from OWASP provides detailed information on how to implement this in {==Android AND/OR iOS==}:
+Como consecuencia, las comunicaciones HTTPS podrían ser interceptadas por un servidor proxy intermedio, o podrían permitir a un atacante realizar un ataque de hombre en el medio{==OPTION Pinning Only:==}, si presenta un certificado de confianza similar.
+#### Impacto: Medio
+Información potencialmente sensible, {==such as personal details==}, podría ser interceptada mientras transita por la red. Además, un usuario malicioso podría interceptar el tráfico mediante un proxy web para comprender mejor cómo la aplicación interactúa con el servidor API de soporte.
+#### Probabilidad: Bajo
+El atacante debe controlar un servidor proxy que presente un certificado SSL firmado por una autoridad de certificación de confianza, o para el cual exista una excepción preconfigurada en el dispositivo del usuario.
+#### Recomendación
+Se recomienda implementar SSL pinning para la aplicación móvil{s||}. La siguiente guía de OWASP proporciona información detallada sobre cómo implementarlo en {==Android AND/OR iOS==}:
 
 [https://owasp.org/www-community/controls/Certificate_and_Public_Key_Pinning]()
 
-{==OPTION Android:==} The following code snippet, for trusting unknown certificate authorities, from the official Android documentation, can be as well used as a guideline for implementing SSL pinning.
+{==OPTION Android:==} El siguiente fragmento de código de la documentación oficial de Android, para confiar en autoridades de certificación desconocidas, también puede utilizarse como guía para implementar SSL pinning.
 
 [https://developer.android.com/privacy-and-security/security-ssl#UnknownCa]()
 
-Please note that although SSL pinning increases the difficulty for an attacker to perform the attacks described above, it will not completely stop a determined and skilled attacker from bypassing it in a {==rooted or jailbroken==} device {==IF: (see section XREF-RootJailBreakDetection)==}.
+Tenga en cuenta que, aunque el SSL pinning aumenta la dificultad para que un atacante realice los ataques descritos anteriormente, no impedirá completamente que un atacante determinado y hábil lo eluda en un dispositivo {==rooted or jailbroken==} {==IF: (see section XREF-RootJailBreakDetection)==}.

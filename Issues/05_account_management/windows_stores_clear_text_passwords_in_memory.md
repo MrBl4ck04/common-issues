@@ -2,10 +2,10 @@
 category: "PWD"
 cvss: "7.2"
 ---
-### Windows Stores Clear Text Passwords in Memory
-It was possible to obtain clear text Windows credentials from memory on the affected system{s||} listed above. Using a publicly available tool called Mimikatz, it was possible to obtain the clear text password for the {=="DOMAIN\USERNAME"==} account, {==OPTION==} which had administrator rights on the domain.
+### Windows Almacena Contraseñas en Texto Claro en Memoria
+Fue posible obtener credenciales de Windows en texto claro desde la memoria en el sistema{s||} afectado{s||} listado{s||} anteriormente. Utilizando una herramienta pública llamada Mimikatz, fue posible obtener la contraseña en texto claro de la cuenta {=="DOMAIN\USERNAME"==}, {==OPTION==} que tenía derechos de administrador en el dominio.
 
-The process of obtaining these clear text passwords is shown below. Please note that local Administrator rights are required on the system to perform this attack. Note also that the password below has been masked.
+El proceso de obtención de estas contraseñas en texto claro se muestra a continuación. Tenga en cuenta que se requieren derechos de Administrador local en el sistema para realizar este ataque. Nótese también que la contraseña a continuación ha sido enmascarada.
 
 ```
 PS > .\mimikatz.exe
@@ -17,11 +17,11 @@ mimikatz # sekurlsa::logonpasswords
 * Domain   : DOMAIN
 * Password : MASKED_PASSWORD
 ```
-#### Impact: High
-An attacker can obtain clear text passwords from memory. As these credentials were for an account with domain Administrator privileges, this resulted in a complete compromise of the {==DOMAIN==} Active Directory domain.
-#### Likelihood: Low
-The techniques for obtaining clear text password from memory are well known, and a number of publicly available tools exist to perform these attacks. However, an attacker would first need to obtain local administrator privileges on the {==server==}.
-#### Recommendation
-There are a number of defences that can be implemented in order to prevent and detect these types of attacks. The following SANS paper contains further information:
+#### Impacto: Alto
+Un atacante puede obtener contraseñas en texto claro desde la memoria. Dado que estas credenciales correspondían a una cuenta con privilegios de Administrador de dominio, esto resultó en el compromiso completo del dominio de Active Directory {==DOMAIN==}. Esto podría resultar en el control total del entorno organizacional.
+#### Probabilidad: Bajo
+Las técnicas para obtener contraseñas en texto claro desde la memoria son ampliamente conocidas y existen varias herramientas públicamente disponibles para realizar estos ataques. Sin embargo, un atacante primero necesitaría obtener privilegios de administrador local en el {==servidor==}.
+#### Recomendación
+Se recomienda implementar diversas defensas para prevenir y detectar este tipo de ataques. El siguiente documento de SANS contiene más información:
 
 [https://www.sans.org/reading-room/whitepapers/detection/mimikatz-overview-defenses-detection-36780]()

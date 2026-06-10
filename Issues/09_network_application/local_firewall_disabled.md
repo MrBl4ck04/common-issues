@@ -2,14 +2,14 @@
 category: "NET"
 cvss: "4.3"
 ---
-### Local Firewall Disabled
-Local firewall protection on Windows servers and workstations was seen to be disabled throughout the network, as shown in the example below:
+### Firewall Local Deshabilitado
+La protección del firewall local en servidores y estaciones de trabajo Windows fue observada deshabilitada en toda la red, como se muestra en el siguiente ejemplo:
 
 {==HOSTNAME==}
 {==SCREENSHOT==}
-#### Impact: Medium
-The lack of a local firewall could expose services to internal attackers, this would further aid them into compromising {==CLIENTNAME==} systems and data.
-#### Likelihood: Medium
-A lack of local firewall protection would be quickly determined through the use of port scanning tool.
-#### Recommendation
-Enable the Windows Firewall internally, or deploy a third-party firewall solution. Whilst historically, Windows Firewall is considered by many to offer relatively weak protection, it is generally considered to be far preferable to no local firewall, and so should be enabled by default, except when disabled by alternative endpoint solutions.
+#### Impacto: Medio
+La ausencia de un firewall local podría exponer los servicios a atacantes internos, facilitando el compromiso de los sistemas y datos de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+La falta de protección de firewall local sería rápidamente detectada mediante el uso de una herramienta de escaneo de puertos.
+#### Recomendación
+Se recomienda habilitar el Firewall de Windows internamente o implementar una solución de firewall de terceros. Aunque históricamente el Firewall de Windows ha sido considerado por muchos como de protección relativamente débil, en general se considera preferible a no contar con ningún firewall local, por lo que debería estar habilitado por defecto, excepto cuando sea deshabilitado por soluciones alternativas de endpoint.

@@ -2,18 +2,18 @@
 category: "APP-CNF"
 cvss: "N/A"
 ---
-### GraphQL Allows Introspection Query
-The GraphQL endpoint{s||} allow{||s} introspection queries to enumerate the schemas for the APIs consumed by the {==APPLICTION_NAME==} web application{s||}. The endpoint{s||} expose{||s} information related to the queries, mutations, subscriptions, and available data types, as shown in the following example:
+### GraphQL Permite Consultas de Introspección
+{Los endpoints||El endpoint} de GraphQL {permiten||permite} consultas de introspección para enumerar los esquemas de las APIs consumidas por la aplicación web {==APPLICTION_NAME==}. {Los endpoints||El endpoint} {exponen||expone} información relacionada con las consultas, mutaciones, suscripciones y tipos de datos disponibles, como se muestra en el siguiente ejemplo:
 
 {==POST URL}
 ```
 Introspection Query Response
 ```
-#### Impact: Low
-Information is exposed which may be useful to an attacker in exploiting other vulnerabilities in the API{s||}. {==OPTION==}However, no sensitive queries were found within the testing timeframe.
-#### Likelihood: High
-Introspection is a well-documented feature of GraphQL APIs and would quickly be discovered by an attacker.
-#### Recommendation
-Ensure the GraphQL API{s do|| does} not allow introspection. Implementations may vary; however, common frameworks typically provide an option to disable introspection. Further information is available at the following URL:
+#### Impacto: Bajo
+Se expone información que podría ser útil para un atacante en la explotación de otras vulnerabilidades en {las||la} API{||s}. {==OPTION==}Sin embargo, no se encontraron consultas sensibles dentro del período de prueba.
+#### Probabilidad: Alto
+La introspección es una característica bien documentada de las APIs GraphQL y sería descubierta rápidamente por un atacante.
+#### Recomendación
+Se recomienda asegurar que {las||la} API{||s} GraphQL no permita{||n} la introspección. Las implementaciones pueden variar; sin embargo, los frameworks comunes generalmente proporcionan una opción para deshabilitar la introspección. Puede encontrarse más información en la siguiente URL:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html#introspection-graphiql]()

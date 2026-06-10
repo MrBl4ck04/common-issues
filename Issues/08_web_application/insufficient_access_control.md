@@ -2,17 +2,17 @@
 category: "APP-ACC"
 cvss: "TODO"
 ---
-### Insufficient Access Control
-The affected web application{s do|| does} not implement adequate access control to protect the confidentiality and integrity of data. This could allow attackers to access functionality or data that they are not authorised to access.
+### Control de Acceso Insuficiente
+La{s||} aplicación{es web afectadas no implementan||} web afectada no implementa un control de acceso adecuado para proteger la confidencialidad e integridad de los datos. Esto podría permitir a un atacante acceder a funcionalidades o datos a los que no está autorizado.
 
 {==Detail the vulnerability and PoC, such as, anonymous access, access/modify other users data, performing restricted actions, privilege escalation==}
-#### Impact: High
+#### Impacto: Alto
 {==Impact should be custom and specific to the vulnerability==}
-#### Likelihood: High
-Access control vulnerabilities are well-known web application flaws and are regularly abused by attackers. {==Remainder of likelihood should be custom and specific to the vulnerability==}
-#### Recommendation
-Review the current access control mechanisms and ensure that users can only access or modify appropriate resources and only perform authorised actions. Access controls should be enforced using server-side code rather than client-side code.
+#### Probabilidad: Alto
+Las vulnerabilidades de control de acceso son fallos bien conocidos en aplicaciones web y son explotados con frecuencia por atacantes. {==Remainder of likelihood should be custom and specific to the vulnerability==}
+#### Recomendación
+Se recomienda revisar los mecanismos de control de acceso actuales y garantizar que los usuarios solo puedan acceder o modificar los recursos que les corresponden y únicamente realizar acciones autorizadas. Los controles de acceso deben aplicarse mediante código del lado del servidor, y no mediante código del lado del cliente.
 
-The following Open Web Application Security Project (OWASP) article provides further information regarding considerations when implementing secure access control:
+El siguiente artículo del Open Web Application Security Project (OWASP) ofrece información adicional sobre las consideraciones al implementar un control de acceso seguro:
 
 [https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html]()

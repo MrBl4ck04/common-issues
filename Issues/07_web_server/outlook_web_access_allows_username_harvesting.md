@@ -3,35 +3,35 @@ category: "APP-CNF"
 cvss: "5.3"
 report_on_external_network_test: true
 ---
-### Outlook Web Access Allows Username Harvesting
-The Outlook Web Access (OWA) page at {==URL==} reveals whether usernames exist within Active Directory (AD) based on response times. An attacker can therefore guess or brute force a series of accounts to enumerate valid user accounts, which could subsequently be used in a brute force or password spraying attack, for example against this or other online portals.
+### Outlook Web Access Permite la Enumeración de Nombres de Usuario
+La página de Outlook Web Access (OWA) en {==URL==} revela si los nombres de usuario existen en Active Directory (AD) basándose en los tiempos de respuesta. Por lo tanto, un atacante puede adivinar o aplicar fuerza bruta sobre una serie de cuentas para enumerar usuarios válidos, los cuales podrían usarse posteriormente en un ataque de fuerza bruta o de rociado de contraseñas, por ejemplo contra este u otros portales en línea.
 
-When a login to OWA is performed through the page above, the following POST request is sent to the server.
+Cuando se realiza un inicio de sesión en OWA a través de la página anterior, se envía la siguiente solicitud POST al servidor.
 
 {==Truncated POST request==}
 
-When a username is valid, the server is able to quickly determine that the supplied password is incorrect. However, when a username is not valid, it takes significantly longer for the server to respond. By observing this difference in response time, it is possible to determine whether an account exists within the AD.
+Cuando un nombre de usuario es válido, el servidor puede determinar rápidamente que la contraseña suministrada es incorrecta. Sin embargo, cuando un nombre de usuario no es válido, el servidor tarda significativamente más en responder. Al observar esta diferencia en el tiempo de respuesta, es posible determinar si una cuenta existe en el AD.
 
-The following image shows the difference in response time in milliseconds between a login request for valid accounts such as {==example valid account==}, and invalid or disabled accounts such as {==example invalid account==}.
+La siguiente imagen muestra la diferencia en el tiempo de respuesta en milisegundos entre una solicitud de inicio de sesión para cuentas válidas como {==example valid account==} y cuentas inválidas o deshabilitadas como {==example invalid account==}.
 
 {==Screenshot clearly showing response time for valid/invalid account==}
 
-The following valid domain usernames were discovered:
+Se descubrieron los siguientes nombres de usuario de dominio válidos:
 
 {==Table of usernames==}
 
-Note that employee names that were used during testing were obtained from public sources such as LinkedIn{==OPTION: and the public employee directory found on the website at URL==}. An attacker would typically attempt to convert these into valid domain names by trying different common formats such as "firstname.lastname".
-#### Impact: Medium
-An attacker can extract multiple usernames, and then use them to attempt brute force attacks against any external AD integrated authentication portals such as Outlook Web Access. An attacker may also use account names to mount a phishing attack. If users use weak passwords, it could give an attacker access to their emails, as well as providing an initial foothold into the network. Additionally, an attacker could use this account to launch phishing campaigns which would appear to originate from an internal email account.
-#### Likelihood: Medium
-An attacker can use an automated attack tool to run a brute-force or dictionary attack against the Outlook Web Access page to find valid domain usernames. Additionally, many names can be found on public websites such as LinkedIn.
-#### Recommendation
-Currently, Microsoft has no plans to address this issue. Perform a risk assessment to determine whether the potential to enumerate valid usernames is a risk accepted by the organisation. Note that Office 365 cloud hosted versions of the application do not currently suffer from this issue.
+Nótese que los nombres de empleados utilizados durante las pruebas se obtuvieron de fuentes públicas como LinkedIn{==OPTION: y el directorio público de empleados encontrado en el sitio web en URL==}. Un atacante normalmente intentaría convertirlos en nombres de dominio válidos probando diferentes formatos comunes como "nombre.apellido".
+#### Impacto: Medio
+Un atacante podría extraer múltiples nombres de usuario y utilizarlos para intentar ataques de fuerza bruta contra cualquier portal de autenticación integrado con AD expuesto externamente, como Outlook Web Access. Un atacante también podría usar los nombres de cuentas para montar un ataque de phishing. Si los usuarios utilizan contraseñas débiles, podría dar a un atacante acceso a sus correos electrónicos, así como proporcionar un punto de entrada inicial a la red. Además, un atacante podría usar esta cuenta para lanzar campañas de phishing que parecerían originarse desde una cuenta de correo interno.
+#### Probabilidad: Medio
+Un atacante puede usar una herramienta de ataque automatizado para ejecutar un ataque de fuerza bruta o de diccionario contra la página de Outlook Web Access para encontrar nombres de usuario de dominio válidos. Además, muchos nombres pueden encontrarse en sitios web públicos como LinkedIn.
+#### Recomendación
+Actualmente, Microsoft no tiene planes para abordar este problema. Realizar una evaluación de riesgos para determinar si el potencial de enumerar nombres de usuario válidos es un riesgo aceptado por la organización. Nótese que las versiones alojadas en la nube de Office 365 no presentan actualmente este problema.
 
-Monitor the Outlook Web Access portal for multiple failed login attempts and password spraying activity.
+Monitorear el portal de Outlook Web Access en busca de múltiples intentos fallidos de inicio de sesión y actividad de rociado de contraseñas.
 
-Additionally, ensure that externally exposed services such as Outlook Web Access make use of multi-factor authentication, that there is a strong password policy, and that outbound SMB traffic on port 445 is blocked.
+Además, asegurarse de que los servicios expuestos externamente como Outlook Web Access utilicen autenticación multifactor, que exista una política de contraseñas sólida y que el tráfico SMB saliente en el puerto 445 esté bloqueado.
 
-{==OPTION:==} Consider removing or restricting employee directories that are publicly available, as these are a useful source for attackers launching social engineering and password guessing attacks.
+{==OPTION:==} Considerar eliminar o restringir los directorios de empleados disponibles públicamente, ya que son una fuente útil para los atacantes que realizan ataques de ingeniería social y adivinación de contraseñas.
 
-{==OPTION IF metadata:==} Analyse any documents that are publicly available that may expose unnecessary information through metadata. Furthermore, implement a policy to strip metadata from any documents that are going to be made available publicly.
+{==OPTION IF metadata:==} Analizar cualquier documento disponible públicamente que pueda exponer información innecesaria a través de metadatos. Además, implementar una política para eliminar los metadatos de cualquier documento que vaya a estar disponible públicamente.

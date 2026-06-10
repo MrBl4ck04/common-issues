@@ -2,17 +2,17 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Mailbox Delegation Enabled
-Mailbox delegation allows users to manage other users' mail and calendar on their behalf. Currently, there are {==xx out of yy==} active accounts with mailbox delegation permissions enabled, as shown in the example below:
+### Delegación de Buzón Habilitada
+La delegación de buzón permite a los usuarios gestionar el correo y el calendario de otros usuarios en su nombre. Actualmente, existen {==xx out of yy==} cuentas activas con permisos de delegación de buzón habilitados, como se muestra en el siguiente ejemplo:
 
 {==SCREENSHOT==}
-#### Impact: Medium
-An attacker abusing this issue would be able to gain access to potentially sensitive data belonging to other users.
-#### Likelihood: Low
-A malicious user would first need to compromise an account that has been configured with access to other mailboxes.
-#### Recommendation
-Consider disabling this functionality unless strictly required. In the Exchange admin centre (EAC), disallow mailbox delegation for a user by navigating to recipient -> mailboxes. Click on the mailbox that you want to remove delegation for and then click Edit. On the mailbox properties page, click Mailbox Delegation, to remove a permission from a delegate, select the delegate in the list under the appropriate permission, and then click Remove. Alternatively, consider using the "Remove-MailboxPermission" PowerShell cmdlet to remove permissions from a user's mailbox.
+#### Impacto: Medio
+Un atacante que abuse de este problema podría acceder a datos potencialmente sensibles pertenecientes a otros usuarios.
+#### Probabilidad: Bajo
+Un usuario malicioso primero necesitaría comprometer una cuenta que haya sido configurada con acceso a otros buzones.
+#### Recomendación
+Se recomienda considerar deshabilitar esta funcionalidad a menos que sea estrictamente necesaria. En el centro de administración de Exchange (EAC), deshabilitar la delegación de buzón para un usuario navegando a Destinatarios -> Buzones. Hacer clic en el buzón del que se desea eliminar la delegación y luego en Editar. En la página de propiedades del buzón, hacer clic en Delegación de buzón; para eliminar un permiso de un delegado, seleccionar el delegado en la lista bajo el permiso correspondiente y hacer clic en Eliminar. Alternativamente, considerar utilizar el cmdlet de PowerShell "Remove-MailboxPermission" para eliminar permisos del buzón de un usuario.
 
-Please refer to the following URL for more information:
+Para más información, consulte la siguiente URL:
 
 [https://learn.microsoft.com/en-us/powershell/module/exchange/remove-mailboxpermission?view=exchange-ps]()

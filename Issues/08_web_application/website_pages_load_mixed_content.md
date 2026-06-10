@@ -2,15 +2,15 @@
 category: "APP-DAT"
 cvss: "5.4"
 ---
-### Website Pages Load Mixed Content
-Pages on the affected website{s||} attempt{s||} to load content over HTTP from the sources listed below, even though the {websites are||website is} being accessed over HTTPS.
+### Las Páginas del Sitio Web Cargan Contenido Mixto
+Las páginas del sitio web afectado{s||} intentan cargar contenido a través de HTTP desde las fuentes listadas a continuación, aunque el sitio web {websites are||website is} se accede a través de HTTPS.
 
 {==Sources==}
-#### Impact: Medium
-An attacker performing a Man in the Middle (MitM) attack may be able to intercept or tamper with content requested over HTTP. Additionally, users with modern browsers will be shown a security warning as a result of a page loaded over HTTPS attempting to load content over HTTP, and some modern browsers will refuse to load the insecure resources.
-#### Likelihood: Low
-An attacker will need to be on the same local network as a user accessing the website{s||} to intercept sensitive information, and the attack requires an amount of specialist knowledge. Many browsers are blocking HTTP content on HTTPS sites, so usability issues will become more common for users. However, users can choose to ignore the browser's normal behaviour and allow insecure content to be loaded.
-#### Recommendation
-Ensure that all content included in HTTPS pages comes from HTTPS sources. Note that omitting the protocol and prefixing a link with a double slash, as is done in the example below, will use the protocol currently in use by the page.
+#### Impacto: Medio
+Un atacante que realice un ataque de intermediario (Man in the Middle / MitM) podría interceptar o manipular el contenido solicitado a través de HTTP. Adicionalmente, los usuarios con navegadores modernos verán una advertencia de seguridad como resultado de que una página cargada sobre HTTPS intente cargar contenido a través de HTTP, y algunos navegadores modernos rechazarán cargar los recursos inseguros.
+#### Probabilidad: Bajo
+Un atacante deberá estar en la misma red local que un usuario que accede al sitio web{s||} para interceptar información sensible, y el ataque requiere un nivel de conocimiento especializado. Muchos navegadores están bloqueando el contenido HTTP en sitios HTTPS, por lo que los problemas de usabilidad serán más frecuentes para los usuarios. Sin embargo, los usuarios pueden optar por ignorar el comportamiento normal del navegador y permitir que se cargue contenido inseguro.
+#### Recomendación
+Se recomienda garantizar que todo el contenido incluido en las páginas HTTPS provenga de fuentes HTTPS. Tenga en cuenta que omitir el protocolo y anteponer una doble barra diagonal a un enlace, como se hace en el ejemplo a continuación, utilizará el protocolo en uso en ese momento por la página.
 
 {==//example.com==}

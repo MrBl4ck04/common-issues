@@ -2,21 +2,21 @@
 category: "APP-CNF"
 cvss: "N/A"
 ---
-### Administration Functionality Insufficiently Isolated
-The administration functionality available at the following URL{s are|| is} insufficiently isolated from the main website, in the sense that it is currently hosted on the same host as the main website. This is shown below:
+### Funcionalidad de Administración Insuficientemente Aislada
+La funcionalidad de administración disponible en la{||s} siguiente{||s} URL{||s} está insuficientemente aislada del sitio web principal, en el sentido de que actualmente se encuentra alojada en el mismo servidor que el sitio web principal. Esto se muestra a continuación:
 
-Main website:
+Sitio web principal:
 {==URL==}
 {==SCREENSHOT==}
 
-Administration panel:
+Panel de administración:
 {==URL==}
 {==SCREENSHOT==}
-#### Impact: Medium
-Web vulnerabilities that can lead to client-side attacks, such as reflected cross-site scripting {==XREF_XSS_If_Target_admins==}, and that affect the main website{s||}, could also affect the administration system and aid attackers in targeting privileged users.
-#### Likelihood: Low
-An attacker would need to exploit an existing security flaw in the main website{s||} to attack the administration functionality{==OPTIONInterfacePubliclyAvailable/MultiFactorAuth==} in this manner. {==OPTION==} During testing no cross-site scripting flaws that could affect the administration functionality were identified.
-#### Recommendation
-Consider separating the administration from the front-end functionality, ideally using separate domains.
+#### Impacto: Medio
+Las vulnerabilidades web que pueden dar lugar a ataques del lado del cliente, como el cross-site scripting reflejado {==XREF_XSS_If_Target_admins==}, y que afectan al sitio web principal{s||}, también podrían afectar al sistema de administración y facilitar a los atacantes el objetivo de usuarios privilegiados.
+#### Probabilidad: Bajo
+Un atacante necesitaría explotar una falla de seguridad existente en el sitio web principal{s||} para atacar la funcionalidad de administración{==OPTIONInterfacePubliclyAvailable/MultiFactorAuth==} de esta manera. {==OPTION==} Durante las pruebas no se identificaron fallas de cross-site scripting que pudieran afectar la funcionalidad de administración.
+#### Recomendación
+Se recomienda separar la administración de la funcionalidad del frontend, idealmente utilizando dominios separados.
 
-{==OPTION==}Consider restricting access to this functionality, so that only internal or trusted IP addresses are permitted (see section {==XREF_InterfacePubliclyAvailable==}).
+{==OPTION==}Se recomienda restringir el acceso a esta funcionalidad, de modo que solo se permitan direcciones IP internas o de confianza (véase la sección {==XREF_InterfacePubliclyAvailable==}).

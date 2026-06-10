@@ -2,26 +2,26 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### SMTP Banner Shows Version
-The  affected SMTP server{s||} show{s||} the version of {==SOFTWARE NAME==} installed, as shown below.
+### El Banner SMTP Muestra la Versión
+El servidor{s||} SMTP afectado show{s||} la versión de {==SOFTWARE NAME==} instalada, como se muestra a continuación.
 
 {==IP ADDRESS==}
 {==BANNER==}
-#### Impact: Low
-The version information can be useful information to an attacker when searching for vulnerabilities. Unnecessary system information is exposed.
-#### Likelihood: Medium
-This information is presented in the welcome banner headers so a simple scan or banner grab would obtain this information.
-#### Recommendation
-Specify a custom welcome banner that does not include version information.
+#### Impacto: Bajo
+La información de versión puede ser útil para un atacante al buscar vulnerabilidades. Se expone información innecesaria del sistema.
+#### Probabilidad: Medio
+Esta información se presenta en los encabezados del banner de bienvenida, por lo que un simple escaneo o captura de banner obtendría esta información.
+#### Recomendación
+Se recomienda especificar un banner de bienvenida personalizado que no incluya información de versión.
 
-{==OPTION GENERIC==} Consult the {==SOFTWARE NAME==} documentation for information on how to modify the SMTP banner returned by the server.
+{==OPTION GENERIC==} Consulte la documentación de {==SOFTWARE NAME==} para obtener información sobre cómo modificar el banner SMTP devuelto por el servidor.
 
-{==OPTION EXIM==} Edit the "smtp_banner" parameter in the "exim.conf" configuration file.
+{==OPTION EXIM==} Edite el parámetro "smtp_banner" en el archivo de configuración "exim.conf".
 
-{==OPTION MailMarshall==} See the following URL for details on how to alter the banner in MailMarshall:
+{==OPTION MailMarshall==} Consulte la siguiente URL para obtener detalles sobre cómo modificar el banner en MailMarshall:
 
 [https://www3.trustwave.com/support/kb/article.aspx?id=10436]()
 
-{==OPTION IF MICROSOFT==} See the following article for more information.
+{==OPTION IF MICROSOFT==} Consulte el siguiente artículo para obtener más información.
 
 [https://docs.microsoft.com/en-gb/powershell/module/exchange/set-receiveconnector]()

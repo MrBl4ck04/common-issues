@@ -15,13 +15,13 @@ generation:
       .map((x) => `* ${x}`)
       .join("\n");
 ---
-### PHP Information Page
-The affected website{s||} {have||has} a test PHP information page. This reveals the PHP version and other system information, as shown below:
+### Página de Información de PHP
+{Los sitios web afectados||El sitio web afectado} {tienen||tiene} una página de información de prueba de PHP. Esta revela la versión de PHP y otra información del sistema, como se muestra a continuación:
 
 {==PLACEHOLDER==}
-#### Impact: Low
-The version of PHP and the modules installed are shown, as well as internal information such as server directories. This is very useful information to an attacker.
-#### Likelihood: Medium
-It is common for PHP information pages to be named {=="phpinfo.php"==} and stored in the {==web root==}, as such this page and will be quickly identified by an attacker using manual inspection or automated scanning tools.
-#### Recommendation
-Remove this page from the website and review change control procedures to ensure that test pages are not used or left on production websites.
+#### Impacto: Bajo
+Se muestran la versión de PHP y los módulos instalados, así como información interna como los directorios del servidor. Esta es información muy útil para un atacante.
+#### Probabilidad: Medio
+Es común que las páginas de información de PHP se denominen {=="phpinfo.php"==} y se almacenen en la {==raíz web==}, por lo que esta página será identificada rápidamente por un atacante mediante inspección manual o herramientas de escaneo automatizadas.
+#### Recomendación
+Eliminar esta página del sitio web y revisar los procedimientos de control de cambios para garantizar que las páginas de prueba no sean utilizadas ni dejadas en sitios web de producción.

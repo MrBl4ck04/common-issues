@@ -2,21 +2,21 @@
 category: "NET"
 cvss: "4.3"
 ---
-### Wireless Controller Insufficient Network Restrictions
-Network scanning from following wireless SSIDs revealed that there is no restriction in accessing the admin login of the Wireless LAN Controllers (WLC).
+### Restricciones de Red Insuficientes en el Controlador Inalámbrico
+El escaneo de red desde los siguientes SSIDs inalámbricos reveló que no existe restricción para acceder al inicio de sesión de administración de los Controladores de Red de Área Local Inalámbrica (WLC).
 
 ```
 {==SSID_LIST_OR_TABLE==}
 ```
 
-Please see the table below showing which wireless SSIDs allow access to WLC interfaces:
+Consulte la tabla a continuación, que muestra qué SSIDs inalámbricos permiten acceso a las interfaces WLC:
 
 {==TABLE==}
 
-{==OPTION==} Please note that the "{==SSID==}" wireless network is an open wireless network which does not require authentication. As a result, anyone can connect to it and start attacking the Wireless LAN Controller.
-#### Impact: Medium
-Anonymous users can reach the Wireless LAN Controllers in the {==CLIENTNAME==} network. This would allow them to execute attacks against these controllers, including brute-forcing attacks on the web portal or on the SSH service. If an attacker compromises a controller, they would be able to edit network configurations in order to redirect their traffic to the internal {==CLIENTNAME==} network.
-#### Likelihood: Medium
-An attacker would need to compromise a Wireless LAN Controller in order to gain access to the internal network which would require another vulnerability to exist, such as a weak password or a vulnerability in the device.
-#### Recommendation
-Prevent access to Wireless LAN Controllers from clients connected from any wireless network. Use VLAN, routing, and firewall configurations to enable tightly controlled traffic flows.
+{==OPTION==} Cabe señalar que la red inalámbrica "{==SSID==}" es una red inalámbrica abierta que no requiere autenticación. Como resultado, cualquier persona puede conectarse a ella e iniciar ataques contra el Controlador de Red de Área Local Inalámbrica.
+#### Impacto: Medio
+Los usuarios anónimos pueden alcanzar los Controladores de Red de Área Local Inalámbrica en la red de {==CLIENTNAME==}. Esto les permitiría ejecutar ataques contra estos controladores, incluyendo ataques de fuerza bruta contra el portal web o el servicio SSH. Si un atacante compromete un controlador, podría modificar las configuraciones de red para redirigir su tráfico hacia la red interna de {==CLIENTNAME==}.
+#### Probabilidad: Medio
+Un atacante necesitaría comprometer un Controlador de Red de Área Local Inalámbrica para obtener acceso a la red interna, lo cual requeriría la existencia de otra vulnerabilidad, como una contraseña débil o una vulnerabilidad en el dispositivo.
+#### Recomendación
+Se recomienda prevenir el acceso a los Controladores de Red de Área Local Inalámbrica desde clientes conectados a cualquier red inalámbrica. Utilizar configuraciones de VLAN, enrutamiento y firewall para habilitar flujos de tráfico estrictamente controlados.

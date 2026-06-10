@@ -14,13 +14,13 @@ generation:
       .map((x) => `* ${x}`)
       .join("\n");
 ---
-### TFTP Service in Use
-The affected system{s||} {are||is} running a Trivial File Transfer Protocol (TFTP) server over UDP port 69.
+### Servicio TFTP en Uso
+El sistema afectado{s||} {están||está} ejecutando un servidor de Protocolo Trivial de Transferencia de Archivos (TFTP) sobre el puerto UDP 69.
 
-TFTP is an insecure protocol in the sense that it does not authenticate the client and it is not encrypted. An attacker who successfully guesses the names of the files hosted by the TFTP server will be able to download these files. Also, anyone intercepting the data that passes between the TFTP client and the TFTP server will be able to read the clear text communication.
-#### Impact: Medium
-Normally, TFTP servers are used to host system configuration files and system binaries. If an attacker successfully downloads these files the information obtained could be used to support other attacks against network resources.
-#### Likelihood: Low
-An attacker will have to use a dictionary or a brute force attack to discover the names of the files hosted by the TFTP server.
-#### Recommendation
-If the TFTP service is not being used, then disable it. Otherwise, consider amending firewall rules to only allow access to this service from trusted IP addresses.
+TFTP es un protocolo inseguro en el sentido de que no autentica al cliente y no está cifrado. Un atacante que adivine correctamente los nombres de los archivos alojados por el servidor TFTP podrá descargarlos. Además, cualquier persona que intercepte los datos que pasan entre el cliente TFTP y el servidor TFTP podrá leer la comunicación en texto claro.
+#### Impacto: Medio
+Normalmente, los servidores TFTP se utilizan para alojar archivos de configuración del sistema y binarios del sistema. Si un atacante descargara exitosamente estos archivos, la información obtenida podría utilizarse para llevar a cabo otros ataques contra los recursos de la red.
+#### Probabilidad: Bajo
+Un atacante tendría que utilizar un ataque de diccionario o de fuerza bruta para descubrir los nombres de los archivos alojados por el servidor TFTP.
+#### Recomendación
+Si el servicio TFTP no está siendo utilizado, se recomienda deshabilitarlo. De lo contrario, se recomienda modificar las reglas del firewall para permitir el acceso a este servicio únicamente desde direcciones IP de confianza.

@@ -2,19 +2,19 @@
 category: "PWD"
 cvss: "8.1"
 ---
-### Local Administrator Account Password Re-Use
-The password for the local administrator account {==Administrator==} is re-used between multiple systems within the {==DOMAIN==} Active Directory domain. This means that an attacker gaining administrative access to one of these systems could compromise any other system with the same local Administrator account password by passing the hash between systems.
+### Reutilización de Contraseña de Cuenta de Administrador Local
+La contraseña de la cuenta de administrador local {==Administrator==} es reutilizada entre múltiples sistemas dentro del dominio de Active Directory {==DOMAIN==}. Esto significa que un atacante que obtenga acceso administrativo a uno de estos sistemas podría comprometer cualquier otro sistema con la misma contraseña de cuenta de Administrador local mediante la técnica pass-the-hash.
 
-Although Microsoft released an update in May 2014 to prevent pass-the-hash attacks, this patch still allowed the hash for the default local Administrator (RID 500) account, as discussed in the following article:
+Aunque Microsoft publicó una actualización en mayo de 2014 para prevenir los ataques pass-the-hash, este parche aún permitía el hash de la cuenta de Administrador local predeterminada (RID 500), como se describe en el siguiente artículo:
 
 [https://posts.specterops.io/pass-the-hash-is-dead-long-live-localaccounttokenfilterpolicy-506c25a7c167]()
 
-{==OPTION==} Note that it was possible to obtain this password via {==METHOD==} as discussed in section {==XREFLocaAdminPassword==}.
-#### Impact: High
-An attacker compromising one of these systems could move laterally throughout the network and compromise other systems, which would allow them to take complete control over the network.
-#### Likelihood: Medium
-Local administrator accounts are a common target for attackers, and there are a number of different tools and techniques available to exploit them. However, in order to do so an attacker would need to gain local administrative rights on one of these systems.
-#### Recommendation
-If the local Administrator account is not required then consider disabling it. Alternatively, consider implementing the Windows Local Administrator Password Solution (Windows LAPS), which automatically changes the Administrator password to a strong unique password on each system, changes the password every two weeks and stores the passwords in Active Directory. Please see the following article for further information:
+{==OPTION==} Nótese que fue posible obtener esta contraseña mediante {==METHOD==} como se discute en la sección {==XREFLocaAdminPassword==}.
+#### Impacto: Alto
+Un atacante que comprometa uno de estos sistemas podría moverse lateralmente por la red y comprometer otros sistemas, lo que le permitiría tomar el control total de la red. Esto podría resultar en el compromiso completo del entorno de Active Directory.
+#### Probabilidad: Medio
+Las cuentas de administrador local son un objetivo habitual para los atacantes, y existen diversas herramientas y técnicas disponibles para explotarlas. Sin embargo, para hacerlo, un atacante necesitaría obtener derechos administrativos locales en uno de estos sistemas.
+#### Recomendación
+Se recomienda deshabilitar la cuenta de Administrador local si no es necesaria. Alternativamente, considere implementar la Solución de Contraseña de Administrador Local de Windows (Windows LAPS), que cambia automáticamente la contraseña del Administrador a una contraseña única y robusta en cada sistema, cambia la contraseña cada dos semanas y almacena las contraseñas en Active Directory. Consulte el siguiente artículo para más información:
 
 [https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview]()

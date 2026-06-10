@@ -3,10 +3,10 @@ category: "APP-CNF"
 cvss: "5.3"
 report_on_external_network_test: true
 ---
-### Default Installation Files on Website
-Software installation support files are present on the affected website{s||} listed above.
+### Archivos de Instalación Predeterminados en el Sitio Web
+Los archivos de soporte de instalación de software están presentes en {los sitios web afectados||el sitio web afectado} listados anteriormente.
 
-Examples include the following files
+Entre los ejemplos se incluyen los siguientes archivos:
 
  * {==URL/site/INSTALL.mysql.txt==}
  * {==URL/site/INSTALL.pgsql.txt==}
@@ -18,12 +18,12 @@ Examples include the following files
  * {==URL/site/sites/README.txt==}
  * {==URL/site/scripts/test.script==}
 
-{==OPTION==} The release notes on the website{s||} indicate that the version of {==Drupal==} in use is "{==7.26==}", as shown below:
+{==OPTION==} Las notas de versión en {los sitios web||el sitio web} indican que la versión de {==Drupal==} en uso es "{==7.26==}", como se muestra a continuación:
 
 {==URL/site/CHANGELOG.txt==}
-#### Impact: Low
-These files indicate that the website{s||} {have||has} not been adequately hardened, and reveal information that could be of use for further attacks.
-#### Likelihood: Medium
-These files will be quickly identified through automated scanning or manual inspection.
-#### Recommendation
-Remove these files, and review change management processes to ensure that inappropriate and default content is not put or kept on production systems.
+#### Impacto: Bajo
+Estos archivos indican que {los sitios web||el sitio web} no {han||ha} sido adecuadamente protegido{||s}, y revelan información que podría ser de utilidad para ataques posteriores.
+#### Probabilidad: Medio
+Estos archivos serán rápidamente identificados mediante escaneo automatizado o inspección manual.
+#### Recomendación
+Se recomienda eliminar estos archivos y revisar los procesos de gestión de cambios para asegurarse de que el contenido inapropiado y predeterminado no se coloque ni se mantenga en los sistemas de producción.

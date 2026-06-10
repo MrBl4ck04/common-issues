@@ -2,15 +2,15 @@
 category: "CNF"
 cvss: "N/A"
 ---
-### Potentially Unnecessary Software Packages Installed
-A number of potentially unnecessary software packages were installed on the {==Linux laptop==}, listed below:
+### Paquetes de Software Potencialmente Innecesarios Instalados
+Se encontró una serie de paquetes de software potencialmente innecesarios instalados en el {==Linux laptop==}, listados a continuación:
 
  * {==LIST==}
 
-{==OPTION==} Additionally, configuration files for a large number of default packages were seen to be present on the system; although the packages themselves had been removed.
-#### Impact: Medium
-Unnecessary software packages increase the attack surface of the system, and also provide the user with more tools which could potentially be used to carry out further attacks against other systems.
-#### Likelihood: Low
-An attacker would need to exploit a vulnerability in one of these packages, or to find a way to utilise these packages in attacks against other systems.
-#### Recommendation
-Carry out a manual review of all installed packages and remove any that are not strictly required. Ensure that packages are fully removed using the {=="purge" command in apt==}, which will also remove any associated configuration files. Where additional software is added to the system image, its dependencies should also be reviewed, with the objective of keeping the system image as minimal as possible.
+{==OPTION==} Además, se observó la presencia de archivos de configuración de una gran cantidad de paquetes predeterminados en el sistema, aunque los propios paquetes habían sido eliminados.
+#### Impacto: Medio
+Un atacante podría aprovechar vulnerabilidades en los paquetes innecesarios instalados o utilizar dichas herramientas para llevar a cabo ataques contra otros sistemas. Esto podría resultar en una mayor superficie de ataque y en el uso de estas herramientas para comprometer otros sistemas de la red.
+#### Probabilidad: Bajo
+Un atacante necesitaría explotar una vulnerabilidad en uno de estos paquetes, o encontrar la manera de utilizar dichos paquetes en ataques contra otros sistemas.
+#### Recomendación
+Se recomienda realizar una revisión manual de todos los paquetes instalados y eliminar aquellos que no sean estrictamente necesarios. Asegurarse de que los paquetes se eliminen completamente utilizando el {=="purge" command in apt==}, lo que también eliminará los archivos de configuración asociados. Cuando se agregue software adicional a la imagen del sistema, sus dependencias también deben revisarse con el objetivo de mantener la imagen del sistema lo más mínima posible.

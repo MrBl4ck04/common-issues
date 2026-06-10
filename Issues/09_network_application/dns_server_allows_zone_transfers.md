@@ -2,24 +2,24 @@
 category: "CNF"
 cvss: "5.3"
 ---
-### DNS Server Allows Zone Transfers
-A Domain Name System (DNS) zone transfer can be performed on the following domain{||s} using the indicated DNS server{||s}:
+### Servidor DNS Permite Transferencias de Zona
+Es posible realizar una transferencia de zona del Sistema de Nombres de Dominio (DNS) en el{||los} siguiente{s||} dominio{s||} utilizando el{||los} servidor{es||} DNS indicado{s||}:
 
 DNS Server
 IP Address
 {==NAMESERVER1==}
 {==NAMESERVER1IP==}
 
-This can be seen in the following example:
+Esto puede observarse en el siguiente ejemplo:
 
 ```
 $ dig @{==NAMESERVER==} {==CLIENTDOMAIN==} axfr
 {==OUTPUT==}
 <...>
 ```
-#### Impact: Low
-Domains and IP addresses are exposed. This provides an attacker with a wealth of information about {==CLIENTNAME==}'s external systems, and could also be used to create a list of systems that could be used in phishing attacks against users.
-#### Likelihood: Medium
-This information is easily extracted by a simple request to the server and is a standard information gathering technique.
-#### Recommendation
-Disable DNS zone transfers from {this server||these servers} if possible or ensure that only permitted IP addresses are allowed to perform zone transfers.
+#### Impacto: Bajo
+Los dominios y direcciones IP quedan expuestos. Esto proporciona a un atacante una gran cantidad de información sobre los sistemas externos de {==CLIENTNAME==}, y también podría utilizarse para generar una lista de sistemas que podrían emplearse en ataques de phishing contra los usuarios.
+#### Probabilidad: Medio
+Esta información se extrae fácilmente mediante una simple solicitud al servidor y es una técnica estándar de recopilación de información.
+#### Recomendación
+Se recomienda deshabilitar las transferencias de zona DNS en {este servidor||estos servidores} si es posible, o asegurarse de que solo las direcciones IP autorizadas puedan realizar transferencias de zona.

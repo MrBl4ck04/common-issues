@@ -2,24 +2,24 @@
 category: "PWD"
 cvss: "1.9"
 ---
-### Weak Password Hash Formats
-The reviewed Linux server{s store|| stores} user passwords using a number of different hashing algorithms, some of which are known to be weak.
+### Formatos de Hash de Contraseña Débiles
+El servidor{s Linux revisado store|| stores} las contraseñas de los usuarios utilizando una serie de algoritmos de hash diferentes, algunos de los cuales son conocidos por ser débiles.
 
-Although some users passwords are stored using the more secure {==SHA-512 crypt==} algorithm, other accounts are stored the legacy {==DES crypt==} algorithm, which is cryptographically weak. The accounts are listed below:
+Aunque las contraseñas de algunos usuarios se almacenan utilizando el algoritmo más seguro {==SHA-512 crypt==}, otras cuentas utilizan el algoritmo heredado {==DES crypt==}, que es criptográficamente débil. Las cuentas afectadas se listan a continuación:
 
 {==ACCOUNTLIST==}
-#### Impact: Medium
-An attacker obtaining these password hashes may be able to crack the hashes using a dictionary or brute-force attack, and obtain the user's clear text passwords. This could potentially allow them to authenticate against other systems if the password is re-used.
-#### Likelihood: Low
-An attacker would need to fully compromise one of the servers, or obtain the hashes through another attack vector, such as a system backup. Additionally, users would need to choose fairly weak passwords in order for them to be cracked in a reasonable timeframe.
-#### Recommendation
-Configure the server{s||} to use SHA-512 crypt to store passwords. Please note that the old password hashes will be stored until users change their passwords. {==OPTION_REDHAT==} This can be performed using the following command:
+#### Impacto: Medio
+Un atacante que obtenga estos hashes de contraseñas podría descifrarlos mediante un ataque de diccionario o de fuerza bruta y obtener las contraseñas en texto claro de los usuarios. Esto podría permitirle autenticarse en otros sistemas si la contraseña es reutilizada.
+#### Probabilidad: Bajo
+Un atacante necesitaría comprometer completamente uno de los servidores u obtener los hashes a través de otro vector de ataque, como una copia de seguridad del sistema. Además, los usuarios tendrían que haber elegido contraseñas relativamente débiles para que pudieran ser descifradas en un tiempo razonable.
+#### Recomendación
+Se recomienda configurar el servidor{s||} para utilizar SHA-512 crypt al almacenar contraseñas. Tenga en cuenta que los hashes de contraseñas antiguos se conservarán hasta que los usuarios cambien sus contraseñas. {==OPTION_REDHAT==} Esto puede realizarse con el siguiente comando:
 
 ```
 authconfig --passalgo=sha512 --update
 ```
 
-{==OPTION_DEBIAN==} Set the following option in /etc/login.defs:
+{==OPTION_DEBIAN==} Establecer la siguiente opción en /etc/login.defs:
 
 ```
 ENCRYPT_METHOD SHA512

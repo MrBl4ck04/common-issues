@@ -2,14 +2,14 @@
 category: "APP-ATH"
 cvss: "3.1"
 ---
-### Session ID in Website URLs
-The affected website{s||} include{||s} the session ID in some URLs, as shown below:
+### Identificador de Sesión en las URLs del Sitio Web
+El sitio web afectado incluye el identificador de sesión en algunas URLs, como se muestra a continuación:
 
 {==http://url?sessionid=FIXME==}
 {==SCREENSHOT==}
-#### Impact: Medium
-A local attacker may be able to view {these||this} URL{s||}, for example, if {they are||it is} saved in a browser's history. This will give the attacker access to confidential information depending on the role of the victim.
-#### Likelihood: Low
-An attacker will need to gain local access to the victim's computer, access to a server or access to a proxy server that may have recorded the URL{s||}, or they could intercept traffic as it crosses a shared network.
-#### Recommendation
-Do not include the session ID in URLs; it should be stored only in a cookie which is protected with the "Secure", "HttpOnly", and "SameSite" attributes.
+#### Impacto: Medio
+Un atacante local podría visualizar estas URLs, por ejemplo, si se encuentran guardadas en el historial del navegador. Esto le daría acceso a información confidencial dependiendo del rol de la víctima.
+#### Probabilidad: Bajo
+Un atacante necesitará obtener acceso local al equipo de la víctima, acceso a un servidor o a un servidor proxy que pueda haber registrado la URL, o podría interceptar el tráfico al cruzar una red compartida.
+#### Recomendación
+Se recomienda no incluir el identificador de sesión en las URLs; este debe almacenarse únicamente en una cookie protegida con los atributos "Secure", "HttpOnly" y "SameSite".

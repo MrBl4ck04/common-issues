@@ -2,13 +2,13 @@
 category: "CNF"
 cvss: "TBA"
 ---
-### Switch Port Security Disabled
-Switch port security was disabled on a large number or ports on the device{s||} above. Switch port security is used to monitor and restrict the devices that can be connected to a single switch port. The switch achieves this by monitoring the Media Access Control (MAC) addresses that originate from the switch port. The MAC addresses can either be specified for a particular switch port or they can be dynamically learned to significantly reduce the administrative overhead.
-#### Impact: Medium
-This could allow an attacker to connect unauthorised devices to the network.
-#### Likelihood: Low
-An attacker would have to gain access to a switch port with no security configured.
-#### Recommendation
-Where possible, enable port security on all switch ports. Furthermore, all switch ports that are not used should be shutdown. Please refer to the following article for further information:
+### Seguridad de Puertos del Switch Deshabilitada
+La seguridad de puertos del switch estaba deshabilitada en un gran número de puertos en el dispositivo{s||} indicado anteriormente. La seguridad de puertos del switch se utiliza para monitorear y restringir los dispositivos que pueden conectarse a un puerto de switch individual. El switch logra esto monitoreando las direcciones de Control de Acceso al Medio (MAC) que se originan desde el puerto de switch. Las direcciones MAC pueden especificarse para un puerto de switch en particular o pueden aprenderse dinámicamente para reducir significativamente la carga administrativa.
+#### Impacto: Medio
+Un atacante podría conectar dispositivos no autorizados a la red. Esto podría resultar en acceso no autorizado a recursos internos.
+#### Probabilidad: Bajo
+Un atacante tendría que obtener acceso a un puerto de switch sin seguridad configurada.
+#### Recomendación
+Se recomienda habilitar la seguridad de puertos en todos los puertos del switch donde sea posible. Además, todos los puertos del switch que no estén en uso deberían ser deshabilitados. Consulte el siguiente artículo para obtener más información:
 
 https://www.cisco.com/c/en/us/td/docs/switches/datacenter/aci/apic/sw/2-x/Security_config/b_Cisco_APIC_Security_Configuration_Guide/b_Cisco_APIC_Security_Guide_chapter_0101.pdf

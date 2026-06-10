@@ -2,30 +2,30 @@
 category: "TBA"
 cvss: "TBA"
 ---
-### Mobile Applications Pasteboard and Clipboard Data Leakage
+### Filtración de Datos en el Pasteboard y Portapapeles de Aplicaciones Móviles
 {==NOTE Depending on the sensitivity of the application, the risk level can be increased or issue removed==}
-The mobile applications for {==iOS and Android==} do not sufficiently restrict the clipboard functionality, in that it allows users to copy and paste data from the global system clipboard.
+Las aplicaciones móviles para {==iOS and Android==} no restringen de manera suficiente la funcionalidad del portapapeles, permitiendo a los usuarios copiar y pegar datos desde el portapapeles global del sistema.
 
-The mobile applications do not use their own private custom pasteboard. As a result, when text is selected and the "Cut" or "Copy" buttons are tapped, a copy of this data is stored on the device's clipboard and is accessible by any application.
-#### Impact: Medium
-A malicious user could gain access to sensitive data stored in the pasteboard following the use of the "Copy" and "Paste" functionality.{==OPTION==} However, no sensitive data was seen to be managed by the applications.
-#### Likelihood: Low
-A misconfigured clipboard is accessible by any application, and therefore it would be relatively straightforward to access any sensitive information stored in it. However, the user would first have to copy and paste text to the clipboard prior to the attacker being able to gain access to it.
-#### Recommendation
-For iOS, consider implementing a custom pasteboard for the application. This can be done by using the following code snippet:
+Las aplicaciones móviles no utilizan su propio pasteboard privado y personalizado. Como resultado, cuando se selecciona texto y se presiona "Cortar" o "Copiar", una copia de estos datos queda almacenada en el portapapeles del dispositivo y resulta accesible para cualquier aplicación.
+#### Impacto: Medio
+Un usuario malicioso podría obtener acceso a datos sensibles almacenados en el pasteboard tras el uso de la funcionalidad "Copiar" y "Pegar".{==OPTION==} Sin embargo, no se observó que las aplicaciones gestionaran datos sensibles.
+#### Probabilidad: Bajo
+Un portapapeles mal configurado es accesible por cualquier aplicación, por lo que sería relativamente sencillo acceder a cualquier información sensible almacenada en él. No obstante, el usuario primero tendría que copiar texto al portapapeles antes de que el atacante pudiera acceder a dicha información.
+#### Recomendación
+Para iOS, se recomienda implementar un pasteboard privado para la aplicación. Esto puede hacerse utilizando el siguiente fragmento de código:
 
 ```
 UIPasteboard *userPasteBoard = [UIPasteboard pasteboardWithName:@"AppDefinedCustomPasteboard"] create:YES];
 userPasteBoard.persistent = YES;
 ```
 
-Please see the following reference for further details:
+Consulte la siguiente referencia para más detalles:
 
 [https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIPasteboard_Class]()
 
-Alternatively, consider disabling pasteboard operations unless they are strictly necessary. It is possible to create a subclass of "UITextView" that overrides the "canPerformAction:withSender:" method to return "NO" for actions that shouldn't be allowed. Alternatively, completely disable the pasteboard menu.
+Alternativamente, considere deshabilitar las operaciones del pasteboard a menos que sean estrictamente necesarias. Es posible crear una subclase de "UITextView" que sobreescriba el método "canPerformAction:withSender:" para devolver "NO" en las acciones que no deberían estar permitidas. Alternativamente, deshabilite completamente el menú del pasteboard.
 
-For Android, consider disabling clipboard operations unless consider strictly necessary. This can be done by stopping copy, paste, cut and custom context menus from appearing with the following code:
+Para Android, considere deshabilitar las operaciones del portapapeles a menos que sean estrictamente necesarias. Esto puede lograrse evitando que aparezcan los menús de copiar, pegar, cortar y contexto personalizado con el siguiente código:
 
 ```
 edittext.setCustomSelectionActionModeCallback(new ActionMode.Callback() {

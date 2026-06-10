@@ -2,15 +2,15 @@
 category: "MAL"
 cvss: "N/A"
 ---
-### Adblocking Not Enforced
-The sample {==laptop==} did not have any kind of advert blocking configured, either locally or at the network level. This leaves the system susceptible to attempts to compromise the browser via malicious adverts, a technique known as malvertising.
+### Bloqueo de Anuncios No Aplicado
+El equipo {==laptop==} de muestra no tenía configurado ningún tipo de bloqueo de anuncios, ni a nivel local ni a nivel de red. Esto expone al sistema a intentos de comprometer el navegador a través de anuncios maliciosos, una técnica conocida como malvertising.
 
-The majority of websites with adverts do not serve the adverts directly to the end user, but instead use a third-party advertising network who accept adverts from companies and load them into the visited website. However, many of these networks fail to adequately vet these adverts for malicious code, resulting in malicious adverts appearing on otherwise legitimate websites. The following NCSC article contains further information about malvertising:
+La mayoría de los sitios web con anuncios no los sirven directamente al usuario final, sino que utilizan una red publicitaria de terceros que acepta anuncios de empresas y los carga en el sitio web visitado. Sin embargo, muchas de estas redes no verifican adecuadamente los anuncios en busca de código malicioso, lo que resulta en anuncios maliciosos que aparecen en sitios web legítimos. El siguiente artículo del NCSC contiene más información sobre el malvertising:
 
 [https://www.ncsc.gov.uk/blog-post/ill-make-you-offer-you-cant-refuse]()
-#### Impact: Medium
-The lack of advert blocking increases the likelihood that the user will be exposed to malicious adverts, which could either attempt to socially engineer them info installing malware (such as fake download buttons), or could attempt to exploit any missing patches or insecure browser plugins to directly compromise the system {==OPTION==} such as those discussed in section {==XREFOldVersions==}.
-#### Likelihood: Low
-Malicious adverts are common; however they rely on either social engineering or browser exploits in order to compromise the system.
-#### Recommendation
-Consider implementing advert blocking for all  systems. This can be done either at the network level, by filtering HTTPS traffic of denylisting known domains, or on the client systems with browser extensions, which can be installed via Group Policy in browsers such as Firefox and Chrome.
+#### Impacto: Medio
+La falta de bloqueo de anuncios aumenta la probabilidad de que el usuario quede expuesto a anuncios maliciosos, que podrían intentar manipularlo socialmente para que instale malware (como botones de descarga falsos), o intentar explotar parches faltantes o plugins de navegador inseguros para comprometer directamente el sistema {==OPTION==} como los descritos en la sección {==XREFOldVersions==}.
+#### Probabilidad: Bajo
+Los anuncios maliciosos son comunes; sin embargo, dependen de la ingeniería social o de exploits del navegador para comprometer el sistema.
+#### Recomendación
+Se recomienda implementar el bloqueo de anuncios en todos los sistemas. Esto puede realizarse a nivel de red, filtrando el tráfico HTTPS o bloqueando dominios conocidos, o en los sistemas cliente mediante extensiones del navegador, que pueden instalarse a través de Group Policy en navegadores como Firefox y Chrome.
