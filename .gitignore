@@ -331,3 +331,9 @@ ASALocalRun/
 
 # Local History for Visual Studio
 .localhistory/
+
+# Environment variables - NEVER commit these
+.env
+.env.local
+.env.*
+*.env
